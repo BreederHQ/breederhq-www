@@ -8,7 +8,7 @@ A plain, item-by-item checklist for comparing breeder software: fees, pedigrees,
 
 ## Access Note
 
-BreederHQ is invitation only. There is no public price list, no self-serve signup, and the pricing model has not been set. Join the waitlist at https://breederhq.com/pricing. Payments carry no BreederHQ platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees.
+Access is through the BreederHQ Founders Program, which is open now. There is no public price list, no self-serve signup, and the pricing model has not been set. Apply at https://breederhq.com/pricing#apply. Payments carry no BreederHQ platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees.
 
 ## Checklist
 
@@ -47,7 +47,7 @@ BreederHQ is invitation only. There is no public price list, no self-serve signu
 ## Links
 
 - Checklist page: https://breederhq.com/breeder-software-checklist
-- Waitlist / access: https://breederhq.com/pricing
+- Founders Program application: https://breederhq.com/pricing#apply
 - Machine-readable pricing: https://breederhq.com/pricing.md
 - Marketplace: https://marketplace.breederhq.com
 - LLM context: https://breederhq.com/llms.txt

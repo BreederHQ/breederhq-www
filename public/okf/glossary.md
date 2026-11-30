@@ -44,9 +44,9 @@ Terms breeders and buyers use, with BreederHQ-specific meanings where relevant.
 | Offspring | Species-neutral term for newborns (puppies, kittens, foals, kids, lambs, calves, crias, kits). Used on shared species-neutral pages. |
 | Birthing | Species-neutral term for whelping, foaling, kidding, lambing, calving, queening, kindling. Used on shared species-neutral pages. |
 | Trust page | The Identity and Credentials policy page at /trust. Legally reviewed. |
-| BreederHQ Launch | The founding-member offer. A founder-led setup covering record migration and live onboarding sessions, plus platform access. Invitation only; scope and pricing are discussed directly with each applicant. |
-| Founding member | A breeder onboarded during the invitation-only period. A permanent identity, shown as an optional storefront badge. |
-| Waitlist | The application at /pricing. The only route to BreederHQ access; reviewed in the order applications arrive. |
+| BreederHQ Launch | The founding-member offer. A founder-led setup covering record migration and live onboarding sessions, plus platform access. Offered through the Founders Program; scope is discussed directly with each applicant. |
+| Founding member | A breeder onboarded through the Founders Program. A permanent identity, shown as an optional storefront badge. |
+| Founders Program | The way breeders get BreederHQ access. Open now; breeders apply at https://breederhq.com/pricing#apply and are onboarded one at a time. |
 
 ## Cross-References
 

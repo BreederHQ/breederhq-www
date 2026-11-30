@@ -5,8 +5,8 @@ format: OKF v0.1
 canonical: https://breederhq.com/okf/pricing.md
 source_of_truth: https://breederhq.com/pricing.md
 site: https://breederhq.com
-updated: 2026-08-24
-tags: [pricing, access, invitation only, founding members, waitlist, marketplace listings]
+updated: 2026-11-30
+tags: [pricing, access, founders program, founding members, marketplace listings]
 related:
   - ./product.md
   - ./audiences.md
@@ -21,17 +21,17 @@ related:
 
 This file mirrors the current access and pricing position for OKF completeness. If this file and /pricing.md ever disagree, /pricing.md wins.
 
-BreederHQ is invitation only. There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
+There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
 
 Payments collected through BreederHQ carry no platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees. BreederHQ never takes a cut of a sale, and buyers pay nothing.
 
-## Access Is Currently Invitation Only
+## Access Is Through The Founders Program
 
-BreederHQ is not open for self-serve signup. Access is granted to a limited number of founding members, onboarded one at a time.
+Access is through the BreederHQ Founders Program, which is open now. There is no self-serve signup: breeders apply, and founding members are onboarded one at a time.
 
 There is no public price list and no way to sign yourself up. This is deliberate: every founding member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
 
-**How to get access:** join the waitlist at [https://breederhq.com/pricing](https://breederhq.com/pricing). Applications are reviewed in the order they arrive, and BreederHQ reaches out directly when a spot opens.
+**How to get access:** apply to the Founders Program at [https://breederhq.com/pricing#apply](https://breederhq.com/pricing#apply).
 
 ## What A Founding Member Receives
 
