@@ -83,7 +83,7 @@ Switching to BreederHQ does not mean starting over. Four routes, documented at /
 
 ## Business Model
 
-- Access is through the BreederHQ Founders Program, which is open now. No public price list, no self-serve signup, no free trial, no free tier.
+- Access is invitation only. The BreederHQ Founders Program is open now. No public price list, no self-serve signup, no free trial, no free tier.
 - Founding members are onboarded one at a time, each receiving a founder-led setup. Scope is discussed directly with each applicant. Apply at https://breederhq.com/pricing#apply.
 - Large-scale operations and breed registries are handled as a direct conversation at /contact.
 - Billed in USD. International cards accepted.

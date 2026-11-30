@@ -6,13 +6,13 @@ Currency: USD
 
 BreederHQ is breeding-program management software for dogs, cats, horses, goats, sheep, cattle, alpacas, llamas, and rabbits.
 
-There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
+BreederHQ is invitation only. There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
 
 Payments collected through BreederHQ carry no platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees. BreederHQ never takes a cut of a sale, and buyers pay nothing.
 
-## Access Is Through The Founders Program
+## Access Is Invitation Only, Through The Founders Program
 
-Access is through the BreederHQ Founders Program, which is open now. There is no self-serve signup: breeders apply, and founding members are onboarded one at a time.
+Access is invitation only. The BreederHQ Founders Program is open now: breeders apply at https://breederhq.com/pricing#apply, and founding members are onboarded one at a time with a founder-led setup. There is no self-serve signup.
 
 There is no public price list and no way to sign yourself up. This is deliberate: every founding member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
 
@@ -47,8 +47,8 @@ This is a deliberate difference from extractive-broker marketplaces, which take 
 
 ## Frequently Asked
 
-- **How much does BreederHQ cost?** There is no public price list. The pricing model has not been set. Apply to the Founders Program at https://breederhq.com/pricing#apply.
-- **Can I sign up right now?** There is no self-serve signup. The Founders Program is open now: apply at https://breederhq.com/pricing#apply and founding members are onboarded one at a time.
+- **How much does BreederHQ cost?** There is no public price list. Access is invitation only, and the pricing model has not been set. Apply to the Founders Program at https://breederhq.com/pricing#apply.
+- **Can I sign up right now?** There is no self-serve signup, and access is invitation only. The Founders Program is open now: apply at https://breederhq.com/pricing#apply and founding members are onboarded one at a time.
 - **Is there a free trial?** No. The 14-day free trial has been retired. Founding members receive a founder-led setup instead.
 - **Is there a free tier?** No.
 - **Why is there no price on the pricing page?** Spots are limited by onboarding capacity, not by software licences. Every founding member gets a personal setup, so BreederHQ onboards breeders one at a time rather than selling seats at scale.

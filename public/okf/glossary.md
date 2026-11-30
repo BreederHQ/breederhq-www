@@ -46,7 +46,7 @@ Terms breeders and buyers use, with BreederHQ-specific meanings where relevant.
 | Trust page | The Identity and Credentials policy page at /trust. Legally reviewed. |
 | BreederHQ Launch | The founding-member offer. A founder-led setup covering record migration and live onboarding sessions, plus platform access. Offered through the Founders Program; scope is discussed directly with each applicant. |
 | Founding member | A breeder onboarded through the Founders Program. A permanent identity, shown as an optional storefront badge. |
-| Founders Program | The way breeders get BreederHQ access. Open now; breeders apply at https://breederhq.com/pricing#apply and are onboarded one at a time. |
+| Founders Program | The way breeders get BreederHQ access, which is invitation only. The program is open now; breeders apply at https://breederhq.com/pricing#apply and are onboarded one at a time. |
 
 ## Cross-References
 

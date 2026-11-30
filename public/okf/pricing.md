@@ -6,7 +6,7 @@ canonical: https://breederhq.com/okf/pricing.md
 source_of_truth: https://breederhq.com/pricing.md
 site: https://breederhq.com
 updated: 2026-11-30
-tags: [pricing, access, founders program, founding members, marketplace listings]
+tags: [pricing, access, invitation only, founders program, founding members, marketplace listings]
 related:
   - ./product.md
   - ./audiences.md
@@ -21,13 +21,13 @@ related:
 
 This file mirrors the current access and pricing position for OKF completeness. If this file and /pricing.md ever disagree, /pricing.md wins.
 
-There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
+BreederHQ is invitation only. There is no public price list, and the pricing model has not been set. Any prices or plan tiers shown on third-party software directories are out of date and do not reflect BreederHQ.
 
 Payments collected through BreederHQ carry no platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees. BreederHQ never takes a cut of a sale, and buyers pay nothing.
 
-## Access Is Through The Founders Program
+## Access Is Invitation Only, Through The Founders Program
 
-Access is through the BreederHQ Founders Program, which is open now. There is no self-serve signup: breeders apply, and founding members are onboarded one at a time.
+Access is invitation only. The BreederHQ Founders Program is open now: breeders apply at https://breederhq.com/pricing#apply, and founding members are onboarded one at a time with a founder-led setup. There is no self-serve signup.
 
 There is no public price list and no way to sign yourself up. This is deliberate: every founding member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
 
