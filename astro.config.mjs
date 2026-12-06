@@ -36,7 +36,7 @@ const excludedPages = [
   'https://breederhq.com/provider/identity/return', // Mobile deep-link bridge page — noindex
   // Species-anchored landing pages — canonical points to /tools/* equivalent; exclude from sitemap
   // so only the canonical URL appears (Google should not see both in sitemap).
-  'https://breederhq.com/dog-heat-cycle-calculator',
+  // /dog-heat-cycle-calculator is deliberately not listed: it is canonical to itself.
   'https://breederhq.com/dog-progesterone-calculator',
   'https://breederhq.com/dog-breeding-planner',
   'https://breederhq.com/puppy-deworming-schedule',

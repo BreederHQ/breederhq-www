@@ -7,18 +7,15 @@ const breadcrumbs = [
   { name: 'Dog Heat Cycle Calculator', url: '/dog-heat-cycle-calculator' }
 ];
 
-// This page is an authority/landing entry point for the "dog heat cycle
-// calculator" search intent. The actual interactive tool lives at
-// /tools/heat-cycle-calculator. We canonical to the tool so ranking signals
-// consolidate to one URL and avoid duplicate-content competition.
-const canonical = 'https://breederhq.com/tools/heat-cycle-calculator';
+// This page is the search entry point for "dog heat cycle calculator" intent
+// and is canonical to itself (BaseLayout's default). The interactive tool is a
+// separate page at /tools/heat-cycle-calculator that this page links to.
 ---
 
 <BaseLayout
   title="Dog Heat Cycle Calculator: How It Works | BreederHQ"
   description="What a dog heat cycle calculator can and cannot tell you. How the math works, why progesterone testing matters more, and where to use the free tool."
   breadcrumbs={breadcrumbs}
-  canonicalOverride={canonical}
 >
   <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:shadow-lg focus:rounded">
     Skip to content
