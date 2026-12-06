@@ -86,3 +86,98 @@ export async function fetchBreeders(
     return [];
   }
 }
+
+// ---------------------------------------------------------------------------
+// Marketplace breed pages (/breeds/<breed>, /breeds/<breed>/<state>,
+// /breeds/<breed>/stud-services). Which pages exist depends on where breeders
+// list, so the set is read at build time, never hard-coded.
+// ---------------------------------------------------------------------------
+
+const MARKETPLACE_SITE = "https://marketplace.breederhq.com";
+
+export interface BreedPageLinks {
+  name: string;
+  path: string;
+  studPath: string | null;
+  states: Array<{ name: string; path: string }>;
+}
+
+let breedPagesPromise: Promise<Record<string, BreedPageLinks[]>> | null = null;
+
+function titleFromSlug(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
+  const out: Record<string, BreedPageLinks[]> = {};
+  try {
+    // The breed index lists the national breed and stud-service pages with
+    // their species. The state pages come from the same sitemap build.
+    const res = await fetch(`${MARKETPLACE_API}/api/v1/public/seo-pages/breeds`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return out;
+    const data = (await res.json()) as {
+      pages?: Array<{ kind: string; family: string; name: string; slug: string; species: string; path: string }>;
+    };
+    const bySlug = new Map<string, BreedPageLinks & { species: string }>();
+    for (const p of data.pages || []) {
+      if (!p || !p.slug || !p.path || !p.species) continue;
+      let entry = bySlug.get(p.slug);
+      if (!entry) {
+        entry = {
+          name: p.name || titleFromSlug(p.slug),
+          path: `/breeds/${p.slug}`,
+          studPath: null,
+          states: [],
+          species: String(p.species).toUpperCase(),
+        };
+        bySlug.set(p.slug, entry);
+      }
+      if (p.family === "stud") entry.studPath = p.path;
+    }
+
+    // State pages: /breeds/<breed>/<state>, from the breed sitemap files.
+    for (let n = 1; n <= 20; n++) {
+      let xml: string;
+      try {
+        const sm = await fetch(`${MARKETPLACE_SITE}/sitemaps/breeds-${n}.xml`);
+        if (!sm.ok) break;
+        xml = await sm.text();
+      } catch {
+        break;
+      }
+      for (const m of xml.matchAll(/<loc>https:\/\/marketplace\.breederhq\.com\/breeds\/([a-z0-9-]+)\/([a-z0-9-]+)<\/loc>/g)) {
+        const [, breed, place] = m;
+        if (place === "stud-services") continue;
+        const entry = bySlug.get(breed);
+        if (entry) entry.states.push({ name: titleFromSlug(place), path: `/breeds/${breed}/${place}` });
+      }
+    }
+
+    for (const entry of bySlug.values()) {
+      const { species, ...rest } = entry;
+      rest.states.sort((a, b) => a.name.localeCompare(b.name));
+      (out[species] ||= []).push(rest);
+    }
+    for (const list of Object.values(out)) list.sort((a, b) => a.name.localeCompare(b.name));
+  } catch {
+    return {};
+  }
+  return out;
+}
+
+/**
+ * Marketplace breed pages grouped by species key (DOG, CAT, ...). Fetched once
+ * per build. Empty object on any failure so pages fall back to the static
+ * link to the /breeds hub.
+ */
+export function fetchBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
+  breedPagesPromise ||= loadBreedPages();
+  return breedPagesPromise;
+}
+
+export const MARKETPLACE_BREEDS_URL = `${MARKETPLACE_SITE}/breeds`;

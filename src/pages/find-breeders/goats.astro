@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MarketplaceBreedersList from '../../components/MarketplaceBreedersList.astro';
+import MarketplaceBreedPages from '../../components/MarketplaceBreedPages.astro';
 import { fetchBreeders } from '../../lib/marketplaceData';
 
 const breeders = await fetchBreeders('GOAT');
@@ -59,6 +60,7 @@ const faqs = [
     </section>
 
     <MarketplaceBreedersList breeders={breeders} speciesLabel="goat" />
+    <MarketplaceBreedPages species="GOAT" speciesLabel="goat" />
 
     <section class="py-16 px-4">
       <div class="max-w-5xl mx-auto">
