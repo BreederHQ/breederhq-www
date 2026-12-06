@@ -55,42 +55,67 @@ export type SpeciesKey =
   | "ALPACA"
   | "LLAMA";
 
-/**
- * Fetch all public breeders, optionally filtered to a single species.
- * Empty array on any failure - caller is responsible for fallback copy.
- */
-export async function fetchBreeders(
-  species?: SpeciesKey,
-): Promise<BreederCard[]> {
+/** Breeder cards shown on one /find-breeders page. */
+export const BREEDER_CARD_LIMIT = 12;
+
+/** The marketplace's breeder browse page, narrowed to a species when one is given. */
+export function breedersBrowseUrl(species?: string): string {
+  const base = "https://marketplace.breederhq.com/breeders";
+  return species ? `${base}?species=${encodeURIComponent(species.toLowerCase())}` : base;
+}
+
+async function fetchBreederPage(query: URLSearchParams): Promise<BreederCard[] | null> {
   try {
-    const url = `${MARKETPLACE_API}/api/v1/marketplace/breeders`;
-    const res = await fetch(url, {
+    const res = await fetch(`${MARKETPLACE_API}/api/v1/marketplace/breeders?${query}`, {
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return null;
     const data = (await res.json()) as { items?: BreederCard[] };
-    const all = data.items || [];
-    if (!species) return all;
-    // Both primarySpecies and breeds[].species can come back lowercase OR
-    // PascalCase from the API depending on which model fed them. Normalize
-    // both sides so 'dog' and 'Dog' match the SpeciesKey 'DOG'.
-    const want = species.toUpperCase();
-    return all.filter((b) => {
-      const primary = (b.primarySpecies || '').toUpperCase();
-      if (primary === want) return true;
-      return (b.breeds || []).some(
-        (br) => (br.species || '').toUpperCase() === want,
-      );
-    });
+    return data.items || [];
   } catch {
-    return [];
+    return null;
   }
 }
 
+/**
+ * Fetch up to `limit` public breeders, optionally for one species, for a card
+ * grid. The API filters by species itself and pages its results (24 by
+ * default, 50 at most), so each call asks for exactly the page it needs. The
+ * earlier version read the unfiltered first page and filtered it here, which
+ * silently dropped every breeder past the 24th. Two requests, never one per
+ * breeder: the breeders with animals available now first, then the API's own
+ * default order (newest published first) to fill the rest. Empty array on any
+ * failure - caller is responsible for fallback copy.
+ */
+export async function fetchBreeders(
+  species?: SpeciesKey,
+  limit: number = BREEDER_CARD_LIMIT,
+): Promise<BreederCard[]> {
+  const base = new URLSearchParams({ limit: String(Math.min(Math.max(1, limit), 50)) });
+  if (species) base.set("species", species.toLowerCase());
+  const available = new URLSearchParams(base);
+  available.set("hasAvailableNow", "true");
+
+  const [withAvailability, defaultOrder] = await Promise.all([
+    fetchBreederPage(available),
+    fetchBreederPage(base),
+  ]);
+
+  const seen = new Set<string>();
+  const out: BreederCard[] = [];
+  for (const b of [...(withAvailability || []), ...(defaultOrder || [])]) {
+    if (!b || !b.tenantSlug || seen.has(b.tenantSlug)) continue;
+    seen.add(b.tenantSlug);
+    out.push(b);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
-// Marketplace breed pages (/breeds/<breed>, /breeds/<breed>/<state>,
-// /breeds/<breed>/stud-services). Which pages exist depends on where breeders
-// list, so the set is read at build time, never hard-coded.
+// Marketplace breed pages (/breeds/<breed>, /breeds/<breed>/stud-services).
+// Which pages exist depends on where breeders list, so the set is read at
+// build time, never hard-coded.
 // ---------------------------------------------------------------------------
 
 const MARKETPLACE_SITE = "https://marketplace.breederhq.com";
@@ -99,7 +124,6 @@ export interface BreedPageLinks {
   name: string;
   path: string;
   studPath: string | null;
-  states: Array<{ name: string; path: string }>;
 }
 
 let breedPagesPromise: Promise<Record<string, BreedPageLinks[]>> | null = null;
@@ -115,7 +139,9 @@ async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
   const out: Record<string, BreedPageLinks[]> = {};
   try {
     // The breed index lists the national breed and stud-service pages with
-    // their species. The state pages come from the same sitemap build.
+    // their species. It carries no breeder or listing counts, and state pages
+    // are deliberately not read: they would be thousands of links, and a
+    // state has no single page across breeds.
     const res = await fetch(`${MARKETPLACE_API}/api/v1/public/seo-pages/breeds`, {
       headers: { Accept: "application/json" },
     });
@@ -132,7 +158,6 @@ async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
           name: p.name || titleFromSlug(p.slug),
           path: `/breeds/${p.slug}`,
           studPath: null,
-          states: [],
           species: String(p.species).toUpperCase(),
         };
         bySlug.set(p.slug, entry);
@@ -140,27 +165,8 @@ async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
       if (p.family === "stud") entry.studPath = p.path;
     }
 
-    // State pages: /breeds/<breed>/<state>, from the breed sitemap files.
-    for (let n = 1; n <= 20; n++) {
-      let xml: string;
-      try {
-        const sm = await fetch(`${MARKETPLACE_SITE}/sitemaps/breeds-${n}.xml`);
-        if (!sm.ok) break;
-        xml = await sm.text();
-      } catch {
-        break;
-      }
-      for (const m of xml.matchAll(/<loc>https:\/\/marketplace\.breederhq\.com\/breeds\/([a-z0-9-]+)\/([a-z0-9-]+)<\/loc>/g)) {
-        const [, breed, place] = m;
-        if (place === "stud-services") continue;
-        const entry = bySlug.get(breed);
-        if (entry) entry.states.push({ name: titleFromSlug(place), path: `/breeds/${breed}/${place}` });
-      }
-    }
-
     for (const entry of bySlug.values()) {
       const { species, ...rest } = entry;
-      rest.states.sort((a, b) => a.name.localeCompare(b.name));
       (out[species] ||= []).push(rest);
     }
     for (const list of Object.values(out)) list.sort((a, b) => a.name.localeCompare(b.name));
@@ -171,13 +177,16 @@ async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
 }
 
 /**
- * Marketplace breed pages grouped by species key (DOG, CAT, ...). Fetched once
- * per build. Empty object on any failure so pages fall back to the static
- * link to the /breeds hub.
+ * Marketplace breed pages grouped by species key (DOG, CAT, ...), each list
+ * alphabetical. Fetched once per build. Empty object on any failure so pages
+ * fall back to the static link to the /breeds hub.
  */
 export function fetchBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
   breedPagesPromise ||= loadBreedPages();
   return breedPagesPromise;
 }
+
+/** Most breeds one /find-breeders page links to. */
+export const BREED_LINK_LIMIT = 16;
 
 export const MARKETPLACE_BREEDS_URL = `${MARKETPLACE_SITE}/breeds`;

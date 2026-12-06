@@ -9,7 +9,10 @@
  * Empty array fallback: if the API is unreachable at build time, render a
  * tasteful "We're growing" message instead of an empty grid.
  */
-import type { BreederCard } from '../lib/marketplaceData';
+import { breedersBrowseUrl, type BreederCard } from '../lib/marketplaceData';
+
+// A species label is lowercase ("dog"); headings and link labels are Title Case.
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 interface Props {
   breeders: BreederCard[];
@@ -21,8 +24,8 @@ interface Props {
 const {
   breeders,
   speciesLabel,
-  emptyHeading = `We're growing our ${speciesLabel} breeder roster`,
-  emptyBody = `${speciesLabel.charAt(0).toUpperCase() + speciesLabel.slice(1)} breeders are joining BreederHQ regularly. Check the marketplace directly for the latest listings, or come back soon.`,
+  emptyHeading = `We're Growing Our ${cap(speciesLabel)} Breeder Roster`,
+  emptyBody = `${cap(speciesLabel)} breeders are joining BreederHQ regularly. Check the marketplace directly for the latest listings, or come back soon.`,
 } = Astro.props;
 
 function locationLabel(b: BreederCard): string {
@@ -44,7 +47,7 @@ function breedSummary(b: BreederCard): string {
   <section class="py-16 px-4">
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl font-bold text-gray-900 mb-8">
-        {speciesLabel ? `${speciesLabel.charAt(0).toUpperCase() + speciesLabel.slice(1)} breeders on BreederHQ` : 'Breeders on BreederHQ'}
+        {`${cap(speciesLabel)}${speciesLabel ? ' ' : ''}Breeders on BreederHQ`}
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {breeders.map((b) => {
@@ -95,12 +98,12 @@ function breedSummary(b: BreederCard): string {
                   <div class="flex flex-wrap gap-1.5 mb-3">
                     {b.badges?.healthTesting && (
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
-                        Health testing attested
+                        Health Testing Attested
                       </span>
                     )}
                     {b.badges?.quickResponder && (
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                        Quick responder
+                        Quick Responder
                       </span>
                     )}
                     {b.badges?.experiencedBreeder && (
@@ -124,12 +127,17 @@ function breedSummary(b: BreederCard): string {
                   </p>
                 )}
 
-                <p class="text-[hsl(24,95%,53%)] font-semibold text-sm">View profile →</p>
+                <p class="text-[hsl(24,95%,53%)] font-semibold text-sm">View Profile →</p>
               </div>
             </a>
           );
         })}
       </div>
+      <p class="mt-8 text-center">
+        <a href={breedersBrowseUrl(speciesLabel)} class="text-emerald-700 hover:underline font-medium">
+          {`See All ${cap(speciesLabel)}${speciesLabel ? ' ' : ''}Breeders on the Marketplace`} &rarr;
+        </a>
+      </p>
     </div>
   </section>
 ) : (
@@ -141,7 +149,7 @@ function breedSummary(b: BreederCard): string {
         href="https://marketplace.breederhq.com/breeders"
         class="inline-block bg-[hsl(24,95%,53%)] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[hsl(24,95%,48%)] transition"
       >
-        Visit the marketplace
+        Visit the Marketplace
       </a>
     </div>
   </section>

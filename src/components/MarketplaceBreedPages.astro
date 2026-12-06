@@ -2,10 +2,13 @@
 /**
  * Links from a /find-breeders page to the marketplace's public breed pages,
  * so buyers and crawlers can follow them. The list is read at build time
- * (fetchBreedPages); when the fetch fails or a species has no pages yet, only
- * the static link to the /breeds hub renders. Plain anchors, no client JS.
+ * (fetchBreedPages) and bounded: at most BREED_LINK_LIMIT breeds, each with its
+ * breed page and, where one exists, its stud services page, then a link to the
+ * full breed index. State pages are not listed; they live behind the breed
+ * pages. When the fetch fails or a species has no pages yet, only the static
+ * link to the /breeds hub renders. Plain anchors, no client JS.
  */
-import { fetchBreedPages, MARKETPLACE_BREEDS_URL, type SpeciesKey } from '../lib/marketplaceData';
+import { BREED_LINK_LIMIT, fetchBreedPages, MARKETPLACE_BREEDS_URL, type BreedPageLinks, type SpeciesKey } from '../lib/marketplaceData';
 
 interface Props {
   /** Omit on the all-species page. */
@@ -18,12 +21,30 @@ const { species, speciesLabel } = Astro.props;
 const MARKETPLACE_SITE = 'https://marketplace.breederhq.com';
 
 const all = await fetchBreedPages();
-const breeds = species
-  ? all[species] || []
-  : Object.values(all).flat().sort((a, b) => a.name.localeCompare(b.name));
+
+// The breed index carries no breeder or listing counts, so the order is
+// alphabetical. On the all-species page, take breeds from each species in
+// turn so one species does not fill the whole list.
+let breeds: BreedPageLinks[];
+if (species) {
+  breeds = (all[species] || []).slice(0, BREED_LINK_LIMIT);
+} else {
+  const groups = Object.keys(all).sort().map((k) => all[k]);
+  breeds = [];
+  for (let i = 0; breeds.length < BREED_LINK_LIMIT && groups.some((g) => i < g.length); i++) {
+    for (const g of groups) {
+      if (i < g.length && breeds.length < BREED_LINK_LIMIT) breeds.push(g[i]);
+    }
+  }
+  breeds.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 const heading = speciesLabel
   ? `${speciesLabel.charAt(0).toUpperCase() + speciesLabel.slice(1)} Breeds on the Marketplace`
   : 'Breeds on the Marketplace';
+const browseLabel = speciesLabel
+  ? `Browse All ${speciesLabel.charAt(0).toUpperCase() + speciesLabel.slice(1)} Breeds`
+  : 'Browse All Breeds';
 ---
 
 <section class="py-16 px-4 bg-stone-50">
@@ -32,33 +53,24 @@ const heading = speciesLabel
     {breeds.length > 0 ? (
       <>
         <p class="text-gray-700 mb-8">
-          Each breed page lists the breeders who have published that breed on the marketplace, with pages by state where breeders are listed.
+          Each breed page lists the breeders who have published that breed on the marketplace.
         </p>
-        <div class="grid md:grid-cols-2 gap-6">
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3">
           {breeds.map((b) => (
-            <div class="bg-white border border-stone-200 rounded-xl p-5">
-              <h3 class="text-lg font-bold text-gray-900 mb-2">
-                <a href={`${MARKETPLACE_SITE}${b.path}`} class="hover:underline">{b.name} Breeders</a>
-              </h3>
+            <li>
+              <a href={`${MARKETPLACE_SITE}${b.path}`} class="font-semibold text-gray-900 hover:underline">{b.name} Breeders</a>
               {b.studPath && (
-                <p class="text-sm mb-2">
-                  <a href={`${MARKETPLACE_SITE}${b.studPath}`} class="text-emerald-700 hover:underline font-medium">{b.name} Stud Services</a>
-                </p>
+                <span class="block text-sm">
+                  <a href={`${MARKETPLACE_SITE}${b.studPath}`} class="text-emerald-700 hover:underline">{b.name} Stud Services</a>
+                </span>
               )}
-              {b.states.length > 0 && (
-                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {b.states.map((s) => (
-                    <li><a href={`${MARKETPLACE_SITE}${s.path}`} class="text-emerald-700 hover:underline">{s.name}</a></li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </>
     ) : null}
     <p class={breeds.length > 0 ? 'mt-8 text-center' : 'text-gray-700'}>
-      <a href={MARKETPLACE_BREEDS_URL} class="text-emerald-700 hover:underline font-medium">Browse All Breeds on the Marketplace &rarr;</a>
+      <a href={MARKETPLACE_BREEDS_URL} class="text-emerald-700 hover:underline font-medium">{browseLabel} &rarr;</a>
     </p>
   </div>
 </section>
