@@ -148,7 +148,7 @@ export const planCategories: FeatureCategory[] = [
       { name: "All Listing Types (Animal, Breeding, Service, Program)" },
       { name: "Booking Management" },
       { name: "Breeding Programs" },
-      { name: "Free Breeder Service Listings" },
+      { name: "Breeder Service Listings" },
     ],
   },
   {
