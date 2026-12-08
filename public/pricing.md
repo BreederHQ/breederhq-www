@@ -34,7 +34,7 @@ Contact: https://breederhq.com/contact
 
 ## Marketplace Listings
 
-Breeder marketplace listings carry no fee today, and any future listing fee would be flat, never a percentage of a sale. Service providers and facilities list free, with no commissions, per-lead charges, or per-booking cut.
+Breeder marketplace listings carry no fee today, and any future listing fee would be flat, never a percentage of a sale. Service providers and facilities have no listing fee today, with no commissions, per-lead charges, or per-booking cut.
 
 BreederHQ never takes a cut of animal transactions. Breeders handle their own transactions and keep every dollar of their deals. Buyers pay nothing to browse, message, join a waitlist, or transact.
 

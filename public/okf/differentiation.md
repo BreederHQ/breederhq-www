@@ -27,7 +27,7 @@ Every marketing surface leads with **Scout AI**, **the native mobile app**, and 
 3. Rules-based automation across the offspring lifecycle. Offspring-born, listing-live, waitlist-opens, deposit-collected, contract-sent, protocols-scheduled, buyer-portal-provisioned. No competitor automates any link, let alone the full chain.
 4. Buyer-facing surface as a first-class product (client portal with e-signatures, payment tracking, photo updates, direct messaging, document library).
 5. Facilities and bookings capability with real slot-booking, capacity, and buffer mechanics across 8 categories at no listing fee, no per-booking cut.
-6. Free to list across the entire marketplace surface, no commissions, no per-booking cut, no per-lead fee. Breeders keep what they earn; buyers pay nothing.
+6. No listing fee today across the entire marketplace surface, no commissions, no per-booking cut, no per-lead fee. Breeders keep what they earn; buyers pay nothing.
 7. Substantive transparency layer on every listing. OFA/PennHIP/Embark/UC Davis/Paw Print records with lab source. Allele-level genetics. Multi-gen COI. Titles + competition results with verification status. Rearing protocols completed. Weight/growth sparklines with anomaly alerts. Lethal-combination warnings from recorded results.
 8. Audit-ready by default. Health records, vaccination logs, medication logs with withdrawal periods, milk/production records, parasite-management logs, ownership provenance, timestamped signed contracts, financial ledger, movement records, all exportable, all timestamped.
 9. Embed widget syncs live listings to the breeder's own website (Squarespace, Wix, WordPress, Shopify, GoDaddy, HTML) in real time from BreederHQ as the source of truth, with listings created automatically and de-listed automatically when an animal is sold.
@@ -35,7 +35,7 @@ Every marketing surface leads with **Scout AI**, **the native mobile app**, and 
 11. Communications Hub unifies email and DMs with rule-based auto-replies (enabled per account).
 12. Species-specific breeding cycle tools with heat tracking (Full vs Likely windows), hormone testing windows, progesterone tracking, species-appropriate gestation calendars, and dashboards for whelping, foaling, kidding, lambing, kindling, calving, queening.
 13. Network animal identity (GAID + Exchange Code) for real provenance across the network.
-14. The only platform that gives animal-related service providers a free business listing together with tools to run the business (dashboard, invoicing, Stripe payments, messaging, financials, booking questions, media vault, marketing tools, testimonials and endorsements, team users, credentials). No commissions, no per-lead charges, no per-booking cut.
+14. The only platform that gives animal-related service providers a business listing, with no listing fee today, together with tools to run the business (dashboard, invoicing, Stripe payments, messaging, financials, booking questions, media vault, marketing tools, testimonials and endorsements, team users, credentials). No commissions, no per-lead charges, no per-booking cut.
 15. Built to serve a community, not three customer segments: breeders, service providers, and the buyers who rely on both are connected. Breeders recommend providers, providers endorse breeders and other providers, and the recipient controls what shows, so buyers see who the professionals around a listing trust. Professionals vouching for each other, not BreederHQ verification.
 
 ## How Alternatives Fall Short
@@ -95,7 +95,7 @@ Every marketing surface leads with **Scout AI**, **the native mobile app**, and 
 
 - Dog parks only. Their market is dog-park rental for dog owners.
 - Takes a percentage cut on every booking.
-- BreederHQ's facilities layer covers 8 categories (dog parks, equine, livestock, indoor training, boarding, wash and grooming, events and shows, specialty), free to list, no per-booking cut, with a professional-audience mix (breeders, working homes, event planners, breed clubs) that dog-park rental sites cannot deliver.
+- BreederHQ's facilities layer covers 8 categories (dog parks, equine, livestock, indoor training, boarding, wash and grooming, events and shows, specialty), no listing fee today, no per-booking cut, with a professional-audience mix (breeders, working homes, event planners, breed clubs) that dog-park rental sites cannot deliver.
 
 ## Comparison Pages on breederhq.com
 
