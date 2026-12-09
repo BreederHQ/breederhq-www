@@ -135,7 +135,7 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .tl b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .bub{position:absolute;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2);border:0;cursor:pointer}
 .bub svg{width:26px;height:26px}
-.chatrow{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,40px);align-items:center;background:var(--bg);padding:clamp(18px,3vw,40px);border-radius:12px}
+.chatrow{background:var(--bg);padding:clamp(16px,3vw,32px)}
 .cw{max-width:380px;width:100%;justify-self:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 16px 40px rgba(0,0,0,.14);overflow:hidden;font-family:var(--wb)}
 .cw header{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .av{width:42px;height:42px;border-radius:50%;overflow:hidden;position:relative;flex:none;background:var(--soft)}
@@ -169,9 +169,6 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .af button{border:0;background:var(--brand);color:#fff;border-radius:20px;padding:0 14px;min-height:40px;cursor:pointer}
 .stat{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px;color:#5b5f64}
 .stat b{color:#1b1d1f;font-weight:700}
-.acts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px 0;background:#fff;border-top:1px solid #e1dfda}
-.acts2 button{font-size:12px;font-weight:700;min-height:34px;border-radius:10px;border:1px solid #f0c3a3;background:#fff7f1;color:#9a4512;cursor:pointer}
-.acts2 button[disabled]{opacity:.45;cursor:default}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #e1dfda;padding:6px 4px 12px;font-size:10px;text-align:center;color:#5b5f64}
 .tabs span::before{content:"";display:block;width:18px;height:18px;margin:0 auto 2px;border-radius:5px;background:#d8d5cf}
 .tabs span.on{color:var(--brand);font-weight:700}
@@ -183,7 +180,6 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .apcard b{display:block;font-size:13px;margin-bottom:4px}
 .apcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}
 .apcard dt{color:#5b5f64}.apcard dd{margin:0}
-.acts2 button.blk{border-color:#d8d5cf;background:#f4f3f1;color:#5b5f64}
 .plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .plat div{background:#fff;border:1px solid var(--cline);border-radius:12px;padding:16px}
 .plat b{display:block;font-size:17px;margin-bottom:4px}
@@ -266,6 +262,116 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 @media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}.set{position:static;order:2}.col{order:1}}
 @media(max-width:760px){.pp,.lr,.chatrow,.inst,.par{grid-template-columns:minmax(0,1fr)}.lr:nth-child(even) .ph{order:0}.car{grid-auto-columns:minmax(220px,78%)}.fld{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.note,.ph .alt,.tg span::after{transition:none}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;background:#fff;border:1px solid var(--cline);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.ctl .lb2{margin-bottom:4px}
+.ctl .hint{flex:1 1 280px;margin:0}
+.seg button[disabled]{opacity:.5;cursor:default}
+.sl{font-size:17px;margin:0 0 8px}
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.pcol{display:grid;gap:10px;justify-items:center}
+.pcol .sl{justify-self:start}
+.pcol .seg{justify-content:center}
+.bcol{display:grid;gap:22px}
+.web{margin-top:26px}
+.phone{position:relative}
+#pbody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.note{z-index:6}
+.scr.lock{background:#16171a;color:#fff}
+.am{overflow-y:auto;align-content:start}
+.ptop{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid #e1dfda;min-height:52px}
+.ptop h2{margin:0;font-size:16px;line-height:1.2;flex:1}
+.pi{min-width:40px;min-height:40px;border:0;background:none;border-radius:10px;font-size:24px;line-height:1;cursor:pointer;color:#1b1d1f}
+.pname{flex:1;text-align:left;border:0;background:none;cursor:pointer;min-height:40px;padding:0 4px;border-radius:10px}
+.pname b,.pname small{display:block}
+.pname b{font-size:16px}
+.pname small{font-size:12px;color:#5b5f64}
+#pt:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.pseg{padding:8px 10px 0}
+.pseg .seg{flex-wrap:nowrap}
+.pseg .seg button{flex:1;font-size:13px;padding:6px 8px}
+.pbody{flex:1;overflow-y:auto;padding:12px;display:grid;gap:10px;align-content:start;font-size:14px}
+.pbody h3,.wb h3{margin:0 0 4px;font-size:13px;color:#5b5f64}
+.sp{margin:0;font-size:13px;color:#5b5f64}
+.mu{color:#5b5f64;font-size:13px}
+.unc{font-size:12px;color:#9a4512;text-align:center;margin:-2px 0 2px}
+.pbody .unc,.wb .unc{text-align:left}
+.pnx{display:flex;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid #e1dfda}
+.pnx .go{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--brand);color:#1b1d1f;font-weight:700;font-size:15px;cursor:pointer}
+.pnx .mo{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #d8d5cf;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.scrim{position:absolute;inset:0;z-index:3;border:0;width:100%;background:rgba(0,0,0,.35);cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:10px 12px 14px;display:grid;gap:6px;color:#1b1d1f}
+.sheet button{min-height:44px;text-align:left;padding:0 12px;border:1px solid #e1dfda;border-radius:10px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.sheet button.dng,.wbtn.dng{color:#9b1c1c;border-color:#e6b9b9}
+.lk{flex:1;padding:26px 14px;display:flex;flex-direction:column;gap:16px}
+.lkt{text-align:center;font-size:54px;font-weight:500;line-height:1;margin-top:10px}
+.lkn{background:rgba(255,255,255,.96);color:#1b1d1f;border-radius:18px;padding:12px;display:grid;gap:4px;font-size:14px}
+.lkh{display:flex;justify-content:space-between;font-size:12px;color:#5b5f64}
+.lkn small{color:#5b5f64;font-size:12px}
+.lkn p{margin:2px 0 6px}
+.lkn form{display:flex;gap:6px}
+.lkn input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1px solid #d8d5cf;border-radius:22px;padding:0 12px}
+.lkn form button{min-width:64px;border:0;border-radius:22px;background:var(--brand);color:#1b1d1f;font-weight:700;cursor:pointer}
+.lko{min-height:44px;border:1px solid #d8d5cf;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;margin-top:4px}
+.lke{text-align:center;color:#d6d8dc;font-size:14px;margin:30px 10px}
+.row2{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #e1dfda;border-radius:12px;padding:10px;min-height:56px}
+button.row2{cursor:pointer}
+.row2.on{border-color:var(--brand)}
+.ini{width:38px;height:38px;border-radius:50%;background:#e1dfda;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.rt{flex:1;display:block;overflow:hidden}
+.rt b,.rt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt b{font-size:14px}
+.rt small{color:#5b5f64;font-size:12px}
+.site{display:inline-block;font-size:11px;background:#ecebe8;color:#3a3d41;border-radius:999px;padding:1px 8px;margin-top:3px}
+.bdg{min-width:22px;height:22px;border-radius:11px;background:var(--brand);color:#1b1d1f;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px;flex:none}
+.hd{width:100%;min-height:40px;border:1px dashed #cfcac2;background:#fbfaf8;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.hlist li{background:#fff;border:1px solid #e1dfda;border-radius:10px;padding:6px 10px}
+.hlist small{display:block;color:#5b5f64;font-size:11px}
+.pipe{display:flex;flex-wrap:wrap;gap:4px}
+.pipe span{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #d8d5cf;color:#5b5f64;background:#fff}
+.pipe span.on{background:#1b1d1f;color:#fff;border-color:#1b1d1f}
+.pgrid{display:grid;gap:6px}
+.po{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #d8d5cf;background:#fff;border-radius:12px;padding:6px 10px;cursor:pointer;text-align:left;width:100%;font-size:14px;font-weight:700}
+.po[aria-pressed=true]{border:2px solid var(--brand);background:#fff7f1}
+.po img{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none}
+.po span b,.po span small{display:block}
+.po small{font-weight:400;color:#5b5f64;font-size:12px}
+.big2{min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;background:var(--brand);color:#1b1d1f;width:100%}
+.big2.alt{background:#fff;border:1px solid #d8d5cf}
+.big2[disabled],.wbtn[disabled]{opacity:.5;cursor:default}
+.cw .cd{display:grid;gap:8px;padding:12px 16px}
+.cd label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.cd .btn{width:100%}
+.cdh{margin:0;font-size:13px;color:var(--muted)}
+.mail{background:#fff;color:#1b1d1f;border:1px solid #d8d5cf;border-radius:12px;overflow:hidden;font-family:var(--wb);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.mh{display:grid;gap:2px;padding:12px 16px;background:#f7f6f3;border-bottom:1px solid #e6e4de;font-size:14px}
+.mh b{display:inline-block;min-width:60px;color:#5b5f64;font-weight:500}
+.mb{padding:16px;display:grid;gap:10px;justify-items:start}
+.mb p{margin:0}
+.mb .mu{font-size:14px}
+.wapp{background:#fff;border:1px solid var(--cline);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.09);font-size:14px}
+.wg{display:grid;grid-template-columns:230px minmax(0,1fr) 270px;min-height:460px}
+.wl,.wb{padding:12px;display:grid;gap:8px;align-content:start;background:#f7f6f3}
+.wl{border-right:1px solid var(--cline)}
+.wb{border-left:1px solid var(--cline);gap:12px}
+.wh{font-size:15px}
+.wt{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.wth{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.wth small{display:block;color:var(--cmut);font-size:12px}
+.wm{display:grid;gap:8px;align-content:start;min-height:140px;max-height:300px;overflow-y:auto;font-size:14px}
+.wm .m{background:#f1efeb}
+.wm .m.me{background:var(--brand);color:#fff}
+.wm .m.sys{background:#fdeee3}
+.wpn{border:1px solid var(--cline);border-radius:10px;padding:10px 12px;display:grid;gap:8px;background:#fbfaf8}
+.wa{display:flex;flex-wrap:wrap;gap:8px}
+.wbtn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #d8d5cf;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.wbtn.pri{background:var(--brand);border-color:var(--brand);color:#1b1d1f}
+.wf{display:flex;gap:8px}
+.wf input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1px solid #d8d5cf;border-radius:8px;padding:0 12px}
+.wb .apcard,.wpn .apcard{font-size:13px}
+@media(min-width:1021px) and (max-width:1300px),(max-width:900px){.wg{grid-template-columns:200px minmax(0,1fr)}.wb{grid-column:1/-1;border-left:0;border-top:1px solid var(--cline)}}
+@media(max-width:640px){.wg{grid-template-columns:minmax(0,1fr)}.wl{border-right:0;border-bottom:1px solid var(--cline)}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -348,7 +454,10 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <div class="row"><span class="lb2">Bubble Position</span><div class="seg" data-key="bpos"></div></div>
 <div class="row"><label class="lb2" for="greet">Greeting</label><input type="text" class="ti" id="greet" data-key="greet"></div>
 <div class="row"><label class="tg">Away Mode<input type="checkbox" data-key="away"><span></span></label>
-<p class="hint">Away Mode shows your hours and collects a phone number or email, so the lead waits in your inbox.</p></div>
+<p class="hint">Away Mode shows your hours and still collects name and email, so the lead waits in your inbox.</p></div>
+<div class="row"><span class="lb2">Required Details</span><p class="hint" style="margin:0 0 4px">Name and Email are always asked with the first message, so you can reply even after a buyer leaves your site.</p><label class="tg">Ask for Phone (Optional)<input type="checkbox" data-key="reqph"><span></span></label></div>
+<div class="row"><span class="lb2">Reply Hours</span><div class="seg" data-key="hours"></div></div>
+<div class="row"><span class="lb2">Notify Me</span><div class="seg" data-key="notify"></div><p class="hint">Applications Only still keeps every message in your inbox.</p></div>
 </details>
 </aside>
 
@@ -378,17 +487,30 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 </section>
 
 <section id="chatsec">
-<div class="cap"><h2>Chat Straight to the App Where You Run Your Business</h2><p>A buyer asks about a puppy on your website, and it arrives in your BreederHQ app, next to your litters, buyers, contracts and payments. From the conversation you can send an application, which adds them to your contacts as a prospect, review their answers, approve or decline them, reserve the puppy or add them to the waitlist, send the contract, and see what they have bought from you before. Someone you never want to hear from again can be blocked in one tap. Try it: send a message from the website, then use the buttons on the phone.</p></div>
-<div class="win" id="w3"><div class="chatrow">
-<div class="cw" id="cw"></div>
-<div class="phone" aria-label="Your phone"><div class="scr">
+<div class="cap"><h2>Chat Straight to the App Where You Run Your Business</h2><p>A buyer messages you from your website and leaves a name and email with it. You get a push on your phone, and the message waits in your BreederHQ inbox. From the conversation you run the sale: send an application, review it, approve or decline, reserve a puppy or add a waitlist spot, and send the contract. Your phone leads, and everything it does your web inbox does too. Try it: send the message from the website chat, then work the conversation on the phone.</p></div>
+<div class="ctl" id="ctl"></div>
+<div class="duo">
+<div class="pcol">
+<h3 class="sl">Your Phone</h3>
+<div class="seg" id="scrs" role="group" aria-label="Phone screens"></div>
+<div class="phone" aria-label="Your phone"><div class="scr" id="pscr">
 <div class="sb"><span>9:41</span><span>5G</span></div>
-<div class="note" id="note"><b><span>BreederHQ</span><span>now</span></b><p id="notetxt"></p></div>
-<div class="ah"><b>Emily Ross</b><small>From your website · peacemountainpuppy.com</small><span class="chip" id="chip"></span><div class="stat" id="stat"></div></div>
-<div class="am" id="am"></div>
-<div class="acts2" id="acts2"></div><form class="af" id="af"><input id="reply" aria-label="Reply from the BreederHQ app" placeholder="Reply"><button type="submit">Send</button></form><div class="tabs" aria-label="BreederHQ app sections"><span>Today</span><span>Litters</span><span>Buyers</span><span class="on">Messages</span><span>Money</span></div>
+<div class="note" id="note" role="status"><b><span>BreederHQ</span><span>now</span></b><p id="notetxt"></p></div>
+<div id="pbody"></div>
+<div class="tabs" id="ptabs" aria-label="BreederHQ app sections"><span>Today</span><span>Litters</span><span>Buyers</span><span class="on">Messages</span><span>Money</span></div>
 </div></div>
-</div></div>
+</div>
+<div class="bcol">
+<div><h3 class="sl">On Your Website</h3>
+<div class="win" id="w3"><div class="bar"><i></i><i></i><i></i><b id="url3"></b></div><div class="chatrow"><div class="cw" id="cw"></div></div></div></div>
+<div><h3 class="sl">In the Buyer's Inbox</h3>
+<div class="win" id="w4"><div class="chatrow"><div id="mail"></div></div></div>
+<p class="hint">If the buyer has left your site, your reply goes to their email with a private link that reopens the conversation. Opening it, or submitting an application, confirms the email.</p></div>
+</div>
+</div>
+<div class="web"><h3 class="sl">On Your Computer</h3>
+<div class="wapp"><div class="bar"><i></i><i></i><i></i><b>app.breederhq.com/inbox</b></div><div class="wg" id="wg"></div></div>
+<p class="hint">The same conversation, the same actions and the same history as on your phone.</p></div>
 </section>
 
 <section>
@@ -422,7 +544,7 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <div><b class="ih">For Your Web Designer</b><p class="hint" style="margin:0 0 10px">One snippet brings the listings, and one line adds the chat to every page. Your style settings live in BreederHQ, so this code never changes.</p><div class="code" id="code"></div><button class="cp" id="cp" type="button">Copy Snippet</button></div>
 </div>
 </section>
-<p class="sample">A concept using photos from peacemountainpuppy.com. Puppy names other than Aspen and Breckenridge, the parents, test results, dates, deposit and the buyer Emily Ross are sample content.</p>
+<p class="sample">A concept using photos from peacemountainpuppy.com. Puppy names other than Aspen and Breckenridge, the parents, test results, dates, deposit, the buyer Emily Ross, her email address, her earlier conversations and purchase, her application answers, the sample spam message and the agreement names are sample content.</p>
 </div>
 </div>
 
@@ -440,7 +562,7 @@ const corners={square:["Square","0px","0px","2px","4px"],soft:["Soft","10px","8p
 const accents=[["site","#5f7359","Site Accent"],["x1","#1e211d","Black"],["x2","#8a6a3a","Bronze"],["x3","#7a5566","Plum"],["x4","#3f5f78","Slate Blue"],["x5","#b08a4e","Gold"]];
 const fonts={site:["From My Website",site.display,site.body],classic:["Classic Serif",'"Playfair Display",serif','"Lato",sans-serif'],modern:["Clean Modern",'"Montserrat",sans-serif','"Nunito Sans",sans-serif'],romantic:["Soft Romantic",'"Fraunces",serif','"Nunito Sans",sans-serif'],editorial:["Editorial",'"Libre Baskerville",serif','"Lato",sans-serif']};
 const bgs={white:["White","#ffffff","#1e211d","#62675f","#e6e4de","#f3f1ec"],cream:["Cream","#faf6ee","#2a2620","#6b6357","#e9e1d2","#f1eadc"],stone:["Stone","#eeece7","#23251f","#5f625a","#d9d6ce","#e3e0d8"],blush:["Blush","#fbf4f2","#2d2326","#6e5e62","#ecdcd8","#f4e6e2"],evening:["Evening","#1c1d1b","#f1eee7","#b3ada2","#3a3b35","#2a2b27"]};
-const opts={lay:layouts,cols:{"2":["2"],"3":["3"],"4":["4"]},spc:{compact:["Compact"],bal:["Balanced"],airy:["Airy"]},sort:{listed:["Your Order"],avail:["Available First"]},font:fonts,bgc:bgs,btn:{filled:["Filled"],outline:["Outline"],link:["Underlined"]},cor:corners,shape:{portrait:["Portrait"],square:["Square"],landscape:["Landscape"],arch:["Arch"]},card:{plain:["Plain"],framed:["Framed"],shadow:["Lifted"],overlay:["Name on Photo"]},hov:{second:["Second Photo"],zoom:["Gentle Zoom"],none:["None"]},lbl:{tag:["Tag"],ribbon:["Ribbon"],soft:["Soft"],none:["Hidden"]},rlab:{reserve:["Reserve"],apply:["Apply"],inquire:["Inquire"]},gal:{side:["Side by Side"],stack:["Photo on Top"]},bstyle:{icon:["Icon"],words:["Icon and Words"]},bpos:{right:["Right"],left:["Left"]}};
+const opts={lay:layouts,cols:{"2":["2"],"3":["3"],"4":["4"]},spc:{compact:["Compact"],bal:["Balanced"],airy:["Airy"]},sort:{listed:["Your Order"],avail:["Available First"]},font:fonts,bgc:bgs,btn:{filled:["Filled"],outline:["Outline"],link:["Underlined"]},cor:corners,shape:{portrait:["Portrait"],square:["Square"],landscape:["Landscape"],arch:["Arch"]},card:{plain:["Plain"],framed:["Framed"],shadow:["Lifted"],overlay:["Name on Photo"]},hov:{second:["Second Photo"],zoom:["Gentle Zoom"],none:["None"]},lbl:{tag:["Tag"],ribbon:["Ribbon"],soft:["Soft"],none:["Hidden"]},rlab:{reserve:["Reserve"],apply:["Apply"],inquire:["Inquire"]},gal:{side:["Side by Side"],stack:["Photo on Top"]},bstyle:{icon:["Icon"],words:["Icon and Words"]},bpos:{right:["Right"],left:["Left"]},hours:{a:["8 am to 8 pm"],b:["9 am to 5 pm"]},notify:{all:["Every Message"],apps:["Applications Only"]}};
 const looks={
 lodge:["Mountain Lodge",{lay:"collection",cols:"3",spc:"bal",font:"site",bgc:"white",acc:"site",btn:"filled",cor:"square",shape:"portrait",card:"plain",hov:"second",lbl:"tag"},["#ffffff","#5f7359"]],
 minimal:["Modern Minimal",{lay:"collection",cols:"4",spc:"compact",font:"modern",bgc:"white",acc:"x1",btn:"outline",cor:"square",shape:"square",card:"plain",hov:"zoom",lbl:"soft"},["#ffffff","#1e211d"]],
@@ -451,8 +573,8 @@ evening:["Evening",{lay:"collection",cols:"2",spc:"airy",font:"editorial",bgc:"e
 const styleKeys=new Set(Object.keys(looks.lodge[1]));
 const st=Object.assign({preset:"lodge",sort:"listed",prices:true,showres:true,meta:true,vids:true,filt:true,rlab:"reserve",par:true,tl:true,facts:true,gal:"side",chat:true,bstyle:"icon",bpos:"right",away:false,custom:"#5f7359",
  hd:"Available Puppies",sh:"Raised in our home in the hills, ready for theirs.",greet:"Hi! Ask me anything about the Winter Litter.",
- sel:"willow",flt:"All",rsv:false,
- thread:[{me:true,t:"Hi! Is Willow still available for a mid-December pickup?"},{me:false,t:"She is! Willow goes home December 16. Would you like a video call to meet her this week?"}]},looks.lodge[1]);
+ sel:"willow",flt:"All",rsv:false,buyer:"new",reqph:true,hours:"a",notify:"all",
+ thread:[]},looks.lodge[1]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("en-US");
@@ -497,29 +619,139 @@ ${st.par?`<div class="h5">The Parents</div><div class="par">
 <div class="pc"><div class="ph">${art("gold")}</div><div><b>Atlas</b><span class="mt">Father · 26 lb</span><ul><li>OFA Hips Excellent, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div></div>`:""}
 ${st.tl?`<div class="h5">${esc(p.name)}'s Path Home</div><div class="tl"><div class="on"><b>Born</b>Oct 21</div><div class="on"><b>Vet Check and First Shots</b>Dec 2</div><div><b>Ready for Home</b>Dec 16</div></div>`:""}`}
 const orig=pups.map(x=>x.status);
-let flow={step:0,blocked:false,contact:false,declined:false};
+const SITE="peacemountainpuppy.com";
+const stages=["New Inquiry","Application Sent","Application Received","Approved","Reserved","Contract Sent"];
+const reasons=["Not the Right Fit","Home Is Not Suitable","Litter Is Full"];
+const tmpls={pa:"Puppy Purchase Agreement",ph:"Pet Home Agreement"};
+const hours={a:["8 am to 8 pm","8 am"],b:["9 am to 5 pm","9 am"]};
+const earlier=[["Website Chat","March 2024","Asked about Maple"],["Marketplace Message","April 2024","Asked about pickup dates"],["Emailed Thread","May 2024","Deposit and contract for Maple"]];
 const past="Bought Maple from you in 2024";
-function statusHtml(p){
+const UNC="Same email as Emily Ross, not yet confirmed";
+const scrs=[["lock","Lock Screen"],["list","Messages"],["conv","Conversation"],["buyer","Buyer"],["app","Application"],["rsv","Reserve"],["con","Contract"]];
+const newFlow=()=>({step:0,blocked:false,contact:false,declined:false,wl:false,confirmed:false,sent:false,reopened:false,pup:"",name:"Emily Ross",email:"emily.ross@example.com",phone:"",spam:[],d:{n:"Emily Ross",e:"emily.ross@example.com",p:"",m:null}});
+const newUi=()=>({scr:"lock",more:false,confirm:false,hist:false,pf:"inbox",wf:"inbox",wp:"",wconf:false,reason:"",tmpl:"pa",rp:"",unread:0,push:null,replied:false});
+let flow=newFlow(),ui=newUi();
+const buyer=()=>flow.name||"Emily Ross";
+const first=()=>buyer().split(" ")[0];
+const confirmed=()=>flow.confirmed||flow.step>=2;
+const pastOn=()=>st.buyer==="past";
+const unc=()=>pastOn()&&!confirmed();
+const avail=()=>pups.filter(x=>x.status==="Available");
+const rpSel=()=>{const a=avail();return a.some(x=>x.id===ui.rp)?ui.rp:((a.find(x=>x.id===st.sel)||a[0]||{}).id||"")};
+const stageName=()=>flow.blocked?"Blocked":flow.declined?"Declined":flow.wl?"Waitlisted":stages[flow.step];
+const msgs=()=>st.thread.filter(m=>!m.hidden);
+const initials=()=>buyer().split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const curPup=()=>pups.find(x=>x.id===st.sel);
+function nextStep(){
+if(flow.blocked)return{a:"unblock",l:"Unblock Sender"};
+if(flow.declined||flow.step>=5)return{a:"reset",l:"Start Over"};
+if(flow.step===0)return{a:"app",l:"Send Application"};
+if(flow.step<3)return{a:"rev",l:"Review Application"};
+if(flow.step===3){const r=pups.find(x=>x.id===rpSel());return r?{a:"openres",l:"Reserve "+r.name}:{a:"wait",l:"Add to Waitlist"}}
+return{a:"opencon",l:"Send Contract"}}
+function secondary(web){
+const nx=nextStep(),o=[];
+if(!web&&flow.sent)o.push(["go","View Buyer","","buyer"]);
+if(flow.step===3&&!flow.declined&&!flow.blocked&&avail().length)o.push(["wait","Add to Waitlist","",""]);
+if(!flow.blocked)o.push([web?"wask":"askblock","Block Sender","dng",""]);
+if(nx.a!=="reset"&&flow.sent)o.push(["reset","Start Over","",""]);
+return o}
+function cardHtml(){return `<div class="apcard"><b>Application · ${esc(buyer())}</b><dl><dt>Home</dt><dd>House, fenced yard</dd><dt>Family</dt><dd>2 adults, kids 8 and 11</dd><dt>Experience</dt><dd>Golden for 13 years</dd><dt>Vet</dt><dd>Franklin Animal Clinic</dd><dt>Wants</dt><dd>Female, December pickup</dd></dl></div>`}
+const bub=m=>m.card?cardHtml():`<div class="m${m.sys?" sys":m.me?"":" me"}">${esc(m.t)}</div>`;
+const lastText=()=>{const m=[...msgs()].reverse().find(x=>!x.sys&&!x.card);return m?m.t:""};
+const pipeHtml=()=>{const cur=stageName();return `<div class="pipe">${stages.map(s=>`<span${s===cur?' class="on"':""}>${s}</span>`).join("")}${stages.includes(cur)?"":`<span class="on">${cur}</span>`}</div>`};
+function buyerInfo(){
+const earl=pastOn()?`<ul class="hlist">${earlier.map(e=>`<li><b>${e[1]}</b> · ${esc(e[2])}<small>${e[0]}</small></li>`).join("")}</ul>${unc()?`<div class="unc">${UNC}</div>`:""}`:`<p class="sp">None on file</p>`;
+return `<div><h3>Contact</h3><div>${esc(flow.email)}</div>${flow.phone?`<div>${esc(flow.phone)}</div>`:""}</div>
+<div><h3>Pipeline Stage</h3>${pipeHtml()}</div>
+<div><h3>Past Purchases</h3>${pastOn()?`<div>${past}</div>${unc()?`<div class="unc">${UNC}</div>`:""}`:`<p class="sp">None on file</p>`}</div>
+<div><h3>Application on File</h3>${flow.step>=2?cardHtml():`<p class="sp">None yet</p>`}</div>
+<div><h3>Earlier Conversations</h3>${earl}</div>`}
+const emptyP=t=>`<div class="pbody"><p class="sp">${t}</p></div>`;
+const topP=(to,label,title)=>`<div class="ptop"><button type="button" class="pi" data-act="go" data-to="${to}" aria-label="${label}">‹</button><h2 id="pt" tabindex="-1">${title}</h2></div>`;
+function sheet(){
+const scrim=`<button type="button" class="scrim" data-act="morex" aria-label="Close menu"></button>`;
+if(ui.confirm)return `${scrim}<div class="sheet" role="dialog" aria-label="Block sender"><b>Block ${esc(buyer())}?</b><p class="sp">Blocking works by email and device. They see nothing different on your website; their messages just never reach you.</p><button type="button" class="dng" data-act="block">Block Sender</button><button type="button" data-act="morex">Cancel</button></div>`;
+return `${scrim}<div class="sheet" role="dialog" aria-label="More actions"><b>More</b>${secondary(false).map(([a,l,c,to])=>`<button type="button" class="${c}" data-act="${a}"${to?` data-to="${to}"`:""}>${l}</button>`).join("")}<button type="button" data-act="morex">Close</button></div>`}
+function pLock(){
+const pk=ui.push;
+return `<div class="lk"><div class="lkt">9:41</div>${pk?`<div class="lkn" role="status"><div class="lkh"><span>BreederHQ</span><span>now</span></div><b>${esc(buyer())}</b><small>Viewing ${esc(pk.pup)} on ${SITE}</small><p>${esc(pk.t)}</p><form id="qf"><input id="qr" aria-label="Quick reply to ${esc(buyer())}" placeholder="Reply"><button type="submit">Send</button></form><button type="button" class="lko" data-act="go" data-to="conv">Open Conversation</button></div>`:`<p class="lke">${ui.replied?"Reply sent to "+esc(buyer())+".":flow.sent?"No new notifications. Your messages wait in the inbox.":"Notifications from your website chat appear here. Send a message from the chat to see one."}</p>`}</div>`}
+function pList(){
+const f=flow.spam.length;
+const seg=`<div class="pseg"><div class="seg" role="group" aria-label="Folders"><button type="button" data-act="pf" data-to="inbox" aria-pressed="${ui.pf==="inbox"}">Inbox</button><button type="button" data-act="pf" data-to="filtered" aria-pressed="${ui.pf==="filtered"}">Filtered (${f})</button></div></div>`;
+let body;
+if(ui.pf==="filtered")body=f?flow.spam.map(s=>`<div class="row2 st"><span class="ini">SP</span><span class="rt"><b>${esc(s.f)}</b><small>${esc(s.t)}</small><span class="site">Filtered</span></span></div>`).join("")+`<p class="sp">Filtered messages never send a push. Review them whenever you like.</p>`:`<p class="sp">Nothing filtered. Obvious spam lands here instead of buzzing your phone.</p>`;
+else body=flow.sent?`<button type="button" class="row2" data-act="go" data-to="conv"><span class="ini">${initials()}</span><span class="rt"><b>${esc(buyer())}</b><small>${esc(lastText())}</small><span class="site">${SITE}</span>${flow.blocked?` <span class="site">Blocked</span>`:""}</span>${ui.unread?`<span class="bdg" aria-label="${ui.unread} unread">${ui.unread}</span>`:""}</button>`:`<p class="sp">No messages yet. Send one from the website chat.</p>`;
+return `<div class="ptop"><h2 id="pt" tabindex="-1">Messages</h2></div>${seg}<div class="pbody">${body}</div>`}
+function pConv(){
+const p=curPup(),nx=nextStep(),hid=st.thread.filter(m=>m.hidden).length;
+const hist=pastOn()?`<button type="button" class="hd" data-act="hist" aria-expanded="${ui.hist}">Earlier Conversations (${earlier.length}) <span aria-hidden="true">${ui.hist?"▴":"▾"}</span></button>${unc()?`<div class="unc">${UNC}</div>`:""}${ui.hist?`<ul class="hlist">${earlier.map(e=>`<li><b>${e[1]}</b> · ${esc(e[2])}<small>${e[0]}</small></li>`).join("")}</ul>`:""}`:"";
+return `<div class="ptop"><button type="button" class="pi" data-act="go" data-to="list" aria-label="Back to Messages">‹</button><button type="button" class="pname" data-act="go" data-to="buyer" aria-label="Open buyer details for ${esc(buyer())}"><b id="pt" tabindex="-1">${esc(buyer())}</b><small>Website chat · ${SITE}</small></button></div>
+<div class="ah"><span class="chip">Viewing ${p.name} · ${p.color} ${p.sex}</span><div class="stat"><span><b>${flow.contact?"Prospect":"New Inquiry"}</b></span><span>Stage <b>${stageName()}</b></span></div></div>
+<div class="am" id="am" aria-live="polite">${hist}${msgs().slice(-6).map(bub).join("")}${flow.blocked?`<div class="m sys">Blocked by email and device. ${hid} hidden message${hid===1?"":"s"}.</div>`:""}</div>
+${flow.blocked?"":`<form class="af" id="af"><input id="reply" aria-label="Reply from the BreederHQ app" placeholder="Reply"><button type="submit">Send</button></form>`}
+<div class="pnx"><button type="button" class="go" data-act="${nx.a}">${esc(nx.l)}</button><button type="button" class="mo" data-act="more" aria-haspopup="dialog" aria-expanded="${ui.more}">More</button></div>${ui.more?sheet():""}`}
+function pBuyer(){return `${topP("conv","Back to conversation",esc(buyer()))}<div class="pbody">${buyerInfo()}</div>`}
+function pApp(){
+if(flow.step<2)return `${topP("conv","Back to conversation","Application")}${emptyP("No application yet. Send one from the conversation.")}`;
+const open=flow.step===2&&!flow.declined&&!flow.blocked;
+return `${topP("conv","Back to conversation","Application")}<div class="pbody">${cardHtml()}${open?`<div role="group" aria-label="Reason to decline"><h3>Reason to Decline</h3><div class="pgrid">${reasons.map(r=>`<button type="button" class="po" data-act="rsn" data-r="${r}" aria-pressed="${ui.reason===r}">${r}</button>`).join("")}</div></div><button type="button" class="big2" data-act="approve">Approve Application</button><button type="button" class="big2 alt" data-act="decline"${ui.reason?"":" disabled"}>Decline Application</button><p class="sp">Pick a reason to decline. It is kept on the buyer's record, and the buyer gets a kind reply.</p>`:`<p class="sp">Stage: ${stageName()}.</p>`}</div>`}
+function pRsv(){
+if(flow.step!==3||flow.declined||flow.blocked)return `${topP("conv","Back to conversation","Reserve")}${emptyP("Approve an application first, then reserve a puppy here.")}`;
+const a=avail();
+return `${topP("conv","Back to conversation","Reserve")}<div class="pbody"><div role="group" aria-label="Pick the puppy"><h3>Pick the Puppy</h3><div class="pgrid">${a.map(x=>`<button type="button" class="po" data-act="rp" data-pid="${x.id}" aria-pressed="${rpSel()===x.id}">${art(x.coat)}<span><b>${x.name}</b><small>${x.sex} · ${x.color}</small></span></button>`).join("")}</div></div>${a.length?`<div class="apcard"><b>Deposit</b>$500 requested from ${esc(first())} to hold the puppy.</div><button type="button" class="big2" data-act="res">Reserve ${esc((pups.find(x=>x.id===rpSel())||{}).name||"")}</button>`:`<p class="sp">No puppies are available right now.</p><button type="button" class="big2" data-act="wait">Add to Waitlist</button>`}<button type="button" class="big2 alt" data-act="go" data-to="conv">Cancel</button></div>`}
+function pCon(){
+if(flow.step!==4||flow.declined||flow.blocked)return `${topP("conv","Back to conversation","Contract")}${emptyP("Reserve a puppy first, then send the contract here.")}`;
+return `${topP("conv","Back to conversation","Contract")}<div class="pbody"><div role="group" aria-label="Contract template"><h3>Template</h3><div class="pgrid">${Object.entries(tmpls).map(([k,v])=>`<button type="button" class="po" data-act="tm" data-tid="${k}" aria-pressed="${ui.tmpl===k}">${v}</button>`).join("")}</div></div><div class="apcard"><b>Ready to Send</b><dl><dt>To</dt><dd>${esc(buyer())}</dd><dt>Puppy</dt><dd>${esc(flow.pup)}</dd><dt>Deposit</dt><dd>$500</dd></dl></div><button type="button" class="big2" data-act="con">Send Contract</button><button type="button" class="big2 alt" data-act="go" data-to="conv">Cancel</button></div>`}
+function ph(){
+const s=ui.scr;if(s==="conv")ui.unread=0;
+const map={lock:pLock,list:pList,conv:pConv,buyer:pBuyer,app:pApp,rsv:pRsv,con:pCon};
+let h;
+if(!flow.sent&&s!=="lock"&&s!=="list")h=`${topP("list","Back to Messages",scrs.find(x=>x[0]===s)[1])}${emptyP("No conversation yet. Send a message from the website chat to start one.")}`;
+else h=map[s]();
+$("#pbody").innerHTML=h;$("#pscr").classList.toggle("lock",s==="lock");$("#ptabs").style.display=s==="lock"?"none":"";
+const am=$("#am");if(am)am.scrollTop=am.scrollHeight}
+function wpanel(){
+if(ui.wp==="app"&&flow.step===2&&!flow.declined&&!flow.blocked)return `<div class="wpn"><b>Application Review</b>${cardHtml()}<label class="lb2" for="wrs">Reason to Decline</label><select id="wrs" class="ti" data-sel="reason"><option value="">Choose a reason</option>${reasons.map(r=>`<option${ui.reason===r?" selected":""}>${r}</option>`).join("")}</select><div class="wa"><button type="button" class="wbtn pri" data-act="approve" data-w="1">Approve Application</button><button type="button" class="wbtn" data-act="decline" data-w="1"${ui.reason?"":" disabled"}>Decline Application</button><button type="button" class="wbtn" data-act="wx">Close</button></div></div>`;
+if(ui.wp==="rsv"&&flow.step===3&&!flow.declined&&!flow.blocked){const a=avail();return `<div class="wpn"><b>Reserve a Puppy</b>${a.length?`<label class="lb2" for="wrp">Puppy</label><select id="wrp" class="ti" data-sel="rp">${a.map(x=>`<option value="${x.id}"${rpSel()===x.id?" selected":""}>${x.name} · ${x.sex} · ${x.color}</option>`).join("")}</select><p class="sp">Deposit $500 requested from ${esc(first())} to hold the puppy.</p><div class="wa"><button type="button" class="wbtn pri" data-act="res" data-w="1">Reserve ${esc((pups.find(x=>x.id===rpSel())||{}).name||"")}</button><button type="button" class="wbtn" data-act="wx">Close</button></div>`:`<p class="sp">No puppies are available right now.</p><div class="wa"><button type="button" class="wbtn pri" data-act="wait" data-w="1">Add to Waitlist</button><button type="button" class="wbtn" data-act="wx">Close</button></div>`}</div>`}
+if(ui.wp==="con"&&flow.step===4&&!flow.declined&&!flow.blocked)return `<div class="wpn"><b>Send Contract</b><label class="lb2" for="wtm">Template</label><select id="wtm" class="ti" data-sel="tm">${Object.entries(tmpls).map(([k,v])=>`<option value="${k}"${ui.tmpl===k?" selected":""}>${v}</option>`).join("")}</select><p class="sp">To ${esc(buyer())} for ${esc(flow.pup)}. Deposit $500.</p><div class="wa"><button type="button" class="wbtn pri" data-act="con" data-w="1">Send Contract</button><button type="button" class="wbtn" data-act="wx">Close</button></div></div>`;
+return ""}
+function web(){
+const f=flow.spam.length,p=curPup(),nx=nextStep();
+const fold=`<div class="seg" role="group" aria-label="Inbox folders"><button type="button" data-act="wf" data-to="inbox" aria-pressed="${ui.wf==="inbox"}">Inbox</button><button type="button" data-act="wf" data-to="filtered" aria-pressed="${ui.wf==="filtered"}">Filtered (${f})</button></div>`;
+let left,mid;
+if(ui.wf==="filtered"){
+left=f?flow.spam.map(s=>`<div class="row2 st"><span class="ini">SP</span><span class="rt"><b>${esc(s.f)}</b><small>${esc(s.t)}</small><span class="site">Filtered</span></span></div>`).join(""):`<p class="sp">Nothing filtered.</p>`;
+mid=`<div class="wt"><p class="sp">Obvious spam is filtered automatically. It never sends a push to your phone, and you can review it here whenever you like.</p></div>`}
+else{
+left=flow.sent?`<div class="row2 on"><span class="ini">${initials()}</span><span class="rt"><b>${esc(buyer())}</b><small>${esc(lastText())}</small><span class="site">${SITE}</span>${flow.blocked?` <span class="site">Blocked</span>`:""}</span>${ui.unread?`<span class="bdg" aria-label="${ui.unread} unread">${ui.unread}</span>`:""}</div>`:`<p class="sp">No messages yet.</p>`;
 const hid=st.thread.filter(m=>m.hidden).length;
-if(flow.blocked)return `<span><b>Blocked</b></span><span>${hid} hidden message${hid===1?"":"s"}</span>`;
-const labels=["New Inquiry","Application Sent","Application Received","Approved","Reserved","Contract Sent"];
-return `<span><b>${flow.contact?"Prospect":"New Inquiry"}</b></span><span>Status <b>${flow.declined?"Declined":labels[flow.step]}</b></span><span>${past}</span>`}
-function actionsHtml(p){
-if(flow.blocked)return `<button type="button" data-act="unblock">Unblock</button><button type="button" data-act="reset" class="blk">Start Over</button>`;
-if(flow.declined)return `<button type="button" data-act="reset">Start Over</button><button type="button" data-act="block" class="blk">Block Sender</button>`;
-const by=[[["app","Send Application"]],[["rev","Review Application"]],[["approve","Approve"],["decline","Decline"]],[["res","Reserve "+p.name],["wait","Add to Waitlist"]],[["con","Send Contract"]],[["reset","Start Over"]]][flow.step];
-return by.map(([k,l])=>`<button type="button" data-act="${k}">${esc(l)}</button>`).join("")+(flow.step<5?`<button type="button" data-act="block" class="blk">Block Sender</button>`:"")}
-function cardHtml(){return `<div class="apcard"><b>Application · Emily Ross</b><dl><dt>Home</dt><dd>House, fenced yard</dd><dt>Family</dt><dd>2 adults, kids 8 and 11</dd><dt>Experience</dt><dd>Golden for 13 years</dd><dt>Vet</dt><dd>Franklin Animal Clinic</dd><dt>Wants</dt><dd>Female, December pickup</dd></dl></div>`}
+mid=flow.sent?`<div class="wt"><div class="wth"><div><b>${esc(buyer())}</b><small>Website chat · ${SITE} · viewing ${p.name}</small></div><span class="chip">Stage ${stageName()}</span></div>
+<div class="wm" id="wm" aria-live="polite">${msgs().map(bub).join("")}${flow.blocked?`<div class="m sys">Blocked by email and device. ${hid} hidden message${hid===1?"":"s"}.</div>`:""}</div>
+${wpanel()}
+${ui.wconf?`<div class="wpn" role="alertdialog" aria-label="Confirm block"><b>Block ${esc(buyer())}?</b><p class="sp">Blocking works by email and device. They see nothing different on your website; their messages just never reach you.</p><div class="wa"><button type="button" class="wbtn dng" data-act="block" data-w="1">Block Sender</button><button type="button" class="wbtn" data-act="wx">Cancel</button></div></div>`:""}
+${flow.blocked?"":`<form class="wf" id="wf"><input id="wreply" aria-label="Reply from the web inbox" placeholder="Reply"><button class="wbtn pri" type="submit">Send</button></form>`}
+<div class="wa"><button type="button" class="wbtn pri" data-act="${nx.a}" data-w="1">${esc(nx.l)}</button>${secondary(true).map(([a,l,c])=>`<button type="button" class="wbtn ${c}" data-act="${a}" data-w="1">${l}</button>`).join("")}</div></div>`:`<div class="wt"><p class="sp">No conversation yet. Send a message from the website chat and it appears here, the same as on your phone.</p></div>`}
+$("#wg").innerHTML=`<div class="wl"><b class="wh">Inbox</b>${fold}${left}</div>${mid}<div class="wb"><b class="wh">Buyer</b>${flow.sent?buyerInfo():`<p class="sp">Buyer details appear with the first message.</p>`}</div>`;
+const wm=$("#wm");if(wm)wm.scrollTop=wm.scrollHeight}
+function mailHtml(){
+const r=[...st.thread].reverse().find(m=>!m.me&&!m.sys&&!m.card);
+return `<div class="mail"><div class="mh"><span><b>From</b> Peace Mountain Puppy</span><span><b>To</b> ${esc(flow.email)}</span><span><b>Subject</b> ${r?"Jennifer replied to your message":"Waiting for a reply"}</span></div>${r?`<div class="mb"><p>${esc(r.t)}</p><p class="mu">Open your conversation on ${SITE} and keep chatting there. The link is private to this email address.</p><button class="btn" type="button" data-act="reopen">Continue the Conversation</button></div>`:`<div class="mb"><p class="mu">If you leave the site before Jennifer replies, her reply arrives here with a link back to your conversation.</p></div>`}</div>`}
 function chat(){
-const p=pups.find(x=>x.id===st.sel);
+const p=curPup(),ah=hours[st.hours];
 const bb=$("#bub1");bb.style.display=st.chat?"":"none";bb.classList.toggle("wide",st.bstyle==="words");bb.classList.toggle("left",st.bpos==="left");
-$("#chip").textContent="Viewing "+p.name+" · "+p.color+" "+p.sex;
-$("#cw").innerHTML=`<header><div class="av">${art("avatar")}</div><div><b>Peace Mountain Puppy</b><small>${st.away?"Back at 8 am":"Jennifer usually replies in minutes"}</small></div></header>
+$("#ctl").innerHTML=`<div><span class="lb2" id="vlb">Visitor</span><div class="seg" role="group" aria-labelledby="vlb"><button type="button" data-v="new" aria-pressed="${st.buyer==="new"}">New Visitor</button><button type="button" data-v="past" aria-pressed="${st.buyer==="past"}">Past Buyer</button></div></div><div><span class="lb2" id="tlb">Try</span><div class="seg" role="group" aria-labelledby="tlb"><button type="button" data-sp="1"${flow.spam.length>=3?" disabled":""}>Send Sample Spam</button><button type="button" data-act="reset">Start Over</button></div></div><p class="hint">A past buyer's history shows to you, the breeder, and is marked unconfirmed until the visitor opens the emailed link or submits an application. Spam goes to Filtered with no push.</p>`;
+$("#scrs").innerHTML=scrs.map(([k,l])=>`<button type="button" data-act="go" data-to="${k}" aria-pressed="${ui.scr===k}">${l}</button>`).join("");
+$("#url3").textContent=SITE+"/puppies/"+p.id;
+const det=flow.sent?`<div class="away">We'll reply here, and by email to ${esc(flow.email)} if you leave the site.</div>`:`<form id="cd" class="cd"><label>Your Name<input name="n" required autocomplete="name" value="${esc(flow.d.n)}"></label><label>Email<input name="e" type="email" required autocomplete="email" value="${esc(flow.d.e)}"></label>${st.reqph?`<label>Phone (Optional)<input name="p" type="tel" autocomplete="tel" value="${esc(flow.d.p)}"></label>`:""}<label>Message<input name="m" required value="${esc(flow.d.m==null?"Hi! Is "+p.name+" still available for a mid-December pickup?":flow.d.m)}"></label><p class="cdh">So we can reply even if you leave the site. Your details go only to Peace Mountain Puppy.</p><button class="btn" type="submit">Send Message</button></form>`;
+$("#cw").innerHTML=`<header><div class="av">${art("avatar")}</div><div><b>Peace Mountain Puppy</b><small>${st.away?"Back at "+ah[1]:"Jennifer replies from "+ah[0]}</small></div></header>
 <div class="ctx"><div class="ph">${art(p.coat)}</div><span>Asking about <b>${esc(p.name)}</b>${st.prices?" · "+priceTxt(p):""}</span></div>
-<div class="msgs" id="cm">${st.greet?`<div class="m">${esc(st.greet)}</div>`:""}${st.thread.filter(m=>!m.sys&&!m.card).map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
-${st.away?`<div class="away">Jennifer is away until 8 am. Leave your number and she'll text you first thing.</div>`:""}
-<form id="cf"><input id="ci" aria-label="Your message" placeholder="${st.away?"Your phone or email":"Write a message"}"><button class="btn" type="submit">Send</button></form>`;
-$("#am").innerHTML=st.thread.filter(m=>!m.hidden).slice(-5).map(m=>m.card?cardHtml():`<div class="m${m.sys?" sys":m.me?"":" me"}">${esc(m.t)}</div>`).join("");$("#stat").innerHTML=statusHtml(p);$("#acts2").innerHTML=actionsHtml(p)}
+${flow.reopened?`<div class="away">Welcome back, ${esc(first())}. Your conversation was reopened from the email link.</div>`:""}
+<div class="msgs" id="cm" aria-live="polite">${st.greet?`<div class="m">${esc(st.greet)}</div>`:""}${st.thread.filter(m=>!m.sys&&!m.card).map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
+${st.away?`<div class="away">Jennifer is away until ${ah[1]}. Leave your details with your message and she will reply first thing, here and by email.</div>`:""}
+${flow.sent?`${det}<form id="cf"><input id="ci" aria-label="Your message" placeholder="Write a message"><button class="btn" type="submit">Send</button></form>`:det}`;
+$("#mail").innerHTML=mailHtml();
+ph();web()}
 function syncPanel(){document.querySelectorAll(".set input[data-key]").forEach(el=>{const v=st[el.dataset.key];if(el.type==="checkbox")el.checked=!!v;else el.value=v})}
 function all(){theme();
 document.querySelectorAll(".seg[data-key]").forEach(el=>seg(el,opts[el.dataset.key],el.dataset.key));
@@ -528,37 +760,73 @@ $("#sws").innerHTML=accents.map(a=>`<button type="button" class="sw" data-a="${a
 const cs=$("#custsw");cs.dataset.on=String(st.acc==="custom");cs.style.background=st.acc==="custom"?st.custom:"";
 $("#pre").innerHTML=Object.entries(looks).map(([k,[n,,sw]])=>`<button type="button" class="pv" data-p="${k}" aria-pressed="${st.preset===k}"><i style="background:${sw[0]}"></i><i style="background:${sw[1]}"></i><span>${esc(n)}</span></button>`).join("");
 listing();page();chat()}
-function ping(t){const n=$("#note");$("#notetxt").textContent="Emily Ross about "+pups.find(x=>x.id===st.sel).name+": "+t;n.classList.remove("show");void n.offsetWidth;n.classList.add("show");clearTimeout(ping.t);ping.t=setTimeout(()=>n.classList.remove("show"),4200)}
+function ping(t){const n=$("#note");$("#notetxt").textContent=buyer()+" about "+curPup().name+": "+t;n.classList.remove("show");void n.offsetWidth;n.classList.add("show");clearTimeout(ping.t);ping.t=setTimeout(()=>n.classList.remove("show"),4200)}
+const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function say(sys,reply){if(sys)st.thread.push({sys:true,t:sys});if(reply){st.thread.push({me:false,t:reply});ui.unread=0;ui.push=null}}
+function arrive(t){st.thread.push({me:true,t,hidden:flow.blocked});if(flow.blocked)return;ui.unread++;ui.replied=false;if(st.notify==="all"||flow.step>=2){ui.push={t,pup:curPup().name};ping(t)}}
+function breederReply(v){st.thread.push({me:false,t:v});ui.unread=0;ui.push=null}
+function run(a,w){
+const pn=curPup().name,done=()=>{if(w)ui.wp="";else ui.scr="conv";ui.more=false};
+if(a==="app"){flow.contact=true;flow.step=1;say(buyer()+" added to your contacts as a prospect for "+pn+". Application sent.","Here's my application for "+pn+". It takes about ten minutes.")}
+else if(a==="rev"){if(flow.step<2){flow.step=2;st.thread.push({sys:true,t:"Application received from "+buyer()+"."});st.thread.push({card:true})}if(w)ui.wp="app";else ui.scr="app";ui.more=false}
+else if(a==="approve"){if(flow.step!==2)return;flow.step=3;done();say("Application approved.","Great news, you're approved! Would you like to reserve "+pn+" or join the waitlist?")}
+else if(a==="decline"){if(flow.step!==2||!ui.reason)return;flow.declined=true;done();say("Application declined. Reason kept on "+first()+"'s record: "+ui.reason.toLowerCase()+".","Thank you so much for applying. We don't feel we're the right fit this time, and we wish you the very best.");ui.reason=""}
+else if(a==="openres"){if(w)ui.wp="rsv";else ui.scr="rsv";ui.more=false}
+else if(a==="res"){if(flow.step!==3)return;const r=pups.find(x=>x.id===rpSel());if(!r)return;r.status="Reserved";flow.pup=r.name;flow.step=4;done();listing();page();say(r.name+" marked Reserved. Your website shows it now. A $500 deposit is requested.",r.name+" is held for you! A $500 deposit confirms the reservation.")}
+else if(a==="wait"){if(flow.step!==3)return;flow.step=5;flow.wl=true;done();say(first()+" added to the waitlist, spot 4 of 6.","You're on our waitlist, spot 4 of 6. I'll keep you posted.")}
+else if(a==="opencon"){if(w)ui.wp="con";else ui.scr="con";ui.more=false}
+else if(a==="con"){if(flow.step!==4)return;flow.step=5;done();say("Contract sent for signature: "+tmpls[ui.tmpl]+".","Your puppy agreement is ready to sign. I'm here if you have questions.")}
+else if(a==="askblock"){ui.more=true;ui.confirm=true}
+else if(a==="wask"){ui.wconf=true}
+else if(a==="block"){flow.blocked=true;ui.more=false;ui.confirm=false;ui.wconf=false;ui.wp="";ui.push=null;say("Sender blocked by email and device. Their messages won't reach you or your inbox.","")}
+else if(a==="unblock"){flow.blocked=false;ui.more=false;say("Sender unblocked.","")}
+else if(a==="reset"){flow=newFlow();ui=newUi();pups.forEach((x,i)=>{x.status=orig[i]});st.thread=[];listing();page()}}
+function addSpam(){if(flow.spam.length<3)flow.spam.push({f:"seo-boost@cheap-leads.example",t:"Rank #1 on Google in 7 days! Reply now for a free site audit."})}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
 if(b.dataset.p){Object.assign(st,looks[b.dataset.p][1]);st.preset=b.dataset.p;all();return}
 const sg=b.closest(".seg[data-key]");if(sg){st[sg.dataset.key]=b.dataset.k;if(styleKeys.has(sg.dataset.key))st.preset="";all();return}
 if(b.closest("#sws")){st.acc=b.dataset.a;st.preset="";all();return}
 if(b.dataset.f){st.flt=b.dataset.f;listing();return}
-if(b.dataset.c){const c=$("#car");c.scrollBy({left:Number(b.dataset.c)*c.clientWidth*.8,behavior:"smooth"});return}
-if(b.dataset.id){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:"smooth",block:"start"});return}
+if(b.dataset.c){const c=$("#car");c.scrollBy({left:Number(b.dataset.c)*c.clientWidth*.8,behavior:smooth()});return}
+if(b.dataset.id){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:smooth(),block:"start"});return}
 if(b.id==="rbtn"){st.rsv=!st.rsv;page();return}
-if(b.id==="ask"||b.id==="bub1"){$("#chatsec").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=$("#ci");if(i)i.focus({preventScroll:true})},500);return}
-const a=b.dataset.act;if(a){const p=pups.find(x=>x.id===st.sel);const say=(sys,reply)=>{if(sys)st.thread.push({sys:true,t:sys});if(reply)st.thread.push({me:false,t:reply})};
-if(a==="app"){flow.contact=true;flow.step=1;say("Emily Ross added to your contacts as a prospect for "+p.name+". Application sent.","Here's my application for "+p.name+". It takes about ten minutes.")}
-if(a==="rev"){flow.step=2;st.thread.push({card:true})}
-if(a==="approve"){flow.step=3;say("Application approved.","Great news, you're approved! Would you like to reserve "+p.name+" or join the waitlist?")}
-if(a==="decline"){flow.declined=true;say("Application declined. The reason is kept on Emily's record.","Thank you so much for applying. We don't feel we're the right fit this time, and we wish you the very best.")}
-if(a==="res"){flow.step=4;p.status="Reserved";listing();page();say(p.name+" marked Reserved. Your website shows it now.",p.name+" is held for you! A $500 deposit confirms the reservation.")}
-if(a==="wait"){flow.step=5;say("Emily added to the waitlist, spot 4 of 6.","You're on our waitlist, spot 4 of 6. I'll keep you posted.")}
-if(a==="con"){flow.step=5;say("Contract sent for signature.","Your puppy agreement is ready to sign. I'm here if you have questions.")}
-if(a==="block"){flow.blocked=true;say("Sender blocked. Their messages won't reach you or your inbox.","")}
-if(a==="unblock"){flow.blocked=false;say("Sender unblocked.","")}
-if(a==="reset"){flow={step:0,blocked:false,contact:false,declined:false};pups.forEach((x,i)=>{x.status=orig[i]});st.thread=st.thread.slice(0,2);listing();page()}
-chat();return}
+if(b.id==="ask"||b.id==="bub1"){$("#chatsec").scrollIntoView({behavior:smooth(),block:"start"});setTimeout(()=>{const i=$("#ci")||$("#cd input[name=m]");if(i)i.focus({preventScroll:true})},500);return}
+if(b.dataset.v){st.buyer=b.dataset.v;chat();return}
+if(b.dataset.sp){addSpam();chat();return}
+const a=b.dataset.act;if(a){
+const w=!!b.dataset.w,prev=ui.scr;
+if(a==="go"){ui.scr=b.dataset.to;ui.more=false;ui.confirm=false}
+else if(a==="hist")ui.hist=!ui.hist;
+else if(a==="more"){ui.more=!ui.more;ui.confirm=false}
+else if(a==="morex"){ui.more=false;ui.confirm=false}
+else if(a==="pf")ui.pf=b.dataset.to;
+else if(a==="wf")ui.wf=b.dataset.to;
+else if(a==="rsn")ui.reason=b.dataset.r;
+else if(a==="rp")ui.rp=b.dataset.pid;
+else if(a==="tm")ui.tmpl=b.dataset.tid;
+else if(a==="wx"){ui.wp="";ui.wconf=false}
+else if(a==="reopen"){flow.confirmed=true;flow.reopened=true}
+else run(a,w);
+chat();
+if(a==="reopen")$("#cw").scrollIntoView({behavior:smooth(),block:"center"});
+else if(ui.scr!==prev){const t=$("#pt");if(t)t.focus({preventScroll:true})}
+return}
 if(b.id==="cp"){navigator.clipboard?.writeText($("#code").textContent).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select the Snippet to Copy"});return}});
-document.addEventListener("submit",e=>{e.preventDefault();
-if(e.target.id==="cf"){const v=$("#ci").value.trim();if(!v)return;st.thread.push({me:true,t:v,hidden:flow.blocked});chat();if(!flow.blocked)ping(v);$("#ci").focus({preventScroll:true})}
-if(e.target.id==="af"){const v=$("#reply").value.trim();if(!v)return;st.thread.push({me:false,t:v});$("#reply").value="";chat()}});
+document.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id;
+if(id==="cd"){const fd=new FormData(e.target),m=String(fd.get("m")||"").trim();if(!m)return;flow.name=String(fd.get("n")||"").trim()||"Emily Ross";flow.email=String(fd.get("e")||"").trim();flow.phone=String(fd.get("p")||"").trim();flow.d.p=flow.phone;flow.sent=true;arrive(m);chat();const i=$("#ci");if(i)i.focus({preventScroll:true})}
+else if(id==="cf"){const v=$("#ci").value.trim();if(!v)return;arrive(v);chat();$("#ci").focus({preventScroll:true})}
+else if(id==="af"){const v=$("#reply").value.trim();if(!v)return;breederReply(v);chat()}
+else if(id==="wf"){const v=$("#wreply").value.trim();if(!v)return;breederReply(v);chat()}
+else if(id==="qf"){const v=$("#qr").value.trim();if(!v)return;breederReply(v);ui.replied=true;chat()}});
 document.addEventListener("input",e=>{const el=e.target;
 if(el.id==="accc"){st.acc="custom";st.custom=el.value;st.preset="";all();return}
+if(el.closest("#cd")&&el.name){flow.d[el.name]=el.value;return}
 if(el.type==="text"&&el.dataset.key&&el.closest(".set")){st[el.dataset.key]=el.value;listing();page();chat()}});
-document.addEventListener("change",e=>{const el=e.target;if(el.type==="checkbox"&&el.dataset.key&&el.closest(".set")){st[el.dataset.key]=el.checked;all()}});
+document.addEventListener("change",e=>{const el=e.target;
+if(el.dataset.sel){const m={reason:"reason",rp:"rp",tm:"tmpl"};ui[m[el.dataset.sel]]=el.value;chat();return}
+if(el.type==="checkbox"&&el.dataset.key&&el.closest(".set")){st[el.dataset.key]=el.checked;all()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(ui.more||ui.wconf)){ui.more=false;ui.confirm=false;ui.wconf=false;chat()}});
 $("#code").textContent=`<!-- Peace Mountain Puppy puppies, by BreederHQ -->\n<div data-bhq-embed="peace-mountain"></div>\n<script src="https://embed.breederhq.com/v2.js" async></`+`script>\n\n<!-- Chat bubble, every page -->\n<script src="https://embed.breederhq.com/chat.js"\n        data-bhq-embed="peace-mountain" async></`+`script>`;
 syncPanel();all();
 }
