@@ -276,7 +276,7 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <div class="bar"><i></i><i></i><i></i><b>peacemountainpuppy.com/puppies</b></div>
 <div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav class="w"><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
 <div class="hero" aria-hidden="true">
-<img src="img/hero.jpg" alt="">
+<img src="/breedermockups/peace-mountain/img/hero.jpg" alt="">
 <div><h3>The Winter Litter</h3><p>Hazel and Atlas · Ready for home in mid-December</p></div></div>
 <div class="sec" id="listing"></div>
 <div class="foot w"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
@@ -364,7 +364,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const money=n=>"$"+n.toLocaleString("en-US");
 const alias={apricot:"mom",gold:"dad"};
 const photos=new Set(["willow","willow2","clover","clover2","aspen","aspen2","breck","breck2","finn","finn2","mom","dad","life1","life2","avatar"]);
-const art=(key,sym="pup",cls="")=>{let k=alias[key]||key;if(sym==="pup2"&&photos.has(k+"2"))k=k+"2";return `<img class="${cls}" src="img/${k}.jpg" alt="" loading="lazy">`};
+const art=(key,sym="pup",cls="")=>{let k=alias[key]||key;if(sym==="pup2"&&photos.has(k+"2"))k=k+"2";return `<img class="${cls}" src="/breedermockups/peace-mountain/img/${k}.jpg" alt="" loading="lazy">`};
 const photo=(p,ratio)=>`<div class="ph ${ratio}">${art(p.coat)}${art(p.coat,"pup2","alt")}<span class="tag${p.status==="Reserved"?" res":""}">${p.status}</span>${p.video?`<span class="vid">${p.video}</span>`:""}</div>`;
 const priceTxt=p=>p.status==="Reserved"?"Reserved":money(p.price);
 function seg(el,opts,key){el.innerHTML=Object.entries(opts).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${v[0]}</button>`).join("")}
