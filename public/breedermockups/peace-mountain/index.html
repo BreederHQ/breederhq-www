@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Boutique Puppy Listings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito+Sans:wght@400;600&family=Fraunces:wght@500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a boutique shop window, quiet and expensive
    IDEA a professionally built breeder website where BreederHQ is invisible behind the breeder's brand
@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .flt button{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent;min-height:40px}
 .flt button[aria-pressed=true]{color:var(--wa);border-bottom:2px solid var(--wa)}
 .w{font-family:var(--wb)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(18px,2.6vw,34px)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
 .card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
 .ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--soft)}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
@@ -209,6 +209,54 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .why{background:#f4f3f1;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px}
 .why p{margin:0}
 .why p+p{margin-top:6px}
+.pre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pv{display:flex;align-items:center;gap:6px;min-height:42px;padding:6px 8px;border:1px solid var(--cline);background:#fff;border-radius:8px;cursor:pointer;font-size:13px;text-align:left;line-height:1.2}
+.pv i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.pv i+i{margin-left:-10px}
+.pv[aria-pressed=true]{border-color:var(--cink);box-shadow:0 0 0 1px var(--cink)}
+.dg{border-top:1px solid var(--cline);padding:2px 0}
+.dg summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.dg summary::-webkit-details-marker{display:none}
+.dg summary::after{content:"+";font-size:20px;font-weight:400;color:var(--cmut)}
+.dg[open] summary::after{content:"\2212"}
+.dg summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.row{margin:0 0 12px}
+.lb2{display:block;font-size:13px;font-weight:700;color:var(--cmut);margin-bottom:6px}
+.ti{width:100%;font:inherit;font-size:15px;min-height:40px;border:1px solid var(--cline);border-radius:8px;padding:0 10px}
+.ti:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+#sws{display:contents}
+.cust{position:relative;overflow:hidden;display:block;background:conic-gradient(#e5702a,#d4b13c,#5f7359,#3f5f78,#7a5566,#e5702a)}
+.cust input{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;cursor:pointer}
+.cust[data-on=true]{box-shadow:0 0 0 2px var(--cink)}
+.cust:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+#listing,#pp{background:var(--bg);color:var(--ink)}
+.ph.arch{border-radius:999px 999px var(--r) var(--r)}
+.ph img{transition:transform .5s,opacity .4s}
+.win[data-hov=zoom] .ph img.alt,.win[data-hov=none] .ph img.alt{display:none}
+.win[data-hov=zoom] .card:hover .ph img{transform:scale(1.06)}
+.win[data-card=framed] :is(.grid,.car) .card{border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 14px;background:var(--bg)}
+.win[data-card=shadow] :is(.grid,.car) .card{background:var(--bg);border-radius:var(--r);box-shadow:0 10px 28px rgba(0,0,0,.12);overflow:hidden}
+.win[data-card=shadow] :is(.grid,.car) .card .ph{border-radius:0}
+.win[data-card=shadow] :is(.grid,.car) .cb{padding:0 14px 16px}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0));color:#fff;text-align:left}
+.ov .nm{margin-top:0}.ov .nm b,.ov .nm span,.ov .mt{color:#fff}
+.win[data-card=overlay] .ph .vid{top:12px;bottom:auto}
+.win[data-lbl=ribbon] .tag{left:0;top:16px;border-radius:0 var(--rp) var(--rp) 0;padding:5px 14px}
+.win[data-lbl=soft] .tag{background:rgba(255,255,255,.92);color:#1e211d}
+.win[data-lbl=none] .ph .tag{display:none}
+.win[data-btn=outline] .btn:not(.gh){background:transparent;color:var(--wa)}
+.win[data-btn=link] .btn{background:none;border:0;border-bottom:2px solid var(--wa);border-radius:0;color:var(--ink);padding:6px 2px;min-height:40px}
+.win[data-spc=compact] .grid,.win[data-spc=compact] .look{gap:14px}
+.win[data-spc=compact] #listing{padding-top:22px;padding-bottom:22px}
+.win[data-spc=airy] .grid{gap:clamp(28px,4vw,52px)}
+.win[data-spc=airy] #listing{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+.pp.stack{grid-template-columns:minmax(0,1fr)}
+.bub span{display:none}
+.bub.wide{width:auto;padding:0 20px 0 16px;border-radius:999px;display:flex;gap:8px;align-items:center;color:#fff;font:15px var(--wb)}
+.bub.wide span{display:inline}
+.bub.left{right:auto;left:18px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 .code{background:#1d1f22;color:#e8e6e1;border-radius:10px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:#fff;border:1px solid var(--cline);border-radius:12px;padding:20px}
 .inst ol{margin:0;padding-left:20px}
@@ -256,17 +304,52 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <aside class="set" aria-label="Listing style settings in BreederHQ">
 <h2>Listing Style</h2>
 <p class="sub">Settings in your BreederHQ account</p><div class="why"><p>These settings live on the BreederHQ side, in your account. They change how the puppy listings and chat look and behave on your website, without anyone touching your website itself. Your buyers never see this panel.</p><p><b>Try it:</b> change any setting and the website pages update instantly. You would set these once, and change them whenever you like.</p></div>
-<div class="grp"><span class="lb">Layout</span><div class="seg" id="lay"></div><p class="hint" id="layhint"></p></div>
-<div class="grp">
-<label class="tg">Match My Website<input type="checkbox" id="match" checked><span></span></label>
-<p class="hint">Reads the fonts and colors from the page the embed sits on. Turn it off to see the embed in BreederHQ's own look.</p></div>
-<div class="grp"><span class="lb">Accent</span><div class="sws" id="sws"></div></div>
-<div class="grp"><span class="lb">Corners</span><div class="seg" id="cor"></div></div>
-<div class="grp">
-<label class="tg">Show Prices<input type="checkbox" id="prices" checked><span></span></label>
-<label class="tg">Chat Bubble<input type="checkbox" id="chat" checked><span></span></label>
-<label class="tg">Away Mode<input type="checkbox" id="away"><span></span></label>
+<div class="grp"><span class="lb">Theme</span><div class="pre" id="pre"></div><p class="hint">Each theme restyles everything below in one click. Then change any piece of it to make it yours.</p></div>
+<details class="dg" open><summary>Layout</summary>
+<div class="row"><div class="seg" data-key="lay"></div><p class="hint" id="layhint"></p></div>
+<div class="row"><span class="lb2">Columns</span><div class="seg" data-key="cols"></div><p class="hint" id="colhint">Columns apply to the Collection layout.</p></div>
+<div class="row"><span class="lb2">Spacing</span><div class="seg" data-key="spc"></div></div>
+<div class="row"><span class="lb2">Order</span><div class="seg" data-key="sort"></div></div>
+</details>
+<details class="dg" open><summary>Colors and Type</summary>
+<div class="row"><span class="lb2">Typeface</span><div class="seg" data-key="font"></div><p class="hint">From My Website uses the fonts your site already has.</p></div>
+<div class="row"><span class="lb2">Background</span><div class="seg" data-key="bgc"></div></div>
+<div class="row"><span class="lb2">Accent</span><div class="sws"><span id="sws"></span><label class="sw cust" id="custsw" title="Any Color"><input type="color" id="accc" value="#5f7359" aria-label="Pick any accent color"></label></div><p class="hint">The last swatch picks any color, such as the one in your logo.</p></div>
+<div class="row"><span class="lb2">Buttons</span><div class="seg" data-key="btn"></div></div>
+<div class="row"><span class="lb2">Corners</span><div class="seg" data-key="cor"></div></div>
+</details>
+<details class="dg"><summary>Photos and Cards</summary>
+<div class="row"><span class="lb2">Photo Shape</span><div class="seg" data-key="shape"></div></div>
+<div class="row"><span class="lb2">Card Style</span><div class="seg" data-key="card"></div></div>
+<div class="row"><span class="lb2">On Hover</span><div class="seg" data-key="hov"></div></div>
+<div class="row"><span class="lb2">Status Labels</span><div class="seg" data-key="lbl"></div></div>
+</details>
+<details class="dg"><summary>What Buyers See</summary>
+<div class="row"><label class="lb2" for="hd">Heading</label><input type="text" class="ti" id="hd" data-key="hd"></div>
+<div class="row"><label class="lb2" for="sh">Intro Line</label><input type="text" class="ti" id="sh" data-key="sh"></div>
+<div class="row">
+<label class="tg">Show Prices<input type="checkbox" data-key="prices"><span></span></label>
+<label class="tg">Show Reserved Puppies<input type="checkbox" data-key="showres"><span></span></label>
+<label class="tg">Sex and Color<input type="checkbox" data-key="meta"><span></span></label>
+<label class="tg">Video Badges<input type="checkbox" data-key="vids"><span></span></label>
+<label class="tg">Girls and Boys Filter<input type="checkbox" data-key="filt"><span></span></label></div>
+<div class="row"><span class="lb2">Main Button Says</span><div class="seg" data-key="rlab"></div></div>
+</details>
+<details class="dg"><summary>Puppy Pages</summary>
+<div class="row"><span class="lb2">Photo Layout</span><div class="seg" data-key="gal"></div></div>
+<div class="row">
+<label class="tg">Puppy Details<input type="checkbox" data-key="facts"><span></span></label>
+<label class="tg">Parents and Health Testing<input type="checkbox" data-key="par"><span></span></label>
+<label class="tg">Path Home Timeline<input type="checkbox" data-key="tl"><span></span></label></div>
+</details>
+<details class="dg"><summary>Chat</summary>
+<div class="row"><label class="tg">Chat Bubble<input type="checkbox" data-key="chat"><span></span></label></div>
+<div class="row"><span class="lb2">Bubble Style</span><div class="seg" data-key="bstyle"></div></div>
+<div class="row"><span class="lb2">Bubble Position</span><div class="seg" data-key="bpos"></div></div>
+<div class="row"><label class="lb2" for="greet">Greeting</label><input type="text" class="ti" id="greet" data-key="greet"></div>
+<div class="row"><label class="tg">Away Mode<input type="checkbox" data-key="away"><span></span></label>
 <p class="hint">Away Mode shows your hours and collects a phone number or email, so the lead waits in your inbox.</p></div>
+</details>
 </aside>
 
 <div class="col">
@@ -274,13 +357,13 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <div class="cap"><h2>Your Puppies, on Your Site</h2><p>This is your Puppies page, the one page on your website where BreederHQ lives. No BreederHQ header; one quiet credit in the footer. Click a puppy to open its page below.</p></div>
 <div class="win" id="w1">
 <div class="bar"><i></i><i></i><i></i><b>peacemountainpuppy.com/puppies</b></div>
-<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav class="w"><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
+<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
 <div class="hero" aria-hidden="true">
 <img src="/breedermockups/peace-mountain/img/hero.jpg" alt="">
 <div><h3>The Winter Litter</h3><p>Hazel and Atlas · Ready for home in mid-December</p></div></div>
 <div class="sec" id="listing"></div>
-<div class="foot w"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
-<button class="bub" id="bub1" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+<div class="foot"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
+<button class="bub" id="bub1" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat With Us</span></button>
 </div>
 </section>
 
@@ -288,9 +371,9 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <div class="cap"><h2>A Puppy Page That Stays on Your Site</h2><p>The address stays on your domain, so you can share it anywhere. Reserve opens your application right here, in your style.</p></div>
 <div class="win" id="w2">
 <div class="bar"><i></i><i></i><i></i><b id="url"></b></div>
-<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav class="w"><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
+<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
 <div class="sec" id="pp"></div>
-<div class="foot w"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
+<div class="foot"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
 </div>
 </section>
 
@@ -336,7 +419,7 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 <li><b>You review a private preview</b> before anything changes on your live site.</li>
 <li><b>It goes live, and stays current on its own.</b> Every puppy you add, reserve or place in BreederHQ shows up on your site without anyone editing it.</li>
 </ol></div>
-<div><b class="ih">For Your Web Designer</b><p class="hint" style="margin:0 0 10px">One snippet brings the listings, and one line adds the chat to every page.</p><div class="code" id="code"></div><button class="cp" id="cp" type="button">Copy Snippet</button></div>
+<div><b class="ih">For Your Web Designer</b><p class="hint" style="margin:0 0 10px">One snippet brings the listings, and one line adds the chat to every page. Your style settings live in BreederHQ, so this code never changes.</p><div class="code" id="code"></div><button class="cp" id="cp" type="button">Copy Snippet</button></div>
 </div>
 </section>
 <p class="sample">A concept using photos from peacemountainpuppy.com. Puppy names other than Aspen and Breckenridge, the parents, test results, dates, deposit and the buyer Emily Ross are sample content.</p>
@@ -345,7 +428,6 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 
 <script>
 {
-const coats={cream:["#f3e3c6","#dcc097","#f8f0e4"],apricot:["#ebbd84","#cf9858","#f6e9da"],red:["#cf8a50","#ab6633","#f3e3d6"],gold:["#efcf95","#d6a967","#f7eedf"],sun:["#e9c48e","#c99456","#eef0e6"]};
 const pups=[
 {id:"willow",name:"Willow",sex:"Girl",coat:"willow",color:"Red",price:3500,status:"Available",video:"0:42",wt:"6.4 lb",note:"The first to the door and the last to let go of a toy. Calm in arms, curious on the lawn."},
 {id:"aspen",name:"Aspen",sex:"Girl",coat:"aspen",color:"Red and White",price:3500,status:"Reserved",video:"",wt:"5.9 lb",note:"Sweet, snuggly and already loved. Going home to her family this winter."},
@@ -353,47 +435,67 @@ const pups=[
 {id:"breckenridge",name:"Breckenridge",sex:"Boy",coat:"breck",color:"Red and White",price:3500,status:"Reserved",video:"",wt:"7.1 lb",note:"Bold explorer who still checks back for reassurance. Reserved and counting the days."},
 {id:"clover",name:"Clover",sex:"Girl",coat:"clover",color:"Golden",price:3500,status:"Available",video:"0:28",wt:"6.1 lb",note:"Soft-natured and watchful. Loves the sound of the porch swing."}];
 const site={bg:"#ffffff",ink:"#1e211d",muted:"#62675f",line:"#e6e4de",soft:"#f3f1ec",accent:"#5f7359",display:'"Cormorant Garamond",serif',body:'"Jost",sans-serif'};
-const bhq={accent:"#e5702a",display:'"DM Sans",sans-serif',body:'"DM Sans",sans-serif'};
 const layouts={collection:["Collection","A shop grid. Photos first, second photo on hover."],litter:["Litter Story","Leads with the parents, then the puppies in a carousel."],lookbook:["Lookbook","One puppy at a time, large, like an editorial spread."]};
-const corners={square:["Square","0px","0px","2px","4px"],soft:["Soft","10px","8px","999px","16px"]};
-const accents=[["site","#5f7359","Site Accent"],["x1","#1e211d","Black"],["x2","#8a6a3a","Bronze"],["x3","#7a5566","Plum"],["x4","#3f5f78","Slate Blue"]];
-const st={lay:"collection",match:true,acc:"site",cor:"square",prices:true,chat:true,away:false,sel:"willow",flt:"All",rsv:false,
- thread:[{me:true,t:"Hi! Is Willow still available for a mid-December pickup?"},{me:false,t:"She is! Willow goes home December 16. Would you like a video call to meet her this week?"}]};
+const corners={square:["Square","0px","0px","2px","4px"],soft:["Soft","10px","8px","999px","16px"],round:["Round","22px","999px","999px","24px"]};
+const accents=[["site","#5f7359","Site Accent"],["x1","#1e211d","Black"],["x2","#8a6a3a","Bronze"],["x3","#7a5566","Plum"],["x4","#3f5f78","Slate Blue"],["x5","#b08a4e","Gold"]];
+const fonts={site:["From My Website",site.display,site.body],classic:["Classic Serif",'"Playfair Display",serif','"Lato",sans-serif'],modern:["Clean Modern",'"Montserrat",sans-serif','"Nunito Sans",sans-serif'],romantic:["Soft Romantic",'"Fraunces",serif','"Nunito Sans",sans-serif'],editorial:["Editorial",'"Libre Baskerville",serif','"Lato",sans-serif']};
+const bgs={white:["White","#ffffff","#1e211d","#62675f","#e6e4de","#f3f1ec"],cream:["Cream","#faf6ee","#2a2620","#6b6357","#e9e1d2","#f1eadc"],stone:["Stone","#eeece7","#23251f","#5f625a","#d9d6ce","#e3e0d8"],blush:["Blush","#fbf4f2","#2d2326","#6e5e62","#ecdcd8","#f4e6e2"],evening:["Evening","#1c1d1b","#f1eee7","#b3ada2","#3a3b35","#2a2b27"]};
+const opts={lay:layouts,cols:{"2":["2"],"3":["3"],"4":["4"]},spc:{compact:["Compact"],bal:["Balanced"],airy:["Airy"]},sort:{listed:["Your Order"],avail:["Available First"]},font:fonts,bgc:bgs,btn:{filled:["Filled"],outline:["Outline"],link:["Underlined"]},cor:corners,shape:{portrait:["Portrait"],square:["Square"],landscape:["Landscape"],arch:["Arch"]},card:{plain:["Plain"],framed:["Framed"],shadow:["Lifted"],overlay:["Name on Photo"]},hov:{second:["Second Photo"],zoom:["Gentle Zoom"],none:["None"]},lbl:{tag:["Tag"],ribbon:["Ribbon"],soft:["Soft"],none:["Hidden"]},rlab:{reserve:["Reserve"],apply:["Apply"],inquire:["Inquire"]},gal:{side:["Side by Side"],stack:["Photo on Top"]},bstyle:{icon:["Icon"],words:["Icon and Words"]},bpos:{right:["Right"],left:["Left"]}};
+const looks={
+lodge:["Mountain Lodge",{lay:"collection",cols:"3",spc:"bal",font:"site",bgc:"white",acc:"site",btn:"filled",cor:"square",shape:"portrait",card:"plain",hov:"second",lbl:"tag"},["#ffffff","#5f7359"]],
+minimal:["Modern Minimal",{lay:"collection",cols:"4",spc:"compact",font:"modern",bgc:"white",acc:"x1",btn:"outline",cor:"square",shape:"square",card:"plain",hov:"zoom",lbl:"soft"},["#ffffff","#1e211d"]],
+classic:["Classic Elegant",{lay:"lookbook",cols:"3",spc:"airy",font:"classic",bgc:"cream",acc:"x2",btn:"filled",cor:"soft",shape:"landscape",card:"framed",hov:"second",lbl:"ribbon"},["#faf6ee","#8a6a3a"]],
+sweet:["Soft and Sweet",{lay:"collection",cols:"3",spc:"bal",font:"romantic",bgc:"blush",acc:"x3",btn:"filled",cor:"round",shape:"arch",card:"shadow",hov:"second",lbl:"tag"},["#fbf4f2","#7a5566"]],
+story:["Farmhouse Story",{lay:"litter",cols:"3",spc:"bal",font:"editorial",bgc:"stone",acc:"x4",btn:"link",cor:"soft",shape:"square",card:"framed",hov:"zoom",lbl:"soft"},["#eeece7","#3f5f78"]],
+evening:["Evening",{lay:"collection",cols:"2",spc:"airy",font:"editorial",bgc:"evening",acc:"x5",btn:"outline",cor:"square",shape:"portrait",card:"overlay",hov:"zoom",lbl:"ribbon"},["#1c1d1b","#b08a4e"]]};
+const styleKeys=new Set(Object.keys(looks.lodge[1]));
+const st=Object.assign({preset:"lodge",sort:"listed",prices:true,showres:true,meta:true,vids:true,filt:true,rlab:"reserve",par:true,tl:true,facts:true,gal:"side",chat:true,bstyle:"icon",bpos:"right",away:false,custom:"#5f7359",
+ hd:"Available Puppies",sh:"Raised in our home in the hills, ready for theirs.",greet:"Hi! Ask me anything about the Winter Litter.",
+ sel:"willow",flt:"All",rsv:false,
+ thread:[{me:true,t:"Hi! Is Willow still available for a mid-December pickup?"},{me:false,t:"She is! Willow goes home December 16. Would you like a video call to meet her this week?"}]},looks.lodge[1]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("en-US");
 const alias={apricot:"mom",gold:"dad"};
 const photos=new Set(["willow","willow2","clover","clover2","aspen","aspen2","breck","breck2","finn","finn2","mom","dad","life1","life2","avatar"]);
 const art=(key,sym="pup",cls="")=>{let k=alias[key]||key;if(sym==="pup2"&&photos.has(k+"2"))k=k+"2";return `<img class="${cls}" src="/breedermockups/peace-mountain/img/${k}.jpg" alt="" loading="lazy">`};
-const photo=(p,ratio)=>`<div class="ph ${ratio}">${art(p.coat)}${art(p.coat,"pup2","alt")}<span class="tag${p.status==="Reserved"?" res":""}">${p.status}</span>${p.video?`<span class="vid">${p.video}</span>`:""}</div>`;
+const shapeCls=()=>({portrait:"p45",square:"p11",landscape:"p43",arch:"p45 arch"})[st.shape];
+const photo=(p,ratio,extra="")=>`<div class="ph ${ratio}">${art(p.coat)}${art(p.coat,"pup2","alt")}<span class="tag${p.status==="Reserved"?" res":""}">${p.status}</span>${p.video&&st.vids?`<span class="vid">${p.video}</span>`:""}${extra}</div>`;
 const priceTxt=p=>p.status==="Reserved"?"Reserved":money(p.price);
-function seg(el,opts,key){el.innerHTML=Object.entries(opts).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${v[0]}</button>`).join("")}
+const accHex=()=>st.acc==="custom"?st.custom:accents.find(a=>a[0]===st.acc)[1];
+function seg(el,o,key){el.innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}"${key==="font"?` style="font-family:${esc(v[1])}"`:""}>${esc(v[0])}</button>`).join("")}
 function theme(){
-const acc=st.acc==="site"?(st.match?site.accent:bhq.accent):accents.find(a=>a[0]===st.acc)[1];const c=corners[st.cor];
-document.querySelectorAll(".win").forEach(w=>{const s=w.style;s.setProperty("--bg",site.bg);s.setProperty("--ink",site.ink);s.setProperty("--muted",site.muted);s.setProperty("--line",site.line);s.setProperty("--soft",site.soft);s.setProperty("--display",site.display);s.setProperty("--body",site.body);
-s.setProperty("--wa",acc);s.setProperty("--wd",st.match?site.display:bhq.display);s.setProperty("--wb",st.match?site.body:bhq.body);s.setProperty("--r",c[1]);s.setProperty("--rb",c[2]);s.setProperty("--rp",c[3]);s.setProperty("--r2",c[4])})}
+const f=fonts[st.font],b=bgs[st.bgc],c=corners[st.cor],acc=accHex();
+document.querySelectorAll(".win").forEach(w=>{const s=w.style;[["--bg",site.bg],["--ink",site.ink],["--muted",site.muted],["--line",site.line],["--soft",site.soft],["--display",site.display],["--body",site.body],["--wa",acc],["--wd",f[1]],["--wb",f[2]],["--r",c[1]],["--rb",c[2]],["--rp",c[3]],["--r2",c[4]]].forEach(([k,v])=>s.setProperty(k,v));Object.assign(w.dataset,{btn:st.btn,card:st.card,hov:st.hov,lbl:st.lbl,spc:st.spc})});
+["#listing","#pp","#cw"].forEach(id=>{const s=$(id).style;s.setProperty("--bg",b[1]);s.setProperty("--ink",b[2]);s.setProperty("--muted",b[3]);s.setProperty("--line",b[4]);s.setProperty("--soft",b[5])})}
 function listing(){
-const list=pups.filter(p=>st.flt==="All"||p.sex+"s"===st.flt);
-const flt=`<div class="flt">${["All","Girls","Boys"].map(f=>`<button type="button" data-f="${f}" aria-pressed="${st.flt===f}">${f}</button>`).join("")}</div>`;
-const card=(p,r="p45")=>`<button type="button" class="card" data-id="${p.id}">${photo(p,r)}<div class="nm"><b>${esc(p.name)}</b>${st.prices?`<span>${priceTxt(p)}</span>`:""}</div><div class="mt">${p.sex} · ${p.color}</div></button>`;
+let list=pups.filter(p=>(st.flt==="All"||p.sex+"s"===st.flt)&&(st.showres||p.status!=="Reserved"));
+if(st.sort==="avail")list=[...list].sort((a,b)=>(a.status==="Reserved")-(b.status==="Reserved"));
+const flt=st.filt?`<div class="flt">${["All","Girls","Boys"].map(f=>`<button type="button" data-f="${f}" aria-pressed="${st.flt===f}">${f}</button>`).join("")}</div>`:"";
+const meta=p=>st.meta?`<div class="mt">${p.sex} · ${p.color}</div>`:"";
+const pr=p=>st.prices?`<span>${priceTxt(p)}</span>`:"";
+const card=p=>{const nm=`<div class="nm"><b>${esc(p.name)}</b>${pr(p)}</div>${meta(p)}`;return st.card==="overlay"?`<button type="button" class="card" data-id="${p.id}">${photo(p,shapeCls(),`<div class="ov">${nm}</div>`)}</button>`:`<button type="button" class="card" data-id="${p.id}">${photo(p,shapeCls())}<div class="cb">${nm}</div></button>`};
+const head=`<div class="head"><div><h3>${esc(st.hd)}</h3>${st.sh?`<p>${esc(st.sh)}</p>`:""}</div>${flt}</div>`;
+const empty=list.length?"":`<p class="mt">No puppies to show with these settings.</p>`;
 let body="";
-if(st.lay==="collection")body=`<div class="head"><div><h3>Available Puppies</h3><p>Raised in our home in the hills, ready for theirs.</p></div>${flt}</div><div class="grid">${list.map(p=>card(p)).join("")}</div>`;
-if(st.lay==="litter")body=`<div class="lit"><div class="prs"><div class="ph">${art("apricot")}</div><div class="ph">${art("gold")}</div></div><div><h4>Hazel and Atlas</h4><p>Born October 21 · Ready for home December 16 · ${pups.filter(p=>p.status==="Available").length} of ${pups.length} available</p></div></div><div class="car" id="car">${list.map(p=>card(p,"p11")).join("")}</div><div class="carn"><button type="button" data-c="-1" aria-label="Previous puppies">‹</button><button type="button" data-c="1" aria-label="Next puppies">›</button></div>`;
-if(st.lay==="lookbook")body=`<div class="head"><div><h3>Meet the Winter Litter</h3><p>Five puppies, five temperaments.</p></div>${flt}</div><div class="look">${list.map(p=>`<div class="lr">${photo(p,"p43")}<div><h4>${esc(p.name)}</h4><div class="mt">${p.sex} · ${p.color}${st.prices?` · ${priceTxt(p)}`:""}</div><p>${esc(p.note)}</p><button type="button" class="lnk card" data-id="${p.id}" style="width:auto">Meet ${esc(p.name)}</button></div></div>`).join("")}</div>`;
+if(st.lay==="collection")body=`${head}<div class="grid" style="--cols:${st.cols}">${list.map(card).join("")}</div>${empty}`;
+if(st.lay==="litter")body=`<div class="lit"><div class="prs"><div class="ph">${art("apricot")}</div><div class="ph">${art("gold")}</div></div><div><h4>Hazel and Atlas</h4><p>Born October 21 · Ready for home December 16 · ${pups.filter(p=>p.status==="Available").length} of ${pups.length} available</p></div></div><div class="car" id="car">${list.map(card).join("")}</div>${empty}<div class="carn"><button type="button" data-c="-1" aria-label="Previous puppies">‹</button><button type="button" data-c="1" aria-label="Next puppies">›</button></div>`;
+if(st.lay==="lookbook")body=`${head}<div class="look">${list.map(p=>{const line=[st.meta?p.sex+" · "+p.color:"",st.prices?priceTxt(p):""].filter(Boolean).join(" · ");return `<div class="lr">${photo(p,shapeCls())}<div><h4>${esc(p.name)}</h4>${line?`<div class="mt">${line}</div>`:""}<p>${esc(p.note)}</p><button type="button" class="lnk" data-id="${p.id}">Meet ${esc(p.name)}</button></div></div>`}).join("")}</div>${empty}`;
 $("#listing").innerHTML=body}
 function page(){
 const p=pups.find(x=>x.id===st.sel),res=p.status==="Reserved";
+const rl={reserve:"Reserve ",apply:"Apply for ",inquire:"Inquire About "}[st.rlab]+p.name;
 $("#url").textContent="peacemountainpuppy.com/puppies/"+p.id;
-$("#pp").innerHTML=`<div class="pp"><div><div class="ph p43">${art(p.coat)}${p.video?`<span class="play" aria-label="Play video"></span><span class="vid">${p.video}</span>`:""}</div><div class="th">${[["pup",p.coat],["pup2",p.coat],["pup","life1"],["pup","life2"]].map(([s,c])=>`<div class="ph p11">${art(c,s)}</div>`).join("")}</div></div>
-<div><div class="crumb">Puppies › Winter Litter</div><h4>${esc(p.name)}</h4><div class="mt" style="margin-top:6px">${p.sex} · ${p.color} · Mini Golden Retriever</div>${st.prices?`<div class="big">${priceTxt(p)}</div>`:""}
+$("#pp").innerHTML=`<div class="pp${st.gal==="stack"?" stack":""}"><div><div class="ph p43">${art(p.coat)}${p.video&&st.vids?`<span class="play" aria-label="Play video"></span><span class="vid">${p.video}</span>`:""}</div><div class="th">${[["pup",p.coat],["pup2",p.coat],["pup","life1"],["pup","life2"]].map(([s,c])=>`<div class="ph p11">${art(c,s)}</div>`).join("")}</div></div>
+<div><div class="crumb">Puppies › Winter Litter</div><h4>${esc(p.name)}</h4>${st.meta?`<div class="mt" style="margin-top:6px">${p.sex} · ${p.color} · Mini Golden Retriever</div>`:""}${st.prices?`<div class="big">${priceTxt(p)}</div>`:""}
 <p class="w" style="color:var(--muted);margin:12px 0 0">${esc(p.note)}</p>
-<div class="acts">${res?`<button class="btn" type="button">Join the Waitlist</button>`:`<button class="btn" type="button" id="rbtn">Reserve ${esc(p.name)}</button>`}${st.chat?`<button class="btn gh" type="button" id="ask">Ask About ${esc(p.name)}</button>`:""}</div>
+<div class="acts">${res?`<button class="btn" type="button">Join the Waitlist</button>`:`<button class="btn" type="button" id="rbtn">${esc(rl)}</button>`}${st.chat?`<button class="btn gh" type="button" id="ask">Ask About ${esc(p.name)}</button>`:""}</div>
 ${st.rsv&&!res?`<div class="rsv"><div class="steps"><span class="on">1 About You</span><span>2 Deposit</span><span>3 Agreement</span></div><div class="fld"><label>Full Name<input id="rn" autocomplete="name"></label><label>Email<input id="re" type="email" autocomplete="email"></label><label>Phone<input id="rp" type="tel" autocomplete="tel"></label><label>City and State<input id="rc"></label></div><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="mt" style="font-size:14px">${st.prices?"$500 deposit holds "+esc(p.name)+". ":""}Your answers go straight to Peace Mountain Puppy.</span><button class="btn" type="button">Continue</button></div></div>`:""}
-<dl class="facts"><dt>Born</dt><dd>October 21, 2026</dd><dt>Ready for Home</dt><dd>December 16, 2026</dd><dt>Weight Today</dt><dd>${p.wt}</dd><dt>Expected Adult</dt><dd>20 to 28 lb</dd></dl></div></div>
-<div class="h5">The Parents</div><div class="par">
+${st.facts?`<dl class="facts"><dt>Born</dt><dd>October 21, 2026</dd><dt>Ready for Home</dt><dd>December 16, 2026</dd><dt>Weight Today</dt><dd>${p.wt}</dd><dt>Expected Adult</dt><dd>20 to 28 lb</dd></dl>`:""}</div></div>
+${st.par?`<div class="h5">The Parents</div><div class="par">
 <div class="pc"><div class="ph">${art("apricot")}</div><div><b>Hazel</b><span class="mt">Mother · 22 lb</span><ul><li>OFA Hips Good, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div>
-<div class="pc"><div class="ph">${art("gold")}</div><div><b>Atlas</b><span class="mt">Father · 26 lb</span><ul><li>OFA Hips Excellent, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div></div>
-<div class="h5">${esc(p.name)}'s Path Home</div><div class="tl"><div class="on"><b>Born</b>Oct 21</div><div class="on"><b>Vet Check and First Shots</b>Dec 2</div><div><b>Ready for Home</b>Dec 16</div></div>`}
+<div class="pc"><div class="ph">${art("gold")}</div><div><b>Atlas</b><span class="mt">Father · 26 lb</span><ul><li>OFA Hips Excellent, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div></div>`:""}
+${st.tl?`<div class="h5">${esc(p.name)}'s Path Home</div><div class="tl"><div class="on"><b>Born</b>Oct 21</div><div class="on"><b>Vet Check and First Shots</b>Dec 2</div><div><b>Ready for Home</b>Dec 16</div></div>`:""}`}
 const orig=pups.map(x=>x.status);
 let flow={step:0,blocked:false,contact:false,declined:false};
 const past="Bought Maple from you in 2024";
@@ -410,28 +512,31 @@ return by.map(([k,l])=>`<button type="button" data-act="${k}">${esc(l)}</button>
 function cardHtml(){return `<div class="apcard"><b>Application · Emily Ross</b><dl><dt>Home</dt><dd>House, fenced yard</dd><dt>Family</dt><dd>2 adults, kids 8 and 11</dd><dt>Experience</dt><dd>Golden for 13 years</dd><dt>Vet</dt><dd>Franklin Animal Clinic</dd><dt>Wants</dt><dd>Female, December pickup</dd></dl></div>`}
 function chat(){
 const p=pups.find(x=>x.id===st.sel);
-$("#bub1").style.display=st.chat?"grid":"none";
-
+const bb=$("#bub1");bb.style.display=st.chat?"":"none";bb.classList.toggle("wide",st.bstyle==="words");bb.classList.toggle("left",st.bpos==="left");
 $("#chip").textContent="Viewing "+p.name+" · "+p.color+" "+p.sex;
 $("#cw").innerHTML=`<header><div class="av">${art("avatar")}</div><div><b>Peace Mountain Puppy</b><small>${st.away?"Back at 8 am":"Jennifer usually replies in minutes"}</small></div></header>
 <div class="ctx"><div class="ph">${art(p.coat)}</div><span>Asking about <b>${esc(p.name)}</b>${st.prices?" · "+priceTxt(p):""}</span></div>
-<div class="msgs" id="cm">${st.thread.filter(m=>!m.sys&&!m.card).map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
+<div class="msgs" id="cm">${st.greet?`<div class="m">${esc(st.greet)}</div>`:""}${st.thread.filter(m=>!m.sys&&!m.card).map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
 ${st.away?`<div class="away">Jennifer is away until 8 am. Leave your number and she'll text you first thing.</div>`:""}
 <form id="cf"><input id="ci" aria-label="Your message" placeholder="${st.away?"Your phone or email":"Write a message"}"><button class="btn" type="submit">Send</button></form>`;
 $("#am").innerHTML=st.thread.filter(m=>!m.hidden).slice(-5).map(m=>m.card?cardHtml():`<div class="m${m.sys?" sys":m.me?"":" me"}">${esc(m.t)}</div>`).join("");$("#stat").innerHTML=statusHtml(p);$("#acts2").innerHTML=actionsHtml(p)}
-function all(){theme();seg($("#lay"),layouts,"lay");seg($("#cor"),corners,"cor");$("#layhint").textContent=layouts[st.lay][1];
-$("#sws").innerHTML=accents.map(a=>`<button type="button" class="sw" data-a="${a[0]}" style="background:${a[0]==="site"&&!st.match?bhq.accent:a[1]}" aria-label="${a[2]}" aria-pressed="${st.acc===a[0]}"></button>`).join("");
-listing();page();chat();
-$("#code").textContent=`<!-- Peace Mountain Puppy puppies, by BreederHQ -->\n<div data-bhq-embed="peace-mountain"\n     data-style="boutique"\n     data-layout="${st.lay}"\n     data-match-site="${st.match}"\n     data-corners="${st.cor}"\n     data-prices="${st.prices?"show":"hide"}"></div>\n<script src="https://embed.breederhq.com/v2.js" async></`+`script>${st.chat?`\n\n<!-- Chat bubble, every page -->\n<script src="https://embed.breederhq.com/chat.js"\n        data-bhq-embed="peace-mountain" async></`+`script>`:""}`}
+function syncPanel(){document.querySelectorAll(".set input[data-key]").forEach(el=>{const v=st[el.dataset.key];if(el.type==="checkbox")el.checked=!!v;else el.value=v})}
+function all(){theme();
+document.querySelectorAll(".seg[data-key]").forEach(el=>seg(el,opts[el.dataset.key],el.dataset.key));
+$("#layhint").textContent=layouts[st.lay][1];$("#colhint").hidden=st.lay==="collection";
+$("#sws").innerHTML=accents.map(a=>`<button type="button" class="sw" data-a="${a[0]}" style="background:${a[1]}" aria-label="${a[2]}" aria-pressed="${st.acc===a[0]}"></button>`).join("");
+const cs=$("#custsw");cs.dataset.on=String(st.acc==="custom");cs.style.background=st.acc==="custom"?st.custom:"";
+$("#pre").innerHTML=Object.entries(looks).map(([k,[n,,sw]])=>`<button type="button" class="pv" data-p="${k}" aria-pressed="${st.preset===k}"><i style="background:${sw[0]}"></i><i style="background:${sw[1]}"></i><span>${esc(n)}</span></button>`).join("");
+listing();page();chat()}
 function ping(t){const n=$("#note");$("#notetxt").textContent="Emily Ross about "+pups.find(x=>x.id===st.sel).name+": "+t;n.classList.remove("show");void n.offsetWidth;n.classList.add("show");clearTimeout(ping.t);ping.t=setTimeout(()=>n.classList.remove("show"),4200)}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
-if(b.closest("#lay")){st.lay=b.dataset.k;all();return}
-if(b.closest("#cor")){st.cor=b.dataset.k;all();return}
-if(b.closest("#sws")){st.acc=b.dataset.a;all();return}
+if(b.dataset.p){Object.assign(st,looks[b.dataset.p][1]);st.preset=b.dataset.p;all();return}
+const sg=b.closest(".seg[data-key]");if(sg){st[sg.dataset.key]=b.dataset.k;if(styleKeys.has(sg.dataset.key))st.preset="";all();return}
+if(b.closest("#sws")){st.acc=b.dataset.a;st.preset="";all();return}
 if(b.dataset.f){st.flt=b.dataset.f;listing();return}
 if(b.dataset.c){const c=$("#car");c.scrollBy({left:Number(b.dataset.c)*c.clientWidth*.8,behavior:"smooth"});return}
-if(b.classList.contains("card")){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:"smooth",block:"start"});return}
+if(b.dataset.id){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:"smooth",block:"start"});return}
 if(b.id==="rbtn"){st.rsv=!st.rsv;page();return}
 if(b.id==="ask"||b.id==="bub1"){$("#chatsec").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=$("#ci");if(i)i.focus({preventScroll:true})},500);return}
 const a=b.dataset.act;if(a){const p=pups.find(x=>x.id===st.sel);const say=(sys,reply)=>{if(sys)st.thread.push({sys:true,t:sys});if(reply)st.thread.push({me:false,t:reply})};
@@ -450,8 +555,12 @@ if(b.id==="cp"){navigator.clipboard?.writeText($("#code").textContent).then(()=>
 document.addEventListener("submit",e=>{e.preventDefault();
 if(e.target.id==="cf"){const v=$("#ci").value.trim();if(!v)return;st.thread.push({me:true,t:v,hidden:flow.blocked});chat();if(!flow.blocked)ping(v);$("#ci").focus({preventScroll:true})}
 if(e.target.id==="af"){const v=$("#reply").value.trim();if(!v)return;st.thread.push({me:false,t:v});$("#reply").value="";chat()}});
-[["match","match"],["prices","prices"],["chat","chat"],["away","away"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{st[k]=e.target.checked;all()}));
-all();
+document.addEventListener("input",e=>{const el=e.target;
+if(el.id==="accc"){st.acc="custom";st.custom=el.value;st.preset="";all();return}
+if(el.type==="text"&&el.dataset.key&&el.closest(".set")){st[el.dataset.key]=el.value;listing();page();chat()}});
+document.addEventListener("change",e=>{const el=e.target;if(el.type==="checkbox"&&el.dataset.key&&el.closest(".set")){st[el.dataset.key]=el.checked;all()}});
+$("#code").textContent=`<!-- Peace Mountain Puppy puppies, by BreederHQ -->\n<div data-bhq-embed="peace-mountain"></div>\n<script src="https://embed.breederhq.com/v2.js" async></`+`script>\n\n<!-- Chat bubble, every page -->\n<script src="https://embed.breederhq.com/chat.js"\n        data-bhq-embed="peace-mountain" async></`+`script>`;
+syncPanel();all();
 }
 </script>
 </body>
