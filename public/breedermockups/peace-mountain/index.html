@@ -167,6 +167,18 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 .af{display:flex;gap:6px;padding:8px 10px 16px;background:#fff;border-top:1px solid #e1dfda}
 .af input{flex:1;font:inherit;font-size:16px;min-height:40px;border:1px solid #d8d5cf;border-radius:20px;padding:0 12px}
 .af button{border:0;background:var(--brand);color:#fff;border-radius:20px;padding:0 14px;min-height:40px;cursor:pointer}
+.stat{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px;color:#5b5f64}
+.stat b{color:#1b1d1f;font-weight:700}
+.acts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px 0;background:#fff;border-top:1px solid #e1dfda}
+.acts2 button{font-size:12px;font-weight:700;min-height:34px;border-radius:10px;border:1px solid #f0c3a3;background:#fff7f1;color:#9a4512;cursor:pointer}
+.acts2 button[disabled]{opacity:.45;cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #e1dfda;padding:6px 4px 12px;font-size:10px;text-align:center;color:#5b5f64}
+.tabs span::before{content:"";display:block;width:18px;height:18px;margin:0 auto 2px;border-radius:5px;background:#d8d5cf}
+.tabs span.on{color:var(--brand);font-weight:700}
+.tabs span.on::before{background:var(--brand)}
+.m.sys{justify-self:center;background:#fdeee3!important;color:#9a4512!important;font-size:12px;border-radius:10px}
+.af{padding-bottom:8px!important}
+.scr{height:620px!important}
 .code{background:#1d1f22;color:#e8e6e1;border-radius:10px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:#fff;border:1px solid var(--cline);border-radius:12px;padding:20px}
 .inst ol{margin:0;padding-left:20px}
@@ -252,15 +264,15 @@ button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3p
 </section>
 
 <section id="chatsec">
-<div class="cap"><h2>Chat From Your Site to Your Phone</h2><p>Type in the chat on the site and send it: it arrives on your phone in the BreederHQ app at once, with the puppy and the buyer attached. Reply from the phone and it appears on the site.</p></div>
+<div class="cap"><h2>Chat Straight to the App Where You Run Your Business</h2><p>A buyer asks about a puppy on your website, and it arrives in your BreederHQ app: the same app that holds your litters, applications, waitlist, contracts and payments. You see who they are, which puppy they want and where they stand, then send the application, add them to the waitlist, reserve the puppy or send the contract without leaving the conversation. Try it: send a message from the website, then use the buttons on the phone.</p></div>
 <div class="win" id="w3"><div class="chatrow">
 <div class="cw" id="cw"></div>
 <div class="phone" aria-label="Your phone"><div class="scr">
 <div class="sb"><span>9:41</span><span>5G</span></div>
 <div class="note" id="note"><b><span>BreederHQ</span><span>now</span></b><p id="notetxt"></p></div>
-<div class="ah"><b>Emily Ross</b><small>From your website · peacemountainpuppy.com</small><span class="chip" id="chip"></span></div>
+<div class="ah"><b>Emily Ross</b><small>From your website · peacemountainpuppy.com</small><span class="chip" id="chip"></span><div class="stat" id="stat"></div></div>
 <div class="am" id="am"></div>
-<form class="af" id="af"><input id="reply" aria-label="Reply from the BreederHQ app" placeholder="Reply"><button type="submit">Send</button></form>
+<div class="acts2" id="acts2"><button type="button" data-act="app">Send Application</button><button type="button" data-act="wait">Add to Waitlist</button><button type="button" data-act="res">Reserve Puppy</button><button type="button" data-act="con">Send Contract</button></div><form class="af" id="af"><input id="reply" aria-label="Reply from the BreederHQ app" placeholder="Reply"><button type="submit">Send</button></form><div class="tabs" aria-label="BreederHQ app sections"><span>Today</span><span>Litters</span><span>Buyers</span><span class="on">Messages</span><span>Money</span></div>
 </div></div>
 </div></div>
 </section>
@@ -332,6 +344,8 @@ ${st.rsv&&!res?`<div class="rsv"><div class="steps"><span class="on">1 About You
 <div class="pc"><div class="ph">${art("apricot")}</div><div><b>Hazel</b><span class="mt">Mother · 22 lb</span><ul><li>OFA Hips Good, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div>
 <div class="pc"><div class="ph">${art("gold")}</div><div><b>Atlas</b><span class="mt">Father · 26 lb</span><ul><li>OFA Hips Excellent, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div></div>
 <div class="h5">${esc(p.name)}'s Path Home</div><div class="tl"><div class="on"><b>Born</b>Oct 21</div><div class="on"><b>Vet Check and First Shots</b>Dec 2</div><div><b>Ready for Home</b>Dec 16</div></div>`}
+let stage={app:"Not Sent",wait:"Not on List",res:"Open",con:"Not Sent"};
+function statusHtml(p){return `<span>Application <b>${stage.app}</b></span><span>Waitlist <b>${stage.wait}</b></span><span>${esc(p.name)} <b>${stage.res}</b></span><span>Contract <b>${stage.con}</b></span>`}
 function chat(){
 const p=pups.find(x=>x.id===st.sel);
 $("#bub1").style.display=st.chat?"grid":"none";
@@ -339,10 +353,10 @@ $("#chatsec").style.display=st.chat?"":"none";
 $("#chip").textContent="Viewing "+p.name+" · "+p.color+" "+p.sex;
 $("#cw").innerHTML=`<header><div class="av">${art("avatar")}</div><div><b>Peace Mountain Puppy</b><small>${st.away?"Back at 8 am":"Jennifer usually replies in minutes"}</small></div></header>
 <div class="ctx"><div class="ph">${art(p.coat)}</div><span>Asking about <b>${esc(p.name)}</b>${st.prices?" · "+priceTxt(p):""}</span></div>
-<div class="msgs" id="cm">${st.thread.map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
+<div class="msgs" id="cm">${st.thread.filter(m=>!m.sys).map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
 ${st.away?`<div class="away">Jennifer is away until 8 am. Leave your number and she'll text you first thing.</div>`:""}
 <form id="cf"><input id="ci" aria-label="Your message" placeholder="${st.away?"Your phone or email":"Write a message"}"><button class="btn" type="submit">Send</button></form>`;
-$("#am").innerHTML=st.thread.map(m=>`<div class="m${m.me?"":" me"}">${esc(m.t)}</div>`).join("")}
+$("#am").innerHTML=st.thread.slice(-5).map(m=>`<div class="m${m.sys?" sys":m.me?"":" me"}">${esc(m.t)}</div>`).join("");$("#stat").innerHTML=statusHtml(p)}
 function all(){theme();seg($("#lay"),layouts,"lay");seg($("#cor"),corners,"cor");$("#layhint").textContent=layouts[st.lay][1];
 $("#sws").innerHTML=accents.map(a=>`<button type="button" class="sw" data-a="${a[0]}" style="background:${a[0]==="site"&&!st.match?bhq.accent:a[1]}" aria-label="${a[2]}" aria-pressed="${st.acc===a[0]}"></button>`).join("");
 listing();page();chat();
@@ -358,6 +372,12 @@ if(b.dataset.c){const c=$("#car");c.scrollBy({left:Number(b.dataset.c)*c.clientW
 if(b.classList.contains("card")){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:"smooth",block:"start"});return}
 if(b.id==="rbtn"){st.rsv=!st.rsv;page();return}
 if(b.id==="ask"||b.id==="bub1"){$("#chatsec").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=$("#ci");if(i)i.focus({preventScroll:true})},500);return}
+const a=b.dataset.act;if(a){const p=pups.find(x=>x.id===st.sel);
+const steps={app:["Sent","Application sent. Emily can fill it out from this chat.",`Here's my application for ${p.name}. It takes about ten minutes.`],
+wait:["Spot 4 of 6","Emily added to the waitlist, spot 4 of 6.","You're on our waitlist, spot 4 of 6. I'll keep you posted."],
+res:["Held for Emily",`${p.name} marked Reserved. Your website shows it now.`,`${p.name} is held for you! A $500 deposit confirms the reservation.`],
+con:["Sent for Signature","Contract sent for signature.","Your puppy agreement is ready to sign. I'll be here if you have questions."]};
+const s=steps[a];stage[a]=s[0];if(a==="res"){p.status="Reserved";listing();page()}st.thread.push({sys:true,t:s[1]});st.thread.push({me:false,t:s[2]});b.disabled=true;chat();return}
 if(b.id==="cp"){navigator.clipboard?.writeText($("#code").textContent).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select the Snippet to Copy"});return}});
 document.addEventListener("submit",e=>{e.preventDefault();
 if(e.target.id==="cf"){const v=$("#ci").value.trim();if(!v)return;st.thread.push({me:true,t:v});chat();ping(v);$("#ci").focus({preventScroll:true})}
