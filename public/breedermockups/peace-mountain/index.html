@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Boutique Puppy Listings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a boutique shop window, quiet and expensive
+   IDEA a professionally built breeder website where BreederHQ is invisible behind the breeder's brand
+   PICTURE browser frames of the breeder's site, a puppy page on the breeder's domain, and a phone receiving the chat
+   COLOUR the site: white, warm stone, sage accent; the BreederHQ chrome stays neutral grey with one orange
+   TYPE the site: Cormorant Garamond + Jost; concept chrome: DM Sans
+   LAYOUT settings column sticky at left on a laptop; frames on the right; phone: frames first, settings last */
+:root{color-scheme:light;--page:#ebe9e5;--cink:#1b1d1f;--cmut:#5b5f64;--cline:#d8d5cf;--brand:#e5702a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--cink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 6px}
+.top h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:var(--cmut);max-width:72ch}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1440px;margin:0 auto;padding:20px max(4vw,16px) 56px;align-items:start}
+.set{position:sticky;top:16px;background:#fff;border:1px solid var(--cline);border-radius:14px;padding:18px}
+.set h2{font-size:20px;margin:0}
+.set .sub{font-size:14px;color:var(--cmut);margin:2px 0 12px}
+.grp{border-top:1px solid var(--cline);padding:12px 0}
+.lb{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--cline);background:#fff;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cink);color:#fff;border-color:var(--cink)}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--cline);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--cink)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;min-height:40px;cursor:pointer}
+.tg input{position:absolute;opacity:0}
+.tg span{width:40px;height:24px;border-radius:12px;background:#c7c4be;position:relative;flex:none}
+.tg span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.tg input:checked+span{background:var(--brand)}
+.tg input:checked+span::after{transform:translateX(16px)}
+.hint{font-size:13px;color:var(--cmut);margin:4px 0 0}
+button:focus-visible,input:focus-visible,.tg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.col{display:grid;gap:30px}
+.cap h2{font-size:24px;letter-spacing:-.01em;margin:0 0 2px}
+.cap p{margin:0 0 12px;color:var(--cmut);max-width:72ch}
+.win{background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.09);font-family:var(--body);position:relative}
+.bar{display:flex;align-items:center;gap:7px;background:#f5f4f2;border-bottom:1px solid #e2e0db;padding:9px 12px;font:13px "DM Sans",sans-serif;color:#666a6f}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d6d3cd;flex:none}
+.bar b{font-weight:400;background:#fff;border:1px solid #e2e0db;border-radius:6px;padding:3px 10px;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px clamp(16px,4vw,48px)}
+.logo{font-family:var(--display);font-size:25px;letter-spacing:.06em;text-transform:none}
+.nav nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;letter-spacing:.04em}
+.nav nav span.on{border-bottom:1px solid var(--ink)}
+.hero{position:relative;height:clamp(220px,30vw,360px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 60%)}
+.hero div{z-index:1}
+.ph img,.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero div{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(20px,4vw,44px);color:#fff;max-width:520px}
+.hero h3{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,54px);line-height:1.02;margin:0 0 8px;text-shadow:0 1px 14px rgba(0,0,0,.25)}
+.hero p{margin:0;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.sec{padding:clamp(28px,4.5vw,64px) clamp(16px,4vw,48px)}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px 24px;margin-bottom:26px}
+.head h3{font-family:var(--wd);font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0}
+.head p{margin:4px 0 0;color:var(--muted);font-family:var(--wb)}
+.flt{display:flex;gap:18px;font-family:var(--wb);font-size:15px}
+.flt button{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent;min-height:40px}
+.flt button[aria-pressed=true]{color:var(--wa);border-bottom:2px solid var(--wa)}
+.w{font-family:var(--wb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(18px,2.6vw,34px)}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
+.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--soft)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .alt{opacity:0;transition:opacity .4s}
+.card:hover .ph img.alt,.card:focus-visible .ph .alt{opacity:1}
+.p45{aspect-ratio:4/5}.p11{aspect-ratio:1}.p43{aspect-ratio:4/3}
+.tag{position:absolute;left:12px;top:12px;font-size:12px;letter-spacing:.03em;padding:4px 10px;border-radius:var(--rp);background:var(--wa);color:#fff}
+.tag.res{background:#222;color:#fff}
+.vid{position:absolute;right:12px;bottom:12px;font-size:12px;padding:4px 10px 4px 8px;border-radius:var(--rp);background:rgba(0,0,0,.55);color:#fff;display:flex;gap:6px;align-items:center}
+.vid::before{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.nm{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:14px}
+.nm b{font-family:var(--wd);font-weight:500;font-size:25px}
+.nm span,.mt{font-family:var(--wb);font-size:15px;color:var(--muted)}
+.nm span{white-space:nowrap;color:var(--wa)}
+.big{color:var(--wa)}
+.prs .ph{box-shadow:0 0 0 2px var(--wa)}
+.h5{border-top:2px solid var(--wa);padding-top:14px;display:inline-block}
+.lit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.prs{display:flex}
+.prs .ph{width:84px;height:84px;border-radius:50%;border:3px solid var(--bg)}
+.prs .ph+.ph{margin-left:-18px}
+.lit h4{font-family:var(--wd);font-weight:500;font-size:30px;margin:0;line-height:1.1}
+.lit p{margin:4px 0 0;font-family:var(--wb);color:var(--muted)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,30%);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.car>*{scroll-snap-align:start}
+.carn{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.carn button,.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.look{display:grid;gap:clamp(28px,4vw,56px)}
+.lr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lr:nth-child(even) .ph{order:2}
+.lr h4{font-family:var(--wd);font-weight:500;font-size:clamp(34px,4vw,48px);margin:0;line-height:1.05}
+.lr p{font-family:var(--wb);color:var(--muted);margin:8px 0 18px;max-width:42ch}
+.lnk{font-family:var(--wb);background:none;border:0;border-bottom:1px solid var(--wa);padding:4px 0;cursor:pointer;color:var(--ink);font-size:15px;letter-spacing:.03em}
+.btn{font-family:var(--wb);display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;border-radius:var(--rb);border:1px solid var(--wa);background:var(--wa);color:#fff;cursor:pointer;font-size:15px;letter-spacing:.03em;white-space:nowrap}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:18px clamp(16px,4vw,48px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.play::before{content:"";border-left:20px solid #222;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.crumb{font-family:var(--wb);font-size:14px;color:var(--muted);margin-bottom:10px}
+.pp h4{font-family:var(--wd);font-weight:500;font-size:clamp(40px,5vw,58px);line-height:1;margin:0}
+.big{font-family:var(--wd);font-size:30px;margin:12px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-family:var(--wb);font-size:15px;margin:0;padding:16px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.rsv{margin-top:6px;border:1px solid var(--line);border-radius:var(--r);padding:18px;font-family:var(--wb)}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:4px 10px;border-radius:var(--rp);border:1px solid var(--line);color:var(--muted)}
+.steps span.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.fld input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:var(--rb);padding:0 12px;background:var(--bg);color:var(--ink)}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.pc{display:flex;gap:14px;align-items:flex-start;font-family:var(--wb)}
+.pc .ph{width:76px;height:76px;border-radius:50%;flex:none}
+.pc b{display:block;font-family:var(--wd);font-weight:500;font-size:23px}
+.pc ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.h5{font-family:var(--wd);font-weight:500;font-size:28px;margin:34px 0 4px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-family:var(--wb)}
+.tl div{border-top:2px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
+.tl div.on{border-color:var(--wa)}
+.tl b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.bub{position:absolute;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2);border:0;cursor:pointer}
+.bub svg{width:26px;height:26px}
+.chatrow{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,40px);align-items:center;background:var(--bg);padding:clamp(18px,3vw,40px);border-radius:12px}
+.cw{max-width:380px;width:100%;justify-self:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 16px 40px rgba(0,0,0,.14);overflow:hidden;font-family:var(--wb)}
+.cw header{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;overflow:hidden;position:relative;flex:none;background:var(--soft)}
+.av svg{position:absolute;inset:0;width:100%;height:100%}
+.cw header b{display:block;font-family:var(--wd);font-weight:500;font-size:20px;line-height:1.1}
+.cw header small{font-size:13px;color:var(--muted)}
+.ctx{margin:12px 16px 0;display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:var(--rb);font-size:14px}
+.ctx .ph{width:40px;height:40px;flex:none;border-radius:var(--rb)}
+.msgs{padding:12px 16px;display:grid;gap:8px;min-height:170px;align-content:end;font-size:15px}
+.m{max-width:85%;padding:8px 12px;border-radius:16px;background:var(--soft)}
+.m.me{justify-self:end;background:var(--wa);color:#fff}
+.cw form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.cw input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:var(--rb);padding:0 12px;background:var(--bg);color:var(--ink)}
+.away{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.phone{width:300px;justify-self:center;background:#111;border-radius:42px;padding:12px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.scr{background:#f4f3f1;border-radius:32px;overflow:hidden;height:560px;display:flex;flex-direction:column;position:relative;font-family:"DM Sans",sans-serif;color:#1b1d1f}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;font-weight:700}
+.note{position:absolute;left:10px;right:10px;top:34px;background:rgba(255,255,255,.96);border-radius:18px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:13px;transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;z-index:2}
+.note.show{transform:none;opacity:1}
+.note b{display:flex;justify-content:space-between;font-size:12px;color:#666}
+.note p{margin:2px 0 0}
+.ah{padding:10px 16px;border-bottom:1px solid #e1dfda;background:#fff}
+.ah b{font-size:16px}
+.ah small{display:block;color:#5b5f64;font-size:12px}
+.chip{display:inline-block;margin-top:6px;font-size:12px;background:#fdeee3;color:#9a4512;border-radius:999px;padding:2px 9px}
+.am{flex:1;padding:12px;display:grid;gap:8px;align-content:end;font-size:14px;overflow:hidden}
+.am .m{background:#fff}
+.am .m.me{background:var(--brand);color:#fff}
+.af{display:flex;gap:6px;padding:8px 10px 16px;background:#fff;border-top:1px solid #e1dfda}
+.af input{flex:1;font:inherit;font-size:16px;min-height:40px;border:1px solid #d8d5cf;border-radius:20px;padding:0 12px}
+.af button{border:0;background:var(--brand);color:#fff;border-radius:20px;padding:0 14px;min-height:40px;cursor:pointer}
+.code{background:#1d1f22;color:#e8e6e1;border-radius:10px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:#fff;border:1px solid var(--cline);border-radius:12px;padding:20px}
+.inst ol{margin:0;padding-left:20px}
+.inst li{margin-bottom:6px}
+.cp{margin-top:10px;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--cline);background:#fff;cursor:pointer}
+.sample{font-size:13px;color:var(--cmut);margin:0}
+@media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}.set{position:static;order:2}.col{order:1}}
+@media(max-width:760px){.pp,.lr,.chatrow,.inst,.par{grid-template-columns:minmax(0,1fr)}.lr:nth-child(even) .ph{order:0}.car{grid-auto-columns:minmax(220px,78%)}.fld{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.note,.ph .alt,.tg span::after{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pup" viewBox="0 0 200 200">
+<ellipse cx="100" cy="198" rx="72" ry="46" fill="var(--c1)"/>
+<ellipse cx="53" cy="110" rx="23" ry="42" transform="rotate(18 53 110)" fill="var(--c2)"/>
+<ellipse cx="147" cy="110" rx="23" ry="42" transform="rotate(-18 147 110)" fill="var(--c2)"/>
+<ellipse cx="100" cy="96" rx="51" ry="47" fill="var(--c1)"/>
+<path d="M82 54 q9 -13 18 -4 q9 -11 18 4" fill="var(--c2)" opacity=".6"/>
+<ellipse cx="100" cy="125" rx="29" ry="21" fill="#fff" opacity=".35"/>
+<ellipse cx="100" cy="112" rx="11" ry="8" fill="#2b211c"/>
+<path d="M100 120 v8 M90 130 q10 8 20 0" stroke="#2b211c" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="80" cy="92" r="6" fill="#2b211c"/><circle cx="120" cy="92" r="6" fill="#2b211c"/>
+<circle cx="82" cy="90" r="2" fill="#fff"/><circle cx="122" cy="90" r="2" fill="#fff"/>
+</symbol>
+<symbol id="pup2" viewBox="0 0 200 200">
+<ellipse cx="112" cy="190" rx="78" ry="40" fill="var(--c1)"/>
+<ellipse cx="62" cy="122" rx="22" ry="40" transform="rotate(30 62 122)" fill="var(--c2)"/>
+<ellipse cx="150" cy="104" rx="20" ry="38" transform="rotate(-8 150 104)" fill="var(--c2)"/>
+<ellipse cx="104" cy="102" rx="50" ry="45" transform="rotate(-12 104 102)" fill="var(--c1)"/>
+<ellipse cx="96" cy="128" rx="27" ry="19" transform="rotate(-12 96 128)" fill="#fff" opacity=".35"/>
+<ellipse cx="94" cy="116" rx="10" ry="7" fill="#2b211c"/>
+<path d="M82 98 q5 -5 10 0 M112 92 q5 -5 10 0" stroke="#2b211c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M88 132 q10 10 20 -2" stroke="#2b211c" stroke-width="3" fill="#d96a6a" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+
+<div class="top">
+<h1>Boutique Puppy Listings</h1>
+<p>What the BreederHQ embed could look like on a professionally built Squarespace site: listings that read as part of your own site, puppy pages that never leave it, and a chat bubble that reaches your phone. Use Listing Style to change everything live.</p>
+</div>
+
+<div class="wrap">
+<aside class="set" aria-label="Listing style settings in BreederHQ">
+<h2>Listing Style</h2>
+<p class="sub">Storefront › Website Embed, in BreederHQ</p>
+<div class="grp"><span class="lb">Layout</span><div class="seg" id="lay"></div><p class="hint" id="layhint"></p></div>
+<div class="grp">
+<label class="tg">Match My Website<input type="checkbox" id="match" checked><span></span></label>
+<p class="hint">Reads the fonts and colors from the page the embed sits on. Turn it off to see the embed in BreederHQ's own look.</p></div>
+<div class="grp"><span class="lb">Accent</span><div class="sws" id="sws"></div></div>
+<div class="grp"><span class="lb">Corners</span><div class="seg" id="cor"></div></div>
+<div class="grp">
+<label class="tg">Show Prices<input type="checkbox" id="prices" checked><span></span></label>
+<label class="tg">Chat Bubble<input type="checkbox" id="chat" checked><span></span></label>
+<label class="tg">Away Mode<input type="checkbox" id="away"><span></span></label>
+<p class="hint">Away Mode shows your hours and collects a phone number or email, so the lead waits in your inbox.</p></div>
+</aside>
+
+<div class="col">
+<section>
+<div class="cap"><h2>Your Puppies, on Your Site</h2><p>One snippet in a Squarespace Code Block. No BreederHQ header; one quiet credit in the footer. Click a puppy to open its page below.</p></div>
+<div class="win" id="w1">
+<div class="bar"><i></i><i></i><i></i><b>peacemountainpuppy.com/puppies</b></div>
+<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav class="w"><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
+<div class="hero" aria-hidden="true">
+<img src="img/hero.jpg" alt="">
+<div><h3>The Winter Litter</h3><p>Hazel and Atlas · Ready for home in mid-December</p></div></div>
+<div class="sec" id="listing"></div>
+<div class="foot w"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
+<button class="bub" id="bub1" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+</div>
+</section>
+
+<section>
+<div class="cap"><h2>A Puppy Page That Stays on Your Site</h2><p>The address stays on your domain, so you can share it anywhere. Reserve opens your application right here, in your style.</p></div>
+<div class="win" id="w2">
+<div class="bar"><i></i><i></i><i></i><b id="url"></b></div>
+<div class="nav"><div class="logo">PEACE MOUNTAIN PUPPY</div><nav class="w"><span>Our Dogs</span><span class="on">Puppies</span><span>Our Home</span><span>Journal</span><span>Inquire</span></nav></div>
+<div class="sec" id="pp"></div>
+<div class="foot w"><span>© 2026 Peace Mountain Puppy</span><span>Listings by BreederHQ</span></div>
+</div>
+</section>
+
+<section id="chatsec">
+<div class="cap"><h2>Chat From Your Site to Your Phone</h2><p>Type in the chat on the site and send it: it arrives on your phone in the BreederHQ app at once, with the puppy and the buyer attached. Reply from the phone and it appears on the site.</p></div>
+<div class="win" id="w3"><div class="chatrow">
+<div class="cw" id="cw"></div>
+<div class="phone" aria-label="Your phone"><div class="scr">
+<div class="sb"><span>9:41</span><span>5G</span></div>
+<div class="note" id="note"><b><span>BreederHQ</span><span>now</span></b><p id="notetxt"></p></div>
+<div class="ah"><b>Emily Ross</b><small>From your website · peacemountainpuppy.com</small><span class="chip" id="chip"></span></div>
+<div class="am" id="am"></div>
+<form class="af" id="af"><input id="reply" aria-label="Reply from the BreederHQ app" placeholder="Reply"><button type="submit">Send</button></form>
+</div></div>
+</div></div>
+</section>
+
+<section>
+<div class="cap"><h2>Setup in Squarespace</h2><p>The same snippet brings the listings and the chat. Puppy addresses work because the embed reads the page's own address.</p></div>
+<div class="inst">
+<ol>
+<li>In BreederHQ, open Storefront › Website Embed and pick a layout.</li>
+<li>Copy the snippet.</li>
+<li>In Squarespace, edit the Puppies page and add a Code Block where the puppies belong.</li>
+<li>Paste and save. To show the chat on every page, paste the chat line into Settings › Code Injection › Footer.</li>
+</ol>
+<div><div class="code" id="code"></div><button class="cp" id="cp" type="button">Copy Snippet</button></div>
+</div>
+</section>
+<p class="sample">A concept using photos from peacemountainpuppy.com. Puppy names other than Aspen and Breckenridge, the parents, test results, dates, deposit and the buyer Emily Ross are sample content.</p>
+</div>
+</div>
+
+<script>
+{
+const coats={cream:["#f3e3c6","#dcc097","#f8f0e4"],apricot:["#ebbd84","#cf9858","#f6e9da"],red:["#cf8a50","#ab6633","#f3e3d6"],gold:["#efcf95","#d6a967","#f7eedf"],sun:["#e9c48e","#c99456","#eef0e6"]};
+const pups=[
+{id:"willow",name:"Willow",sex:"Girl",coat:"willow",color:"Red",price:3500,status:"Available",video:"0:42",wt:"6.4 lb",note:"The first to the door and the last to let go of a toy. Calm in arms, curious on the lawn."},
+{id:"aspen",name:"Aspen",sex:"Girl",coat:"aspen",color:"Red and White",price:3500,status:"Reserved",video:"",wt:"5.9 lb",note:"Sweet, snuggly and already loved. Going home to her family this winter."},
+{id:"finn",name:"Finn",sex:"Boy",coat:"finn",color:"Light Golden",price:3500,status:"Available",video:"0:51",wt:"6.8 lb",note:"Gentle and steady. Settles into the first lap he finds."},
+{id:"breckenridge",name:"Breckenridge",sex:"Boy",coat:"breck",color:"Red and White",price:3500,status:"Reserved",video:"",wt:"7.1 lb",note:"Bold explorer who still checks back for reassurance. Reserved and counting the days."},
+{id:"clover",name:"Clover",sex:"Girl",coat:"clover",color:"Golden",price:3500,status:"Available",video:"0:28",wt:"6.1 lb",note:"Soft-natured and watchful. Loves the sound of the porch swing."}];
+const site={bg:"#ffffff",ink:"#1e211d",muted:"#62675f",line:"#e6e4de",soft:"#f3f1ec",accent:"#5f7359",display:'"Cormorant Garamond",serif',body:'"Jost",sans-serif'};
+const bhq={accent:"#e5702a",display:'"DM Sans",sans-serif',body:'"DM Sans",sans-serif'};
+const layouts={collection:["Collection","A shop grid. Photos first, second photo on hover."],litter:["Litter Story","Leads with the parents, then the puppies in a carousel."],lookbook:["Lookbook","One puppy at a time, large, like an editorial spread."]};
+const corners={square:["Square","0px","0px","2px","4px"],soft:["Soft","10px","8px","999px","16px"]};
+const accents=[["site","#5f7359","Site Accent"],["x1","#1e211d","Black"],["x2","#8a6a3a","Bronze"],["x3","#7a5566","Plum"],["x4","#3f5f78","Slate Blue"]];
+const st={lay:"collection",match:true,acc:"site",cor:"square",prices:true,chat:true,away:false,sel:"willow",flt:"All",rsv:false,
+ thread:[{me:true,t:"Hi! Is Willow still available for a mid-December pickup?"},{me:false,t:"She is! Willow goes home December 16. Would you like a video call to meet her this week?"}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("en-US");
+const alias={apricot:"mom",gold:"dad"};
+const photos=new Set(["willow","willow2","clover","clover2","aspen","aspen2","breck","breck2","finn","finn2","mom","dad","life1","life2","avatar"]);
+const art=(key,sym="pup",cls="")=>{let k=alias[key]||key;if(sym==="pup2"&&photos.has(k+"2"))k=k+"2";return `<img class="${cls}" src="img/${k}.jpg" alt="" loading="lazy">`};
+const photo=(p,ratio)=>`<div class="ph ${ratio}">${art(p.coat)}${art(p.coat,"pup2","alt")}<span class="tag${p.status==="Reserved"?" res":""}">${p.status}</span>${p.video?`<span class="vid">${p.video}</span>`:""}</div>`;
+const priceTxt=p=>p.status==="Reserved"?"Reserved":money(p.price);
+function seg(el,opts,key){el.innerHTML=Object.entries(opts).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${v[0]}</button>`).join("")}
+function theme(){
+const acc=st.acc==="site"?(st.match?site.accent:bhq.accent):accents.find(a=>a[0]===st.acc)[1];const c=corners[st.cor];
+document.querySelectorAll(".win").forEach(w=>{const s=w.style;s.setProperty("--bg",site.bg);s.setProperty("--ink",site.ink);s.setProperty("--muted",site.muted);s.setProperty("--line",site.line);s.setProperty("--soft",site.soft);s.setProperty("--display",site.display);s.setProperty("--body",site.body);
+s.setProperty("--wa",acc);s.setProperty("--wd",st.match?site.display:bhq.display);s.setProperty("--wb",st.match?site.body:bhq.body);s.setProperty("--r",c[1]);s.setProperty("--rb",c[2]);s.setProperty("--rp",c[3]);s.setProperty("--r2",c[4])})}
+function listing(){
+const list=pups.filter(p=>st.flt==="All"||p.sex+"s"===st.flt);
+const flt=`<div class="flt">${["All","Girls","Boys"].map(f=>`<button type="button" data-f="${f}" aria-pressed="${st.flt===f}">${f}</button>`).join("")}</div>`;
+const card=(p,r="p45")=>`<button type="button" class="card" data-id="${p.id}">${photo(p,r)}<div class="nm"><b>${esc(p.name)}</b>${st.prices?`<span>${priceTxt(p)}</span>`:""}</div><div class="mt">${p.sex} · ${p.color}</div></button>`;
+let body="";
+if(st.lay==="collection")body=`<div class="head"><div><h3>Available Puppies</h3><p>Raised in our home in the hills, ready for theirs.</p></div>${flt}</div><div class="grid">${list.map(p=>card(p)).join("")}</div>`;
+if(st.lay==="litter")body=`<div class="lit"><div class="prs"><div class="ph">${art("apricot")}</div><div class="ph">${art("gold")}</div></div><div><h4>Hazel and Atlas</h4><p>Born October 21 · Ready for home December 16 · ${pups.filter(p=>p.status==="Available").length} of ${pups.length} available</p></div></div><div class="car" id="car">${list.map(p=>card(p,"p11")).join("")}</div><div class="carn"><button type="button" data-c="-1" aria-label="Previous puppies">‹</button><button type="button" data-c="1" aria-label="Next puppies">›</button></div>`;
+if(st.lay==="lookbook")body=`<div class="head"><div><h3>Meet the Winter Litter</h3><p>Five puppies, five temperaments.</p></div>${flt}</div><div class="look">${list.map(p=>`<div class="lr">${photo(p,"p43")}<div><h4>${esc(p.name)}</h4><div class="mt">${p.sex} · ${p.color}${st.prices?` · ${priceTxt(p)}`:""}</div><p>${esc(p.note)}</p><button type="button" class="lnk card" data-id="${p.id}" style="width:auto">Meet ${esc(p.name)}</button></div></div>`).join("")}</div>`;
+$("#listing").innerHTML=body}
+function page(){
+const p=pups.find(x=>x.id===st.sel),res=p.status==="Reserved";
+$("#url").textContent="peacemountainpuppy.com/puppies/"+p.id;
+$("#pp").innerHTML=`<div class="pp"><div><div class="ph p43">${art(p.coat)}${p.video?`<span class="play" aria-label="Play video"></span><span class="vid">${p.video}</span>`:""}</div><div class="th">${[["pup",p.coat],["pup2",p.coat],["pup","life1"],["pup","life2"]].map(([s,c])=>`<div class="ph p11">${art(c,s)}</div>`).join("")}</div></div>
+<div><div class="crumb">Puppies › Winter Litter</div><h4>${esc(p.name)}</h4><div class="mt" style="margin-top:6px">${p.sex} · ${p.color} · Mini Golden Retriever</div>${st.prices?`<div class="big">${priceTxt(p)}</div>`:""}
+<p class="w" style="color:var(--muted);margin:12px 0 0">${esc(p.note)}</p>
+<div class="acts">${res?`<button class="btn" type="button">Join the Waitlist</button>`:`<button class="btn" type="button" id="rbtn">Reserve ${esc(p.name)}</button>`}${st.chat?`<button class="btn gh" type="button" id="ask">Ask About ${esc(p.name)}</button>`:""}</div>
+${st.rsv&&!res?`<div class="rsv"><div class="steps"><span class="on">1 About You</span><span>2 Deposit</span><span>3 Agreement</span></div><div class="fld"><label>Full Name<input id="rn" autocomplete="name"></label><label>Email<input id="re" type="email" autocomplete="email"></label><label>Phone<input id="rp" type="tel" autocomplete="tel"></label><label>City and State<input id="rc"></label></div><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="mt" style="font-size:14px">${st.prices?"$500 deposit holds "+esc(p.name)+". ":""}Your answers go straight to Peace Mountain Puppy.</span><button class="btn" type="button">Continue</button></div></div>`:""}
+<dl class="facts"><dt>Born</dt><dd>October 21, 2026</dd><dt>Ready for Home</dt><dd>December 16, 2026</dd><dt>Weight Today</dt><dd>${p.wt}</dd><dt>Expected Adult</dt><dd>20 to 28 lb</dd></dl></div></div>
+<div class="h5">The Parents</div><div class="par">
+<div class="pc"><div class="ph">${art("apricot")}</div><div><b>Hazel</b><span class="mt">Mother · 22 lb</span><ul><li>OFA Hips Good, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div>
+<div class="pc"><div class="ph">${art("gold")}</div><div><b>Atlas</b><span class="mt">Father · 26 lb</span><ul><li>OFA Hips Excellent, Elbows Normal</li><li>Eyes and Heart Clear</li><li>Genetic Panel on File</li></ul></div></div></div>
+<div class="h5">${esc(p.name)}'s Path Home</div><div class="tl"><div class="on"><b>Born</b>Oct 21</div><div class="on"><b>Vet Check and First Shots</b>Dec 2</div><div><b>Ready for Home</b>Dec 16</div></div>`}
+function chat(){
+const p=pups.find(x=>x.id===st.sel);
+$("#bub1").style.display=st.chat?"grid":"none";
+$("#chatsec").style.display=st.chat?"":"none";
+$("#chip").textContent="Viewing "+p.name+" · "+p.color+" "+p.sex;
+$("#cw").innerHTML=`<header><div class="av">${art("avatar")}</div><div><b>Peace Mountain Puppy</b><small>${st.away?"Back at 8 am":"Jennifer usually replies in minutes"}</small></div></header>
+<div class="ctx"><div class="ph">${art(p.coat)}</div><span>Asking about <b>${esc(p.name)}</b>${st.prices?" · "+priceTxt(p):""}</span></div>
+<div class="msgs" id="cm">${st.thread.map(m=>`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("")}</div>
+${st.away?`<div class="away">Jennifer is away until 8 am. Leave your number and she'll text you first thing.</div>`:""}
+<form id="cf"><input id="ci" aria-label="Your message" placeholder="${st.away?"Your phone or email":"Write a message"}"><button class="btn" type="submit">Send</button></form>`;
+$("#am").innerHTML=st.thread.map(m=>`<div class="m${m.me?"":" me"}">${esc(m.t)}</div>`).join("")}
+function all(){theme();seg($("#lay"),layouts,"lay");seg($("#cor"),corners,"cor");$("#layhint").textContent=layouts[st.lay][1];
+$("#sws").innerHTML=accents.map(a=>`<button type="button" class="sw" data-a="${a[0]}" style="background:${a[0]==="site"&&!st.match?bhq.accent:a[1]}" aria-label="${a[2]}" aria-pressed="${st.acc===a[0]}"></button>`).join("");
+listing();page();chat();
+$("#code").textContent=`<!-- Peace Mountain Puppy puppies, by BreederHQ -->\n<div data-bhq-embed="peace-mountain"\n     data-style="boutique"\n     data-layout="${st.lay}"\n     data-match-site="${st.match}"\n     data-corners="${st.cor}"\n     data-prices="${st.prices?"show":"hide"}"></div>\n<script src="https://embed.breederhq.com/v2.js" async></`+`script>${st.chat?`\n\n<!-- Chat bubble, every page -->\n<script src="https://embed.breederhq.com/chat.js"\n        data-bhq-embed="peace-mountain" async></`+`script>`:""}`}
+function ping(t){const n=$("#note");$("#notetxt").textContent="Emily Ross about "+pups.find(x=>x.id===st.sel).name+": "+t;n.classList.remove("show");void n.offsetWidth;n.classList.add("show");clearTimeout(ping.t);ping.t=setTimeout(()=>n.classList.remove("show"),4200)}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.closest("#lay")){st.lay=b.dataset.k;all();return}
+if(b.closest("#cor")){st.cor=b.dataset.k;all();return}
+if(b.closest("#sws")){st.acc=b.dataset.a;all();return}
+if(b.dataset.f){st.flt=b.dataset.f;listing();return}
+if(b.dataset.c){const c=$("#car");c.scrollBy({left:Number(b.dataset.c)*c.clientWidth*.8,behavior:"smooth"});return}
+if(b.classList.contains("card")){st.sel=b.dataset.id;st.rsv=false;page();chat();$("#w2").scrollIntoView({behavior:"smooth",block:"start"});return}
+if(b.id==="rbtn"){st.rsv=!st.rsv;page();return}
+if(b.id==="ask"||b.id==="bub1"){$("#chatsec").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=$("#ci");if(i)i.focus({preventScroll:true})},500);return}
+if(b.id==="cp"){navigator.clipboard?.writeText($("#code").textContent).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select the Snippet to Copy"});return}});
+document.addEventListener("submit",e=>{e.preventDefault();
+if(e.target.id==="cf"){const v=$("#ci").value.trim();if(!v)return;st.thread.push({me:true,t:v});chat();ping(v);$("#ci").focus({preventScroll:true})}
+if(e.target.id==="af"){const v=$("#reply").value.trim();if(!v)return;st.thread.push({me:false,t:v});$("#reply").value="";chat()}});
+[["match","match"],["prices","prices"],["chat","chat"],["away","away"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{st[k]=e.target.checked;all()}));
+all();
+}
+</script>
+</body>
+</html>
