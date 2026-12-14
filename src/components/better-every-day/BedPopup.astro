@@ -1,0 +1,281 @@
+---
+/**
+ * The "Better Every Day" pop-up: a modal <dialog> with the growth chart, three
+ * ascending stat tiles and the six most recent updates. All content is rendered
+ * at build time, so it is in the HTML whether or not a script runs.
+ *
+ * Any element with `data-bed-open` opens it (delegated click). A value on the
+ * attribute names a dialog id; an empty value opens the first pop-up on the page.
+ * It closes on ESC, a click on the backdrop, and the close button.
+ */
+import {
+  monthlySeries,
+  latestUpdates,
+  barHeights,
+  bedStats,
+} from '../../lib/betterEveryDay';
+
+interface Props {
+  /** Dialog id; also the target for `data-bed-open="<id>"`. */
+  id?: string;
+  /** Small label above the heading. */
+  eyebrow?: string;
+  /** Heading text. */
+  heading?: string;
+  /** Intro sentence under the heading. Defaults to the shipped-count sentence. */
+  intro?: string;
+  /** Heading for the recent list. */
+  recentHeading?: string;
+  /** Link target for the footer call to action. */
+  ctaHref?: string;
+  /** Footer call to action label. */
+  ctaLabel?: string;
+}
+
+const {
+  id = 'bedOv',
+  eyebrow = 'Why BreederHQ',
+  heading = 'Better Every Day.',
+  intro = `BreederHQ gets better nearly every day. Since ${bedStats.sinceMonth} we've shipped ${bedStats.total} improvements, and the pace keeps climbing.`,
+  recentHeading = 'Shipped Most Recently',
+  ctaHref = '/features#all',
+  ctaLabel = "See Everything We've Shipped",
+} = Astro.props;
+
+const titleId = `${id}-title`;
+const heights = barHeights(96);
+const lastIndex = monthlySeries.length - 1;
+---
+
+<dialog id={id} class="bed-ov" data-bed-popup aria-labelledby={titleId}>
+  <div class="bed-box">
+    <button type="button" class="bed-x" data-bed-close aria-label="Close">&times;</button>
+    <span class="bed-eye">{eyebrow}</span>
+    <h2 id={titleId} class="bed-title">{heading}</h2>
+    <p class="bed-sub">{intro}</p>
+    <div class="bed-chart" role="img" aria-label={`Total improvements shipped by month since ${bedStats.sinceMonth}, reaching ${bedStats.total}`}>
+      {monthlySeries.map((p, i) => (
+        <div class="bed-b">
+          <i class:list={[{ now: i === lastIndex }]} style={`height:${heights[i]}px;animation-delay:${i * 70}ms`}></i>
+          <small>{p.label}</small>
+        </div>
+      ))}
+    </div>
+    <div class="bed-stats">
+      <div><b>{bedStats.species}</b>species</div>
+      <div><b>{bedStats.thisMonth}</b>shipped this month</div>
+      <div><b>{bedStats.total}</b>since {bedStats.sinceMonth}</div>
+    </div>
+    <h3 class="bed-h3">{recentHeading}</h3>
+    <ul class="bed-latest">
+      {latestUpdates.map((u) => (
+        <li><time datetime={u.date}>{u.label}</time>{u.title}</li>
+      ))}
+    </ul>
+    <a href={ctaHref} class="bed-cta">{ctaLabel} &rarr;</a>
+  </div>
+</dialog>
+
+<style is:global>
+  .bed-ov {
+    width: min(560px, calc(100% - 40px));
+    max-height: 90vh;
+    padding: 0;
+    margin: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background: #0e1526;
+    color: #dbe5f3;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .bed-ov::backdrop {
+    background: rgba(4, 8, 18, 0.72);
+    backdrop-filter: blur(4px);
+  }
+  .bed-ov .bed-box {
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 30px 26px;
+  }
+  .bed-ov .bed-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .bed-ov .bed-x:hover { background: rgba(255, 255, 255, 0.16); }
+  .bed-ov .bed-eye {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff8a56;
+  }
+  .bed-ov .bed-title {
+    margin: 6px 0 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .bed-ov .bed-sub {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #aec0da;
+  }
+  .bed-ov .bed-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 120px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .bed-ov .bed-b {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .bed-ov .bed-b i {
+    display: block;
+    width: 100%;
+    max-width: 30px;
+    border-radius: 5px 5px 2px 2px;
+    background: #ff8a56;
+    transform-origin: bottom;
+    animation: bedGrow 0.8s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  .bed-ov .bed-b i.now { background: #3dbfbf; }
+  .bed-ov .bed-b small { font-size: 11px; color: #8da0bd; }
+  @keyframes bedGrow {
+    from { transform: scaleY(0); }
+    to { transform: none; }
+  }
+  .bed-ov .bed-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: end;
+    margin: 18px 0 22px;
+  }
+  .bed-ov .bed-stats div {
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    color: #aec0da;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .bed-ov .bed-stats div:nth-child(1) { min-height: 70px; }
+  .bed-ov .bed-stats div:nth-child(2) { min-height: 86px; }
+  .bed-ov .bed-stats div:nth-child(3) { min-height: 102px; background: rgba(255, 138, 86, 0.16); }
+  .bed-ov .bed-stats b {
+    display: block;
+    font-size: 24px;
+    color: #fff;
+    font-weight: 800;
+  }
+  .bed-ov .bed-h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8da0bd;
+  }
+  .bed-ov .bed-latest { list-style: none; margin: 0 0 22px; padding: 0; }
+  .bed-ov .bed-latest li {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .bed-ov .bed-latest time {
+    flex: none;
+    width: 52px;
+    color: #ff8a56;
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 1px;
+  }
+  .bed-ov .bed-cta {
+    display: block;
+    text-align: center;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #ff8a56;
+    color: #1a0b02;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .bed-ov .bed-cta:hover { background: #ff9d70; }
+  @media (prefers-reduced-motion: reduce) {
+    .bed-ov .bed-b i { animation: none; }
+  }
+</style>
+
+<script>
+  // Delegated, so any element added later with data-bed-open works too.
+  // Registered once per page even when several components render.
+  const w = window as unknown as { __bedPopupWired?: boolean };
+  if (!w.__bedPopupWired) {
+    w.__bedPopupWired = true;
+    let opener: HTMLElement | null = null;
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as Element | null;
+      if (!target) return;
+
+      const trigger = target.closest<HTMLElement>('[data-bed-open]');
+      if (trigger) {
+        const id = trigger.getAttribute('data-bed-open');
+        const dlg = (id ? document.getElementById(id) : document.querySelector('dialog[data-bed-popup]')) as HTMLDialogElement | null;
+        if (dlg && typeof dlg.showModal === 'function' && !dlg.open) {
+          e.preventDefault();
+          opener = trigger;
+          dlg.showModal();
+          dlg.querySelector<HTMLElement>('[data-bed-close]')?.focus();
+        }
+        return;
+      }
+
+      const closeBtn = target.closest<HTMLElement>('[data-bed-close]');
+      if (closeBtn) {
+        closeBtn.closest<HTMLDialogElement>('dialog')?.close();
+        return;
+      }
+
+      // A click on the backdrop lands on the <dialog> itself, not on its content.
+      if (target instanceof HTMLDialogElement && target.hasAttribute('data-bed-popup')) {
+        target.close();
+      }
+    });
+
+    // ESC closes natively; return focus to whatever opened it on any close.
+    document.addEventListener(
+      'close',
+      (e) => {
+        const t = e.target;
+        if (t instanceof HTMLDialogElement && t.hasAttribute('data-bed-popup')) {
+          opener?.focus();
+          opener = null;
+        }
+      },
+      true,
+    );
+  }
+</script>

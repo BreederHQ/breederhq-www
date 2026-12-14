@@ -137,7 +137,7 @@ export const planCategories: FeatureCategory[] = [
       { name: "Contracts & System Templates" },
       { name: "E-Signatures" },
       { name: "Custom Contract Templates" },
-      { name: "AI Contract Import (upload your existing PDF)" },
+      { name: "Contract Import (upload your existing PDF)" },
       { name: "Contract Audit Trail" },
       { name: "Advanced Reporting & Analytics" },
     ],
@@ -187,11 +187,11 @@ export const planCategories: FeatureCategory[] = [
         note: "Eligible / emailed / seen counts per announcement",
       },
       {
-        name: "Scout AI Drafting + Tone Adjustment",
+        name: "Scout Drafting + Tone Adjustment",
         note: "Friendly, Professional, Excited, Concise",
       },
       {
-        name: "Scout AI Quiet Guidance",
+        name: "Scout Quiet Guidance",
         note: "Suggested announcements based on program activity",
       },
       {
@@ -231,35 +231,35 @@ export const planCategories: FeatureCategory[] = [
     ],
   },
   {
-    name: "Scout AI & Help",
+    name: "Scout & Help",
     features: [
       {
-        name: "Ask Scout AI anything about your program",
+        name: "Ask Scout anything about your program",
         note: "Plain-English Q&A across animals, plans, finances, contacts, offspring, medications, and waitlist",
       },
       {
         name: "Sourced answers",
-        note: "Every Scout AI response cites the actual records it pulled from",
+        note: "Every Scout response cites the actual records it pulled from",
       },
-      { name: "Scout AI Repro Insight", note: "Dogs" },
+      { name: "Scout Repro Insight", note: "Dogs" },
       {
         name: "Vet View health reports",
-        note: "Open a health report on screen, download a PDF, or share a PIN-protected link that expires after 72 hours; your vet needs no account. Scout AI points you to it",
+        note: "Open a health report on screen, download a PDF, or share a PIN-protected link that expires after 72 hours; your vet needs no account. Scout points you to it",
       },
       {
         name: "CSV & print export from any answer",
-        note: "Download or print anything Scout AI returns",
+        note: "Download or print anything Scout returns",
       },
       {
         name: "Context-aware question suggestions",
-        note: "Scout AI suggests relevant questions based on the page you are on",
+        note: "Scout suggests relevant questions based on the page you are on",
       },
       {
         name: "Conversation memory",
         note: "Resume across sessions, browse history, build on past threads",
       },
       {
-        name: "Help Assistant (Knowledge-Base AI)",
+        name: "Help Assistant (Knowledge Base)",
         note: "General breeding and platform questions answered from the help center, on every plan",
       },
       { name: "Help Center (Article Search)" },
@@ -277,7 +277,7 @@ export const planCategories: FeatureCategory[] = [
       { name: "Food Products" },
       { name: "Data Management & Export" },
       { name: "Accessibility Settings" },
-      { name: "AI & Privacy Controls" },
+      { name: "Scout Privacy Controls" },
       { name: "Staff Management" },
     ],
   },
@@ -298,6 +298,31 @@ export const featuresTaglines: Record<string, string> = {
     "Outreach that hits email, portal, marketplace, and socials.",
   Dashboard: "A configurable home page for your whole operation.",
   "Bloodlines & Pedigrees": "Multi-generation pedigrees with real COI math.",
-  "Scout AI & Help": "A data-aware assistant that actually knows your program.",
+  "Scout & Help": "A data-aware assistant that actually knows your program.",
   "Admin & Settings": "Security, staff, audit, API. The boring critical stuff.",
 };
+
+/**
+ * The 13 `cat-*` anchor slugs the old /features page derived from the category
+ * names (`name.toLowerCase().replace(/[^a-z0-9]+/g, '-')`, trimmed of dashes),
+ * written out literally and keyed by the CURRENT category name. Renaming a
+ * category (here "Scout AI & Help" became "Scout & Help") must never change a
+ * published deep link such as /features#cat-scout-ai-help, so the new page
+ * writes its ids from this map instead of re-deriving them.
+ */
+export const legacyCategoryAnchors: Readonly<Record<string, string>> =
+  Object.freeze({
+    "Bring What You Already Have": "cat-bring-what-you-already-have",
+    Animals: "cat-animals",
+    Breeding: "cat-breeding",
+    Offspring: "cat-offspring",
+    "Contacts & CRM": "cat-contacts-crm",
+    "Finance & Contracts": "cat-finance-contracts",
+    "Marketplace & Commerce": "cat-marketplace-commerce",
+    "Buyer Portal": "cat-buyer-portal",
+    "Marketing & Communications": "cat-marketing-communications",
+    Dashboard: "cat-dashboard",
+    "Bloodlines & Pedigrees": "cat-bloodlines-pedigrees",
+    "Scout & Help": "cat-scout-ai-help",
+    "Admin & Settings": "cat-admin-settings",
+  });
