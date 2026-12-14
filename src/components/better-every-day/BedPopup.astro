@@ -45,6 +45,7 @@ const {
 const titleId = `${id}-title`;
 const heights = barHeights(96);
 const lastIndex = monthlySeries.length - 1;
+const polishCount = bedStats.polish.toLocaleString('en-US');
 ---
 
 <dialog id={id} class="bed-ov" data-bed-popup aria-labelledby={titleId}>
@@ -62,9 +63,9 @@ const lastIndex = monthlySeries.length - 1;
       ))}
     </div>
     <div class="bed-stats">
-      <div><b>{bedStats.species}</b>species</div>
       <div><b>{bedStats.thisMonth}</b>shipped this month</div>
-      <div><b>{bedStats.total}</b>since {bedStats.sinceMonth}</div>
+      <div><b>{bedStats.total}</b>improvements since {bedStats.sinceMonth}</div>
+      <div><b>{polishCount}</b>fixes and refinements</div>
     </div>
     <h3 class="bed-h3">{recentHeading}</h3>
     <ul class="bed-latest">
