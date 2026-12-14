@@ -1,0 +1,56 @@
+---
+/**
+ * Hero of the Better Every Day page: the H1, the lede, the scrolling column of the
+ * latest titles and the ticker under it.
+ *
+ * The H1 is one element with two visual lines. The kicker carries the page's
+ * keyword, "BreederHQ Breeding Software Features", as visible text; the two display
+ * lines below it are the approved headline. The scrolling column is decoration
+ * (aria-hidden) and shows only the latest 40 titles; the complete list is the
+ * ordered list in BedShipped.astro.
+ */
+import { allUpdatesNewestFirst, bedStats } from '../../lib/betterEveryDay';
+
+const crawl = allUpdatesNewestFirst.slice(0, 40);
+const mm = (iso: string) => iso.slice(5, 7);
+
+const tickerBase = ['Breeding Plans v2', 'Buyer App', 'Fill-and-Sign Contracts', 'Waitlist Pipeline', 'Stripe Payments', 'Selection Day', 'Pedigree Workbench', 'OFA Sync', 'Herd Module', 'Live Chat Support', 'Automated Listings', 'Care Schedules', 'Heat and Progesterone Timing', 'Breeder Storefronts', 'Marketplace Breed Pages', 'Application Links', 'Go-Home Day Scheduling', 'Photo Watermarks'];
+const ticker = tickerBase.concat(tickerBase);
+---
+
+<div class="by-top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 32px 0;">
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 56px; align-items: center; padding: 60px 0 72px;">
+    <div style="display: flex; flex-direction: column; gap: 28px;">
+      <span class="by-pill up">Built For Breeders. Tested By Breeders.</span>
+      <h1 class="by-h1">
+        <span class="by-kick up">BreederHQ Breeding Software Features</span>
+        <span class="by-l up" style="animation-delay: .1s;">Better</span> <span class="by-l up shine" style="animation-delay: .25s;">Every Day.</span>
+      </h1>
+      <p class="lede up" style="font-size: 21px; max-width: 520px; animation-delay: .6s;">BreederHQ was purpose-built to run a breeding program, from breeding plans and offspring to buyers, contracts and payments, health records and genetics. Every screen, every step and every feature was created for breeders and tested by breeders running real programs, from the first heat to the final payment.</p>
+      <p class="lede up" style="font-size: 18px; max-width: 520px; animation-delay: .75s; color: #FFB27A;">Since {bedStats.sinceMonth}, those breeders have helped us ship {bedStats.total} improvements. Every one of them is already yours the day you join.</p>
+    </div>
+
+    <div class="up" style="position: relative; height: 640px; animation-delay: .35s; border-radius: 28px; overflow: hidden; background: radial-gradient(420px 260px at 50% 50%, rgba(245,113,26,.18), transparent 70%), linear-gradient(180deg, #161C3A, #10152E); border: 1px solid rgba(255,255,255,.09); box-shadow: 0 50px 120px -40px rgba(0,0,0,.8);">
+      <div style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: linear-gradient(180deg, #161C3A 60%, transparent);">
+        <span style="font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FFB27A;">All {bedStats.total}, As They Shipped</span>
+        <a href="#all" style="font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);">Read Them All &rarr;</a>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent 6%, #000 22%, #000 82%, transparent 98%); mask-image: linear-gradient(180deg, transparent 6%, #000 22%, #000 82%, transparent 98%);">
+        <div class="by-feed">
+          {[0, 1].map(() => crawl.map((u) => (
+            <div class="by-row"><time class="by-b" datetime={u.date} data-mm={mm(u.date)}>{u.label}</time><span>{u.title}</span></div>
+          )))}
+        </div>
+      </div>
+      <div aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 50%; height: 58px; transform: translateY(-50%); border-radius: 16px; border: 1px solid rgba(255,154,85,.7); background: rgba(245,113,26,.12); box-shadow: 0 0 40px rgba(245,113,26,.35); pointer-events: none;"></div>
+    </div>
+  </section>
+</div>
+
+<div aria-hidden="true" style="position: relative; overflow: hidden; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); padding: 18px 0; background: rgba(255,255,255,.02);">
+  <div class="mq">
+    {ticker.map((tk) => (
+      <span style="white-space: nowrap; padding: 10px 18px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); font-size: 15px; font-weight: 500; color: #E4E5EA;"><span style="color: #F5711A;">&#9679;</span> {tk}</span>
+    ))}
+  </div>
+</div>

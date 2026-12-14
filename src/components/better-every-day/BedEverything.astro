@@ -1,0 +1,57 @@
+---
+/**
+ * "Everything You Need. Nothing in Your Way.": a cloud of feature names that gathers into
+ * a phone, then three cards. The cloud is decoration (aria-hidden); the same features are
+ * listed as text in the area cards below it.
+ */
+const words = ['Heat Timing', 'Pedigrees', 'Contracts', 'Deposits', 'Waitlist Pipeline', 'Care Schedules', 'OFA Results', 'Weigh-Ins', 'Storefront', 'Buyer App', 'Application Imports', 'Embed Widgets', 'Selection Day', 'Stripe Payments', 'Invoices', 'Expenses', 'Health Records', 'Genetics', 'Breeding Plans', 'Offspring Records', 'Marketplace', 'Messages', 'Contracts Before Invoices', 'Scout Imports', 'Studbook', 'Litters', 'Microchips', 'Buyer Portal', 'Coaching', 'Help Videos'];
+const tones = [['rgba(245,113,26,.16)', '#FFC9A0', 'rgba(245,113,26,.45)'], ['rgba(30,136,255,.16)', '#AFD3FF', 'rgba(30,136,255,.45)'], ['rgba(139,92,246,.18)', '#D3C2FF', 'rgba(139,92,246,.5)'], ['rgba(61,191,191,.16)', '#A8F0E8', 'rgba(61,191,191,.45)']];
+const cloud = words.map((t, i, a) => {
+  const ring = i % 2 ? 1 : 0.74;
+  const ang = (i / a.length) * Math.PI * 2 + (i % 2 ? 0.1 : 0);
+  const tone = tones[i % 4];
+  return { t, x: Math.round(Math.cos(ang) * 500 * ring) + 'px', y: Math.round(Math.sin(ang) * 255 * ring) + 'px', bg: tone[0], fg: tone[1], bd: tone[2], d: (-(i % 6) * 0.08).toFixed(2) + 's' };
+});
+const simple = [
+  { i: '\u{1F4C4}', t: 'Scout Does the Typing', d: 'Upload the pedigree, the contract, the application form or the receipt. Scout fills it in and you check what it found. A four-generation pedigree is 30 ancestors, and Scout checks every one against OFA.', bg: 'linear-gradient(135deg, #FF9A4D, #F5711A 60%, #FF5A1F)', tc: '#1A0B02', dc: '#3A1602' },
+  { i: '\u{1F9ED}', t: 'Coaching Shows the Way', d: 'Guided setup walks you through your program one part at a time: animals, breeding plans, your storefront, the buyer portal and the waitlist.', bg: 'linear-gradient(135deg, #4DA3FF, #1E6FFF 60%, #3B4BFF)', tc: '#fff', dc: 'rgba(255,255,255,.9)' },
+  { i: '▶️', t: 'Help on Every Page', d: 'A short video sits right on the page it explains, and every one lives in the Videos section of the Help menu.', bg: 'linear-gradient(135deg, #B794FF, #8B5CF6 55%, #6D28D9)', tc: '#fff', dc: 'rgba(255,255,255,.9)' },
+];
+const rows = [
+  ['hsl(258 90% 66%)', 'Bella: progesterone test'],
+  ['hsl(142 71% 45%)', 'Deposit received'],
+  ['hsl(217 91% 60%)', '2 new applications'],
+];
+---
+
+<section class="by-sec" style="gap: 48px;">
+  <div class="by-center">
+    <span class="eb">Built for Breeders</span>
+    <h2 class="h2" style="max-width: 1000px;">Everything You Need. <span class="shine">Nothing in Your Way.</span></h2>
+    <p class="lede" style="max-width: 720px;">BreederHQ can do more than any breeder needs in a single day, so each screen shows you only what comes next.</p>
+  </div>
+
+  <div aria-hidden="true" style="position: relative; height: 640px; border-radius: 32px; overflow: hidden; background: radial-gradient(480px 300px at 50% 50%, rgba(245,113,26,.22), transparent 70%), linear-gradient(180deg, #161C3A, #10152E); border: 1px solid rgba(255,255,255,.08);">
+    {cloud.map((c) => (
+      <span class="chip" style={`--x: ${c.x}; --y: ${c.y}; background: ${c.bg}; color: ${c.fg}; border: 1px solid ${c.bd}; animation-delay: ${c.d};`}>{c.t}</span>
+    ))}
+    <div class="core" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 270px; border-radius: 30px; border: 6px solid #000; outline: 1px solid #2c2c30; background: hsl(0 0% 7%); padding: 18px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px;">
+      <span style="font-size: 11px; color: hsl(0 0% 60%);">Monday, December 15</span>
+      <span style="font-size: 19px; font-weight: 700;">Today</span>
+      <div style="border-radius: 12px; padding: 10px 12px; background: linear-gradient(135deg, #FF9A4D, #F5711A); color: #1A0B02; font-weight: 700; font-size: 14px;">5 things need you today</div>
+      {rows.map(([bar, text]) => (
+        <div style="display: flex; gap: 9px; align-items: center; background: hsl(0 0% 10%); border: 1px solid hsl(0 0% 20%); border-radius: 12px; padding: 9px 10px;"><i style={`width: 3px; align-self: stretch; border-radius: 3px; background: ${bar};`}></i><b>{text}</b></div>
+      ))}
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px;">
+    {simple.map((k) => (
+      <div style={`padding: 30px 28px; border-radius: 24px; background: ${k.bg}; display: flex; flex-direction: column; gap: 10px; color: ${k.tc};`}>
+        <span aria-hidden="true" style="font-size: 30px; line-height: 1;">{k.i}</span>
+        <h3 style="font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;">{k.t}</h3>
+        <p style={`font-size: 16.5px; line-height: 1.55; color: ${k.dc};`}>{k.d}</p>
+      </div>
+    ))}
+  </div>
+</section>

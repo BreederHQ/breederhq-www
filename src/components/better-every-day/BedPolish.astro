@@ -1,0 +1,29 @@
+---
+/**
+ * The Polish panel: the count of refinements shipped. Its count-up is handled by the
+ * script in BedMomentum.astro through `data-count-to`.
+ */
+import { POLISH_COUNT } from '../../lib/betterEveryDay';
+
+const words = ['Faster', 'Clearer', 'Smoother', 'Sharper', 'Simpler', 'Polished'];
+const delays = [0, 2.6, 1.2, 3.8, 0.6, 3.2, 1.8, 4.2, 2.2, 0.3, 3.5, 1.5];
+const tiles = delays.map((d, i) => ({ d: d + 's', l: words[i % 6] }));
+---
+
+<section class="by-panel" style="padding: 64px 56px; background: radial-gradient(600px 320px at 100% 100%, rgba(61,191,191,.35), transparent 65%), radial-gradient(520px 300px at 0% 0%, rgba(139,92,246,.35), transparent 65%), linear-gradient(180deg, #1C2347, #141A36); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px; align-items: center;">
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <span class="eb" style="color: #8FF2E6;">Polish</span>
+    <span class="shine" data-count-to={POLISH_COUNT} style="font-family: var(--font-display); font-size: clamp(96px, 11vw, 150px); font-weight: 800; line-height: .85; letter-spacing: -0.05em; background-image: linear-gradient(90deg, #6EE7DA, #fff, #B794FF, #6EE7DA);">{POLISH_COUNT.toLocaleString('en-US')}</span>
+    <span style="font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: -0.02em;">Refinements Shipped</span>
+    <p class="lede" style="color: #C9CDE0; max-width: 460px;">Faster screens, clearer words, smoother steps. Since April we have sanded down every rough edge we could find, and plenty of them were pointed out by the breeders who use BreederHQ every day.</p>
+  </div>
+  <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+    {tiles.map((b) => (
+      <div style="position: relative; height: 84px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <span class="bug" style={`animation-delay: ${b.d};`}></span>
+        <span class="splat" style={`animation-delay: ${b.d};`}>&#10003;</span>
+        <span class="plus" style={`animation-delay: ${b.d};`}>{b.l}</span>
+      </div>
+    ))}
+  </div>
+</section>

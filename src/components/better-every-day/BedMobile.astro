@@ -1,0 +1,113 @@
+---
+/**
+ * Mobile 2.0: six capability cards beside a phone that shows the matching screen. The
+ * screens are the same static pages the Founders "Year One" page frames. The cards
+ * switch the phone, and the phone cycles itself while it is on screen until a card is
+ * pressed. Each card carries its screen's address as `data-src`.
+ */
+const SCREEN_DIR = '/founders/year-one-screens/';
+// Bump when the screen files or their response headers change, so browsers that cached
+// an earlier response fetch them fresh.
+const SCREEN_V = '2';
+const screens: Record<string, string> = { Today: 's-home.html', Inbox: 's-inbox.html', Animals: 's-animals.html', Breeding: 's-breeding.html', Waitlist: 's-waitlist.html', Contacts: 's-contacts.html' };
+const src = (tab: string) => SCREEN_DIR + screens[tab] + '?v=' + SCREEN_V;
+
+const capsL = [
+  { tab: 'Today', t: 'Your Whole Day on One Screen', d: 'Progesterone tests, weigh-ins, vaccines, deposits and new applications, sorted so the next thing that needs you is on top.' },
+  { tab: 'Inbox', t: 'Every Buyer Conversation', d: 'Marketplace inquiries, buyer messages and your business hours, answered from wherever you are.' },
+  { tab: 'Animals', t: 'The Full Record, Not a Summary', d: 'Heat timing, health, OFA results, litters and documents for every animal, editable on the spot.' },
+];
+const capsR = [
+  { tab: 'Breeding', t: 'Plans From Pairing to Going Home', d: 'Record a breeding, track the pregnancy, log the birth and match buyers to offspring with your thumb.' },
+  { tab: 'Waitlist', t: 'The Pipeline in Your Pocket', d: 'Review applications, take deposits, send contracts for signing and set pick order between chores.' },
+  { tab: 'Contacts', t: 'Every Relationship in Reach', d: 'Buyers, co-owners and stud clients, with their animals, invoices and history one tap away.' },
+];
+---
+
+<section class="by-sec" style="gap: 120px;">
+  <div style="position: relative; display: flex; flex-direction: column; gap: 26px; align-items: center; text-align: center; padding: 120px 0 40px;">
+    <div aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 1100px; height: 1100px; max-width: 160%; border-radius: 9999px; background: conic-gradient(from 0deg, transparent, rgba(245,113,26,.55), transparent 30%, rgba(255,194,122,.4), transparent 60%, rgba(139,92,246,.35), transparent 85%); filter: blur(70px); transform: translate(-50%,-50%); pointer-events: none;"><div style="position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: byspin 18s linear infinite;"></div></div>
+    <div aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 900px; height: 900px; max-width: 140%; border-radius: 9999px; border: 2px solid rgba(255,194,122,.5); animation: byring 3.6s ease-out infinite; pointer-events: none;"></div>
+    <div aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 900px; height: 900px; max-width: 140%; border-radius: 9999px; border: 2px solid rgba(245,113,26,.5); animation: byring 3.6s ease-out 1.8s infinite; pointer-events: none;"></div>
+    <span style="position: relative; padding: 10px 20px; border-radius: 9999px; background: #F5711A; color: #1A0B02; font-family: var(--font-label); font-size: 14px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; animation: byglow 2.4s ease-in-out infinite;">What's Next</span>
+    <h2 class="mega" style="position: relative;"><span style="color: #fff;">Mobile</span> <span class="shine">2.0</span></h2>
+    <p style="position: relative; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; color: #fff; max-width: 980px;">Run the whole business from your phone.</p>
+    <p class="lede" style="position: relative; max-width: 720px;">Every part of your program, from the first heat to the final payment, without reaching for a laptop. Mobile 2.0 is what we launch BreederHQ with, on or around January 1st.</p>
+  </div>
+
+  <div data-m2 style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 40px 32px; align-items: center;">
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      {capsL.map((k, i) => (
+        <div class={i === 0 ? 'cap on' : 'cap'} role="button" tabindex="0" data-tab={k.tab} data-src={src(k.tab)}><span class="ct">{k.tab}<span class="co">On Screen &#9679;</span></span><span class="ch">{k.t}</span><span class="cd">{k.d}</span></div>
+      ))}
+    </div>
+    <div style="display: flex; justify-content: center;">
+      <div class="ph fl" style="width: 328px; height: 656px; box-shadow: 0 60px 120px -30px #000, 0 0 160px -20px rgba(245,113,26,.55);">
+        <iframe data-m2-frame title="Mobile 2.0 Today screen" src={src('Today')} loading="lazy" scrolling="no" style="display: block; flex: none; width: 390px; height: 800px; border: 0; transform: scale(.8); transform-origin: 0 0; background: #000;"></iframe>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      {capsR.map((k) => (
+        <div class="cap" role="button" tabindex="0" data-tab={k.tab} data-src={src(k.tab)}><span class="ct">{k.tab}<span class="co">On Screen &#9679;</span></span><span class="ch">{k.t}</span><span class="cd">{k.d}</span></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Six capability cards switch the phone screen. The phone cycles through them while it
+  // is on screen, until a card is pressed. Reduced motion never cycles.
+  const root = document.querySelector<HTMLElement>('[data-m2]');
+  if (root) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const caps = Array.from(root.querySelectorAll<HTMLElement>('.cap[data-tab]'));
+    const order = ['Today', 'Inbox', 'Animals', 'Breeding', 'Waitlist', 'Contacts'];
+    const frame = root.querySelector<HTMLIFrameElement>('[data-m2-frame]');
+    let tab = 'Today';
+    let timer: number | undefined;
+    let taken = false;
+
+    const show = (t: string) => {
+      tab = t;
+      caps.forEach((c) => c.classList.toggle('on', c.dataset.tab === t));
+      const card = caps.find((c) => c.dataset.tab === t);
+      if (frame && card) {
+        frame.title = 'Mobile 2.0 ' + t + ' screen';
+        const next = card.dataset.src;
+        if (next && frame.getAttribute('src') !== next) frame.setAttribute('src', next);
+      }
+    };
+    const stop = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+    const run = () => {
+      if (reduced || taken || timer !== undefined) return;
+      timer = window.setInterval(() => show(order[(order.indexOf(tab) + 1) % order.length]), 4500);
+    };
+
+    caps.forEach((c) => {
+      const go = () => {
+        taken = true;
+        stop();
+        show(c.dataset.tab || 'Today');
+      };
+      c.addEventListener('click', go);
+      c.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          go();
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) run();
+        else stop();
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      run();
+    }
+  }
+</script>

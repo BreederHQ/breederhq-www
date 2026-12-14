@@ -1,0 +1,74 @@
+---
+/**
+ * "What Shipped": every update as one <li> of a server-rendered ordered list, newest
+ * first, in the page at build time. The month chips and the search box only set `hidden`
+ * on those same <li> elements; no list content is built by a script, and no list data is
+ * embedded as JSON. The id `all` is the target of the /features#all links.
+ */
+import { allUpdatesNewestFirst, monthlySeries, bedStats } from '../../lib/betterEveryDay';
+
+const months = monthlySeries.map((s) => ({ mm: s.month.slice(5, 7), label: s.label, count: s.count }));
+---
+
+<section id="all" class="by-panel" style="scroll-margin-top: 90px; padding: 48px 44px; background: radial-gradient(560px 300px at 100% 0%, rgba(245,113,26,.24), transparent 65%), radial-gradient(480px 280px at 0% 100%, rgba(139,92,246,.22), transparent 65%), linear-gradient(180deg, #1C2347, #141A36); display: flex; flex-direction: column; gap: 22px;">
+  <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
+    <span class="eb">The Full List</span>
+    <h2 class="h2" style="font-size: clamp(34px, 4.4vw, 56px);">All {bedStats.total}. <span class="shine">Every Single One.</span></h2>
+    <p class="lede">Search every improvement we've shipped since {bedStats.sinceMonth}, or filter it by month.</p>
+  </div>
+
+  <input class="by-search" id="all-q" type="search" placeholder="Try contracts, weights or waitlist" aria-label="Search improvements" hidden />
+  <div class="by-chips" id="all-chips" role="group" aria-label="Filter by month" hidden>
+    <button type="button" aria-pressed="true" data-m="">All</button>
+    {months.map((m) => <button type="button" aria-pressed="false" data-m={m.mm}>{m.label}<span>{m.count}</span></button>)}
+  </div>
+  <span id="all-label" aria-live="polite" style="font-size: 14px; color: #A9AECB;">All {bedStats.total} shown</span>
+
+  <ol class="by-all" id="all-list" aria-label="Everything shipped, newest first">
+    {allUpdatesNewestFirst.map((u) => (
+      <li data-m={u.date.slice(5, 7)} data-t={u.title.toLowerCase()}><time class="by-b" datetime={u.date} data-mm={u.date.slice(5, 7)}>{u.label}</time><span>{u.title}</span></li>
+    ))}
+  </ol>
+  <p id="all-none" hidden style="color: #A9AECB; padding: 4px 8px;">Nothing matches that yet.</p>
+</section>
+
+<script>
+  // Filters the list that is already in the page. Chips and search toggle `hidden` on the
+  // <li> elements; they appear only when this script runs, because they do nothing without it.
+  const q = document.getElementById('all-q') as HTMLInputElement | null;
+  const chips = document.getElementById('all-chips');
+  const list = document.getElementById('all-list');
+  const label = document.getElementById('all-label');
+  const none = document.getElementById('all-none');
+  if (q && chips && list && label && none) {
+    q.hidden = false;
+    chips.hidden = false;
+    const items = Array.from(list.querySelectorAll<HTMLElement>('li'));
+    const MN: Record<string, string> = { '04': 'April', '05': 'May', '06': 'June', '07': 'July', '08': 'August', '09': 'September', '10': 'October', '11': 'November', '12': 'December', '01': 'January', '02': 'February', '03': 'March' };
+    let month = '';
+
+    const draw = () => {
+      const s = q.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((li) => {
+        const hit = (!month || li.dataset.m === month) && (!s || (li.dataset.t || '').includes(s));
+        li.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      none.hidden = shown > 0;
+      label.textContent =
+        shown === items.length && !month && !s
+          ? 'All ' + items.length + ' shown'
+          : 'Showing ' + shown + ' of ' + items.length + (month ? ' from ' + MN[month] : '') + (s ? ' matching "' + q.value.trim() + '"' : '');
+    };
+
+    q.addEventListener('input', draw);
+    chips.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button[data-m]');
+      if (!b) return;
+      month = b.dataset.m || '';
+      chips.querySelectorAll('button').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      draw();
+    });
+  }
+</script>
