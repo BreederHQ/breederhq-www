@@ -1,0 +1,161 @@
+---
+// "All 472": the searchable, month-filterable list of every improvement shipped in Year One.
+//
+// Same visibility as the Year One page (../year-one.astro): skips BaseLayout (no site
+// navigation, analytics tag, consent banner or pagefind region, so site search never
+// indexes it), noindex and nofollow, no canonical, left out of the sitemap
+// (astro.config.mjs, excludedPages), not in robots.txt or llms.txt, and linked only from
+// the Year One page. The rows come from the same JSON the Year One hero reads.
+export const prerender = true;
+
+import updates from '../../../data/year-one-updates.json';
+
+const TITLE = 'All 472 | BreederHQ';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{TITLE}</title>
+  <meta name="description" content="Every improvement shipped in Year One of BreederHQ." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style is:global>
+    :root{--font-display:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;--font-sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-label:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:#0B1026}a{color:#F5711A}a:hover{color:#FF9A55}
+    img{display:block}
+    .eb{font-family:var(--font-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FF9A55}
+    .h2{font-family:var(--font-display);font-size:clamp(38px,5.4vw,72px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:0;color:#fff}
+    .lede{font-size:19px;line-height:1.6;color:#B9BBC3;margin:0}
+    @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+    @keyframes drift{50%{transform:translate(60px,40px) scale(1.15)}}
+    @keyframes shine{to{background-position:200% center}}
+    .up{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+    .orb{position:absolute;border-radius:9999px;filter:blur(90px);animation:drift 14s ease-in-out infinite;pointer-events:none}
+    .shine{padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,#F5711A,#FFC27A,#F5711A,#FF8A3D);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+    .mchip{cursor:pointer;padding:8px 14px;border-radius:9999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.06);color:#E4E6F0;border:1px solid rgba(255,255,255,.14)}
+    .mchip.on{background:#F5711A;color:#1A0B02;border-color:#F5711A}
+    .back{font-size:14px;font-weight:700;color:#fff;text-decoration:none;padding:9px 16px;border-radius:9999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+    .back:hover{color:#fff;background:rgba(255,255,255,.16)}
+    [role="button"]:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #FFC27A;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</head>
+<body>
+<div style="position: relative; overflow: hidden; min-height: 100vh; color: #fff; font-family: var(--font-sans); background: #0B1026;">
+<div class="orb" style="width: 720px; height: 720px; right: -200px; top: -260px; background: rgba(245,113,26,.42);"></div>
+<div class="orb" style="width: 620px; height: 620px; left: -260px; top: 380px; background: rgba(30,136,255,.26); animation-delay: -5s;"></div>
+
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+<span style="display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.01em;"><img src="/logo-icon.png" alt="" width="53" height="46" style="height: 46px; width: auto; display: block;" /><span><span style="color: #fff;">Breeder</span><span style="color: #F5711A;">HQ</span></span></span>
+<a class="back" href="/founders/year-one">← Back to Year One</a>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center;">
+<span class="eb">The Full List</span>
+<h1 class="h2" style="max-width: 1000px;">All 472. <span class="shine">Every Single One.</span></h1>
+<p class="lede" style="max-width: 680px;">Every improvement from this year, in plain words, in the order it shipped. Search it, filter it by month, and find the one you asked for.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+<input id="yo-q" type="search" aria-label="Search all 472" placeholder="Search all 472, like contracts, weights or waitlist" autocomplete="off" style="flex: 1 1 320px; min-width: 0; padding: 14px 18px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 16px; outline: none;" />
+<span id="yo-shown" aria-live="polite" style="font-size: 15px; color: #A9AECB;">Showing all 472</span>
+</div>
+<div id="yo-months" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+<div id="yo-list" style="height: 720px; overflow-y: auto; border-radius: 24px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(180deg, #161C3A, #10152E);">
+<div id="yo-none" hidden style="padding: 40px; text-align: center; color: #A9AECB; font-size: 16px;">Nothing matches that yet. Try another word.</div>
+</div>
+</section>
+</div>
+</div>
+
+<script type="application/json" id="yo-data" set:html={JSON.stringify({ updates })}></script>
+
+<script>
+  // Search and month filter over the full list. The rows are read from the JSON block above.
+  type Data = { updates: [string, string][] };
+  const data: Data = JSON.parse(document.getElementById('yo-data')!.textContent || '{}');
+
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const TONES: Record<string, [string, string]> = {
+    '04': ['rgba(245,113,26,.22)', '#FFC9A0'], '05': ['rgba(30,136,255,.22)', '#CFE4FF'], '06': ['rgba(61,191,191,.22)', '#B8FFF6'],
+    '07': ['rgba(139,92,246,.24)', '#E2D6FF'], '08': ['rgba(245,113,26,.22)', '#FFC9A0'], '09': ['rgba(30,136,255,.22)', '#CFE4FF'],
+    '10': ['rgba(30,136,255,.22)', '#CFE4FF'], '11': ['rgba(61,191,191,.22)', '#B8FFF6'], '12': ['rgba(139,92,246,.24)', '#E2D6FF'],
+  };
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  type Row = { n: number; mm: string; t: string; lower: string; d: string; bg: string; fg: string };
+  const rows: Row[] = data.updates.map(([d, t], i) => {
+    const mm = d.slice(5, 7);
+    const k = TONES[mm] || ['rgba(255,255,255,.1)', '#fff'];
+    return { n: i + 1, mm, t, lower: t.toLowerCase(), d: MN[+mm - 1] + ' ' + +d.slice(8, 10), bg: k[0], fg: k[1] };
+  });
+
+  const onActivate = (el: HTMLElement, fn: () => void) => {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  };
+
+  {
+    const list = document.getElementById('yo-list')!;
+    const none = document.getElementById('yo-none')!;
+    const monthsEl = document.getElementById('yo-months')!;
+    const shownEl = document.getElementById('yo-shown')!;
+    const qEl = document.getElementById('yo-q') as HTMLInputElement;
+    const counts: Record<string, number> = {};
+    rows.forEach((r) => { counts[r.mm] = (counts[r.mm] || 0) + 1; });
+    let mon = 'all';
+    const chips: HTMLElement[] = [];
+    const addChip = (key: string, text: string) => {
+      const c = document.createElement('span');
+      c.className = 'mchip';
+      c.setAttribute('role', 'button');
+      c.tabIndex = 0;
+      c.dataset.mon = key;
+      c.textContent = text;
+      onActivate(c, () => { mon = key; render(); });
+      monthsEl.appendChild(c);
+      chips.push(c);
+    };
+    addChip('all', 'All Months');
+    Object.keys(counts).sort().forEach((mm) => addChip(mm, FULL[+mm - 1] + ' · ' + counts[mm]));
+    const html = new Map<number, string>();
+    const rowHtml = (r: Row) => {
+      let h = html.get(r.n);
+      if (!h) {
+        h = `<div class="yo-row" style="display: flex; gap: 16px; align-items: baseline; padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,.06);"><span style="flex: none; width: 34px; font-size: 13px; font-weight: 700; color: #6E7394; text-align: right;">${r.n}</span><span style="flex: none; width: 62px; text-align: center; padding: 3px 0; border-radius: 9999px; font-size: 12px; font-weight: 800; background: ${r.bg}; color: ${r.fg};">${r.d}</span><span style="font-size: 16px; line-height: 1.5; color: #E4E6F0;">${esc(r.t)}</span></div>`;
+        html.set(r.n, h);
+      }
+      return h;
+    };
+    function render() {
+      const ql = qEl.value.trim().toLowerCase();
+      const shown = rows.filter((r) => (mon === 'all' || r.mm === mon) && (!ql || r.lower.includes(ql)));
+      chips.forEach((c) => c.classList.toggle('on', c.dataset.mon === mon));
+      list.querySelectorAll('.yo-row').forEach((n) => n.remove());
+      none.insertAdjacentHTML('beforebegin', shown.map(rowHtml).join(''));
+      none.hidden = shown.length !== 0;
+      shownEl.textContent = shown.length === rows.length ? 'Showing all ' + rows.length : 'Showing ' + shown.length + ' of ' + rows.length;
+      list.scrollTop = 0;
+    }
+    qEl.addEventListener('input', render);
+    render();
+  }
+</script>
+</body>
+</html>
