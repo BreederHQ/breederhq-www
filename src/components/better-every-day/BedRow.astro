@@ -1,0 +1,127 @@
+---
+/**
+ * The compact "Better Every Day" row on /pricing: nine bars that replay every
+ * 5 seconds, a count-up number, a light sweep and a nudging arrow. It is a real
+ * button; `data-bed-open` hands it to the shared pop-up (BedPopup.astro), which
+ * the page renders once. Every number comes from src/lib/betterEveryDay.ts.
+ *
+ * With prefers-reduced-motion the loops stop, the bars stay fully drawn and the
+ * number shows its final value.
+ */
+import { bedStats, barHeights } from '../../lib/betterEveryDay';
+
+const BAR_COUNT = 9;
+const heights = barHeights(22).slice(-BAR_COUNT);
+const lastIndex = heights.length - 1;
+---
+
+<button
+  type="button"
+  class="bed-row2"
+  data-bed-open
+  aria-haspopup="dialog"
+  aria-label={`Better Every Day: ${bedStats.total} improvements since ${bedStats.sinceMonth}, ${bedStats.thisMonth} this month. Open details.`}
+>
+  <span class="bed-ico2" aria-hidden="true">
+    {heights.map((h, i) => (
+      <i class:list={[{ now: i === lastIndex }]} style={`--h:${h}px;--d:${i * 110}ms`}></i>
+    ))}
+  </span>
+  <span class="bed-txt2">
+    <b>Better Every Day</b>
+    <span><span class="bed-n" data-to={bedStats.total}>{bedStats.total}</span> improvements since {bedStats.sinceMonth}, {bedStats.thisMonth} this month.</span>
+  </span>
+  <span class="bed-go" aria-hidden="true">&rarr;</span>
+</button>
+
+<style is:global>
+  .bed-row2 {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 138, 86, 0.28);
+    background: linear-gradient(135deg, rgba(255, 138, 86, 0.12), rgba(255, 138, 86, 0.04));
+    color: #dbe5f3;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .bed-row2:hover {
+    border-color: rgba(255, 138, 86, 0.6);
+    background: linear-gradient(135deg, rgba(255, 138, 86, 0.18), rgba(255, 138, 86, 0.06));
+  }
+  .bed-row2:focus-visible { outline: 2px solid #ff8a56; outline-offset: 2px; }
+  .bed-row2::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 35%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+    transform: skewX(-18deg);
+    animation: bedSweep 5s ease-in-out 1.2s infinite;
+    pointer-events: none;
+  }
+  .bed-ico2 { display: flex; align-items: flex-end; gap: 2px; height: 26px; flex: none; }
+  .bed-ico2 i {
+    display: block;
+    width: 4px;
+    height: var(--h);
+    border-radius: 2px;
+    background: #ff8a56;
+    transform-origin: bottom;
+    animation: bedBar 5s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+    animation-delay: var(--d);
+  }
+  .bed-ico2 i.now { background: #3dbfbf; box-shadow: 0 0 8px rgba(61, 191, 191, 0.7); }
+  .bed-txt2 {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #aec0da;
+  }
+  .bed-txt2 b { font-family: ui-serif, Georgia, serif; font-weight: 400; font-size: 16.5px; color: #fff; }
+  .bed-n { color: #ff8a56; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bed-go { flex: none; color: #ff8a56; font-size: 18px; font-weight: 700; animation: bedNudge 1.8s ease-in-out infinite; }
+  @keyframes bedBar {
+    0% { transform: scaleY(0); }
+    18% { transform: scaleY(1); }
+    85% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0.35; }
+  }
+  @keyframes bedSweep { 0%, 60% { left: -40%; } 100% { left: 120%; } }
+  @keyframes bedNudge { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bed-row2::after, .bed-ico2 i, .bed-go { animation: none; }
+  }
+</style>
+
+<script>
+  // Count the number up once on load. The built HTML already holds the final
+  // value, so crawlers and no-script visitors see it; this only animates.
+  const n = document.querySelector<HTMLElement>('.bed-row2 .bed-n');
+  if (n && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const to = Number(n.dataset.to);
+    let t0: number | null = null;
+    const step = (t: number) => {
+      if (t0 === null) t0 = t;
+      const k = Math.min(1, (t - t0) / 1600);
+      n.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    n.textContent = '0';
+    requestAnimationFrame(step);
+  }
+</script>
