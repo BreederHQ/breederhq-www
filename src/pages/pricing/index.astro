@@ -35,6 +35,7 @@ import BedPopup from '../../components/better-every-day/BedPopup.astro';
 import IntroCallBooking from '../../components/founders/IntroCallBooking.astro';
 import IntroCallVideoCover from '../../components/founders/IntroCallVideoCover.astro';
 import FoundersReviews from '../../components/founders/FoundersReviews.astro';
+import FoundersCountdownBar from '../../components/FoundersCountdownBar.astro';
 import { demoUrl } from '../../lib/demoLink';
 import {
   FOUNDERS_CLOSE_LOCAL,
@@ -196,7 +197,7 @@ const canonical = 'https://www.breederhq.com/pricing';
 // literally so the focus ring is the site's orange and not Tailwind's amber,
 // which is a visibly different hue against navy.
 const inputClass =
-  'min-h-[52px] w-full rounded-lg border border-white/12 bg-white/[0.04] px-4 py-3.5 text-base text-slate-100 placeholder:text-slate-400 focus:border-[hsl(24,95%,53%)] focus:bg-white/[0.07] focus:outline-none focus:ring-[3px] focus:ring-[hsl(24,95%,53%)]/25';
+  'min-h-[52px] w-full rounded-lg border border-white/12 bg-white/[0.04] px-4 py-3.5 text-base text-slate-100 placeholder:text-slate-400 focus:border-[hsl(24,95%,53%)] focus:bg-white/[0.07] focus:outline-none focus:ring-[3px] focus:ring-[#27478F]';
 const labelClass =
   'text-[11.5px] font-semibold uppercase tracking-[0.1em] text-slate-400';
 // One option row in a multi-select. Checked state carries the brand orange as
@@ -310,7 +311,7 @@ const SMS_CONSENT_TEXT =
       the script below when the visitor's own midnight has passed, and by the
       page script if the page is still open when it arrives. Everything that
       differs between the two states is switched here, so nothing is rebuilt
-      and nothing shifts: the closed panel sits inside the same #apply card.
+      and nothing shifts: the closed panel sits inside the same #apply-form card.
     */
     #apply-closed { display: none; }
     html[data-founders-closed] #apply-closed { display: block; }
@@ -349,18 +350,21 @@ const SMS_CONSENT_TEXT =
     brown, so orange on this page is an edge or a solid accent, never a
     translucent fill; a raised surface is the lifted navy #0F1B33.
   */}
-  <div class="min-h-screen flex flex-col bg-[#070C16] text-slate-100">
+  {/*
+    #apply is the whole page, so /pricing#apply lands at scroll position zero with
+    the countdown bar, the headline and the form in view, and the closed panel sits
+    inside it. The form card itself is #apply-form, the target of every in-page
+    "apply" link. The countdown bar carries the page's Apply Now button, so the
+    header keeps only the logo.
+  */}
+  <div id="apply" class="min-h-screen flex flex-col bg-[#070C16] text-slate-100">
+
+    <FoundersCountdownBar applyHref="#apply-form" />
 
     <header class="mx-auto w-full max-w-6xl flex items-center justify-between gap-4 px-6 py-6 sm:px-8">
       <a href="/" class="text-[19px] font-semibold tracking-tight no-underline">
         <span class="text-white">Breeder</span><span class="text-[hsl(24,95%,53%)]">HQ</span>
       </a>
-      {/* A way straight to the form at every width. The program name drops on a
-          phone so the pill fits beside the logo. */}
-      <a
-        href="#apply" id="apply-jump" data-founders-when="open"
-        class="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-3.5 text-sm text-slate-200 no-underline transition hover:border-[hsl(24,95%,53%)]/70"
-      ><span class="hidden sm:inline">Founders&rsquo; Program &middot;</span> <span class="font-semibold text-[hsl(24,95%,62%)]">Apply Now &rarr;</span></a>
     </header>
 
     <!-- Application screen -->
@@ -383,7 +387,7 @@ const SMS_CONSENT_TEXT =
       <div class="flex min-w-0 max-w-[640px] flex-col gap-11 lg:col-start-1 lg:row-start-1 lg:gap-16">
         <section>
           <div class="mb-6 flex items-center gap-2.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-[hsl(24,95%,53%)] ring-4 ring-[hsl(24,95%,53%)]/20"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[hsl(24,95%,53%)] ring-4 ring-[#1B2B4D]"></span>
             <span class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               <span data-founders-when="open">Founders&rsquo; Program &middot; Applications Close December 31, 2026</span>
               <span data-founders-when="closed">Founders&rsquo; Program &middot; Applications Closed</span>
@@ -418,8 +422,8 @@ const SMS_CONSENT_TEXT =
           </p>
           {/* Phones only: there the form sits below the content. */}
           <a
-            href="#apply" data-founders-when="open"
-            class="mt-[18px] flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[hsl(24,95%,40%)] bg-[hsl(24,95%,53%)] px-6 py-3 text-base font-semibold text-white no-underline transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] lg:hidden"
+            href="#apply-form" data-founders-when="open"
+            class="mt-[18px] flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[hsl(24,95%,53%)] bg-[hsl(24,95%,53%)] px-6 py-3 text-base font-semibold text-white no-underline transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] lg:hidden"
           >Apply For A Founding Spot</a>
         </section>
 
@@ -528,7 +532,7 @@ const SMS_CONSENT_TEXT =
                   'You would rather wait for general launch. Founders’ Program spots and the founding rate will not be available then.',
                 ].map((text) => (
                   <li class={fitItemClass}>
-                    <span aria-hidden="true" class={`${fitMarkerClass} bg-[#fcd9a8]/15 text-[#fcd9a8]`}>&ndash;</span>
+                    <span aria-hidden="true" class={`${fitMarkerClass} bg-[#1B2B4D] text-[#fcd9a8]`}>&ndash;</span>
                     <span>{text}</span>
                   </li>
                 ))}
@@ -539,11 +543,11 @@ const SMS_CONSENT_TEXT =
       </div>
 
       <section
-        id="apply"
-        class="w-full max-w-md scroll-mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_12px_32px_-12px_rgba(28,25,23,0.10)] sm:p-8 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:justify-self-end lg:overflow-y-auto"
+        id="apply-form"
+        class="w-full max-w-md scroll-mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_2px_rgba(2,6,15,0.20),0_12px_32px_-12px_rgba(2,6,15,0.35)] sm:p-8 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:justify-self-end lg:overflow-y-auto"
       >
         {/* Shown in place of the application once the program has closed. It
-            keeps the #apply anchor because it lives in this section. */}
+            lives inside the #apply page anchor. */}
         <div id="apply-closed" role="status">
           <h2 class="text-lg font-semibold tracking-tight text-white">The Founders&rsquo; Program Is Now Closed</h2>
           <p class="mt-2 text-base leading-relaxed text-slate-300">Thank you to every breeder who applied. Launch pricing is coming soon.</p>
@@ -683,7 +687,7 @@ const SMS_CONSENT_TEXT =
                   <input
                     type="radio" name="country" value={o.value}
                     checked={i === 0 ? true : undefined}
-                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
                   />
                   <span>{o.label}</span>
                 </label>
@@ -728,7 +732,7 @@ const SMS_CONSENT_TEXT =
                 <label class={optionClass}>
                   <input
                     type="checkbox" name="placement_modes" value={o.value}
-                    class="h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+                    class="h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
                   />
                   <span>{o.label}</span>
                 </label>
@@ -746,7 +750,7 @@ const SMS_CONSENT_TEXT =
                 <label class={optionClass}>
                   <input
                     type="checkbox" name="record_sources" value={o.value}
-                    class="h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+                    class="h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
                   />
                   <span>{o.label}</span>
                 </label>
@@ -799,7 +803,7 @@ const SMS_CONSENT_TEXT =
                 <label class={optionClass}>
                   <input
                     type="radio" name="start_timing" value={o.value}
-                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
                   />
                   <span>{o.label}</span>
                 </label>
@@ -881,7 +885,7 @@ const SMS_CONSENT_TEXT =
                   <input
                     type="radio" name="contact_preference" value={o.value}
                     required={i === 0 ? true : undefined}
-                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+                    class="h-4 w-4 flex-none rounded-full accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
                   />
                   <span>{o.label}</span>
                 </label>
@@ -912,7 +916,7 @@ const SMS_CONSENT_TEXT =
             <input
               type="checkbox" name="sms_consent" value="yes"
               data-consent-version={SMS_CONSENT_VERSION}
-              class="mt-0.5 h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+              class="mt-0.5 h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
             />
             <span>{SMS_CONSENT_TEXT}</span>
           </label>
@@ -939,7 +943,7 @@ const SMS_CONSENT_TEXT =
             <input
               type="checkbox" name="partnership_ack" value="yes" aria-required="true"
               data-ack-version={PARTNERSHIP_ACK_VERSION}
-              class="mt-1 h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[hsl(24,95%,53%)]/40"
+              class="mt-1 h-4 w-4 flex-none rounded accent-[hsl(24,95%,53%)] focus:ring-2 focus:ring-[#27478F]"
             />
             <span>
               <strong>{PARTNERSHIP_ACK_LEAD}</strong> {PARTNERSHIP_ACK_BODY}<span class="ml-px font-semibold text-edit-required" aria-hidden="true">*</span>
@@ -971,11 +975,11 @@ const SMS_CONSENT_TEXT =
             */}
             <button
               type="button" id="waitlist-next" hidden
-              class="min-h-[54px] w-full rounded-lg border border-[hsl(24,95%,42%)] bg-[hsl(24,95%,53%)] px-5 py-4 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:-translate-y-px hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] active:translate-y-0"
+              class="min-h-[54px] w-full rounded-lg border border-[hsl(24,95%,53%)] bg-[hsl(24,95%,53%)] px-5 py-4 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:-translate-y-px hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] active:translate-y-0"
             >Continue</button>
           <button
             type="submit" id="waitlist-submit"
-            class="min-h-[54px] w-full rounded-lg border border-[hsl(24,95%,40%)] bg-[hsl(24,95%,53%)] px-5 py-4 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(28,25,23,0.18)] transition hover:-translate-y-px hover:brightness-105 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_16px_-6px_rgba(245,158,11,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] active:translate-y-0 active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.22)] disabled:cursor-not-allowed disabled:opacity-70"
+            class="min-h-[54px] w-full rounded-lg border border-[hsl(24,95%,53%)] bg-[hsl(24,95%,53%)] px-5 py-4 text-base font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(2,6,15,0.30)] transition hover:-translate-y-px hover:brightness-105 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_16px_-6px_rgba(60,110,220,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] active:translate-y-0 active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.22)] disabled:cursor-not-allowed disabled:opacity-70"
           >Apply And Pick A Time</button>
           </div>
 
@@ -1263,7 +1267,7 @@ const SMS_CONSENT_TEXT =
         // On a wide screen the card is sticky and, when a step is taller than
         // the window, scrolls inside itself. Scrolling the window cannot bring
         // the progress line back into view then, so the card scrolls to it.
-        const card = document.getElementById('apply');
+        const card = document.getElementById('apply-form');
         if (card && card.scrollHeight > card.clientHeight && getComputedStyle(card).overflowY !== 'visible') {
           card.scrollTo({ top: 0, behavior: 'auto' });
         }
@@ -1435,7 +1439,7 @@ const SMS_CONSENT_TEXT =
       };
 
       const bookingRoot = document.querySelector<HTMLElement>('[data-intro-call-booking]');
-      const applyJump = document.getElementById('apply-jump');
+      const foundersBar = document.querySelector<HTMLElement>('[data-founders-banner]');
 
       /**
        * Swap the application for the booking screen. The hold date is today
@@ -1445,7 +1449,7 @@ const SMS_CONSENT_TEXT =
       function showBookingStep(key: string, referredByBreeder: boolean) {
         screenEl.hidden = true;
         doneEl.hidden = false;
-        if (applyJump) applyJump.hidden = true;
+        if (foundersBar) foundersBar.hidden = true;
         if (bookingRoot) {
           initIntroCallBooking({
             root: bookingRoot,

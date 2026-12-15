@@ -1,0 +1,34 @@
+---
+// src/pages/_site-updates/2026-12-14-pricing-founders-bar-and-top-anchor.astro
+export const updateMeta = {
+  date: '2026-12-14',
+  title: 'Founders countdown bar on /pricing, /pricing#apply lands at the top',
+  tags: ['pricing', 'founders', 'navigation'],
+};
+---
+<article class="border-l-4 border-[hsl(24,95%,53%)] pl-6">
+  <h2 class="text-2xl font-bold text-gray-900 mb-1">December 14, 2026</h2>
+  <p class="text-sm text-gray-500 mb-4">
+    <a href="/pricing#apply" class="text-[hsl(24,95%,53%)] hover:underline">/pricing</a> now carries the same
+    Founders countdown bar as the rest of the site, and the #apply link opens the page at the top.
+  </p>
+
+  <div class="mb-4">
+    <h3 class="font-semibold text-gray-900 mb-1">Why</h3>
+    <p class="text-sm text-gray-600">
+      /pricing has its own minimal header, so the countdown banner the site header shows on other
+      pages was missing there, and /pricing#apply scrolled past the headline to the form.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-semibold text-gray-900 mb-1">What changed</h3>
+    <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+      <li>The countdown bar (Final Days pill, live countdown, Apply Now) is one shared component, used by the site header and by /pricing. Both read the deadline from src/lib/foundersDeadline.ts.</li>
+      <li>On /pricing the bar's Apply Now scrolls to the application form and focuses its first field instead of reloading. The header's separate Apply Now pill is gone, since the bar carries it.</li>
+      <li>/pricing#apply now lands at the top of the page with the bar, the headline and the form in view. In-page links to the form itself use #apply-form.</li>
+      <li>After the deadline the bar reads "The Founders' Program is now closed. Launch pricing is coming soon." with no link.</li>
+      <li>Remaining brown shades on /pricing (dark orange button borders, translucent orange rings and glows, warm shadows, the peach marker fill) are navy or blue.</li>
+    </ul>
+  </div>
+</article>
