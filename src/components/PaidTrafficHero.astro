@@ -5,7 +5,7 @@
 // (anyone arriving with gclid / gbraid / wbraid / utm_source / utm_campaign
 // in the query string). Organic visitors see the page unchanged — keeps the
 // existing SEO scroll-depth / time-on-page signals intact while giving
-// Google Ads traffic a single, prominent waitlist CTA that doesn't require
+// Google Ads traffic a single, prominent Apply Now CTA that doesn't require
 // scrolling past the TL;DR + 7 feature accordions to reach.
 //
 // Also runs a tiny inline script that rewrites every
@@ -18,8 +18,8 @@
 // Usage (in a species page after the H1, before the TL;DR aside):
 //
 //   <PaidTrafficHero
-//     headline="Join The Waitlist"
-//     subhead="Built for serious dog breeders. Access is invitation only."
+//     headline="Apply To The Founders' Program"
+//     subhead="Built for serious dog breeders."
 //   />
 //
 // The script block uses is:inline per breederhq-www's tracking-script
@@ -37,7 +37,7 @@ interface Props {
   /** When true, the visible reveal-block is suppressed entirely and only
    *  the query-string-rewrite script is mounted. Use this on pages whose
    *  existing organic hero is already strong enough for paid traffic
-   *  (e.g. /for-breeders, where a prominent waitlist CTA already sits below
+   *  (e.g. /for-breeders, where a prominent Apply Now CTA already sits below
    *  the H1) — the page stays visually identical, but every signup link
    *  silently gains gclid + utm_* forwarding so Google Ads keeps its
    *  campaign + keyword attribution intact. */
@@ -45,9 +45,9 @@ interface Props {
 }
 
 const {
-  headline = "Join The Waitlist",
-  subhead = "Access is invitation only. We onboard breeders one at a time.",
-  registerHref = "/pricing",
+  headline = "Apply To The Founders' Program",
+  subhead = "The Founders' Program closes December 31, 2026. Apply, pick a time for a live intro call, and run your program on BreederHQ for 60 days.",
+  registerHref = "/pricing#apply",
   scriptOnly = false,
 } = Astro.props;
 ---
@@ -60,7 +60,7 @@ const {
     data-paid-hero
     hidden
     class="my-8 rounded-lg border-2 border-[hsl(24,95%,53%)] bg-orange-50 p-6 md:p-8"
-    aria-label="Join the waitlist"
+    aria-label="Apply to the Founders' Program"
   >
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
@@ -73,7 +73,7 @@ const {
         class="inline-block whitespace-nowrap rounded-lg bg-[hsl(24,95%,53%)] px-8 py-4 text-lg font-bold text-white transition hover:bg-[hsl(24,95%,47%)]"
         style="min-height: 44px;"
       >
-        Join The Waitlist →
+        Apply Now →
       </a>
     </div>
   </aside>
@@ -132,9 +132,9 @@ const {
         // attribute the conversion to the exact campaign + keyword that
         // drove the click.
         //
-        // /pricing is included because breeder access is invitation only:
-        // the waitlist application, not registration, is now the breeder
-        // conversion. Matching only the register host would have dropped
+        // /pricing is included because breeders reach BreederHQ through the
+        // Founders' Program: the application on the pricing page, not
+        // registration, is now the breeder conversion. Matching only the register host would have dropped
         // gclid on every breeder CTA on the site. The provider register
         // links still match and still forward.
         if (inboundQuery && inboundQuery.length > 1) {
@@ -145,10 +145,16 @@ const {
             var a = anchors[i];
             var href = a.getAttribute("href");
             if (!href) continue;
-            var sep = href.indexOf("?") === -1 ? "?" : "&";
-            // Strip the leading "?" from inboundQuery; href's own
+            // Keep a #fragment (such as /pricing#apply) at the end of the
+            // URL: a query appended after it would sit inside the fragment
+            // and never reach the server or the ad tags.
+            var hashAt = href.indexOf("#");
+            var base = hashAt === -1 ? href : href.substring(0, hashAt);
+            var frag = hashAt === -1 ? "" : href.substring(hashAt);
+            var sep = base.indexOf("?") === -1 ? "?" : "&";
+            // Strip the leading "?" from inboundQuery; the base's own
             // separator (sep) handles the join.
-            a.setAttribute("href", href + sep + inboundQuery.substring(1));
+            a.setAttribute("href", base + sep + inboundQuery.substring(1) + frag);
           }
         }
       } catch (e) {
