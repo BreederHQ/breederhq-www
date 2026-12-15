@@ -25,6 +25,7 @@ export type DemoMedium =
   | 'mobile_menu'
   | 'hero'
   | 'hero_recording'
+  | 'final_cta'
   | 'feature_heat_cycle_tracking'
   | 'feature_heat_tracking'
   | 'feature_breeding_cycles'

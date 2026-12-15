@@ -154,7 +154,7 @@ type AreaSeed = AreaStyle & { name: string; bullets: string[] };
 const AREA_SEEDS: AreaSeed[] = [
   {
     name: "Breeding",
-    color: "#F5711A", tint: "rgba(245,113,26,.18)", tintText: "#FFB27A",
+    color: "#F5711A", tint: "#1B2650", tintText: "#FFB27A",
     bullets: [
       "Breeding plans you can work in any order, start to go-home",
       "Heat and cycle predictions with a likely window, not one guess",
@@ -265,7 +265,7 @@ const AREA_SEEDS: AreaSeed[] = [
   },
   {
     name: "Scout",
-    color: "#F5711A", tint: "rgba(245,113,26,.18)", tintText: "#FFB27A",
+    color: "#F5711A", tint: "#1B2650", tintText: "#FFB27A",
     bullets: [
       "Import animals from spreadsheets, papers and other software",
       "Pedigrees read four generations deep",
