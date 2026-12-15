@@ -1,122 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
+import BedRow from '../components/better-every-day/BedRow.astro';
+import BedPopup from '../components/better-every-day/BedPopup.astro';
 import { demoUrl } from '../lib/demoLink';
 
 const faqs = [
   {
+    question: 'How do I get access to BreederHQ?',
+    answer: 'Right now, through the Founders’ Program. You apply on the pricing page, pick a time for a live intro call with the founders of BreederHQ, and then run your program on BreederHQ for 60 days while you share your feedback. Founders keep a rate nobody gets after launch, for as long as they stay.'
+  },
+  {
     question: 'What is the best software for managing a breeding program?',
-    answer: 'BreederHQ is comprehensive breeding program management software that combines pedigree tracking with automatic COI calculation, health testing records (OFA, PennHIP, Embark), breeding cycle tracking, 8-phase breeding plan lifecycle management, client portal with e-signatures, waitlist management, invoicing and expense tracking, and an integrated marketplace. Unlike spreadsheets or basic databases, BreederHQ is purpose-built for professional breeders.'
+    answer: 'BreederHQ is built for breeders running a whole program: animal records, pedigrees with COI, breeding plans and a breeding calendar, offspring, buyers and waitlists, contracts with e-signatures, invoices and expenses, a buyer portal, and a marketplace that your program data fills in. It is one system for nine species, so you are not stitching together spreadsheets, email and payment apps.'
   },
   {
-    question: 'What genetics tools does BreederHQ offer?',
-    answer: 'BreederHQ includes advanced genetics tools: multi-locus coat color, coat type, performance, temperament, eye color, and health marker tracking with a curated catalog per species, Punnett square analysis for inheritance visualization, offspring genetics simulator using Monte Carlo simulation, best match finder algorithm for optimal breeding partner suggestions with COI penalties and health risk scoring, breeding goal planner for tracking coat/health/physical trait goals, health genetics with breed-specific test profiles, and Scout AI Genetics Scanner that reads a lab PDF or photo and extracts the test results with confidence scores for you to review before saving. Results are interpreted only for the labs and tests BreederHQ recognizes (Embark, Wisdom Panel, Paw Print Genetics, and UC Davis VGL among them); a report from any other lab is saved exactly as printed, with no result stated from it.'
+    question: 'How is BreederHQ different from a listing site?',
+    answer: 'Breeders run their whole program on BreederHQ, so a listing shows the health testing, pedigree and breeding history from the breeder’s real records rather than a description typed for an ad. Every marketplace seller must also pass an independent ID check before they can list.'
   },
   {
-    question: 'Does BreederHQ have a client portal for buyers?',
-    answer: 'Yes, BreederHQ provides a comprehensive client portal where buyers get 24/7 access to: a dashboard with action items and recent activity, photo galleries of their animal, financial transparency (invoices, payments, Pay Now via Stripe integration), e-signature agreements with status tracking, direct messaging with the breeder, and categorized documents (health records, pedigree, contracts, photos).'
+    question: 'Do I have to pay for the marketplace separately?',
+    answer: 'No. Breeder marketplace listings carry no fee today, and service providers have no listing fee today. BreederHQ never takes a percentage of your sales.'
   },
   {
     question: 'What species does BreederHQ support?',
-    answer: 'BreederHQ supports professional breeders of dogs, cats, horses, goats, alpacas, llamas, rabbits, sheep, and cattle with species-specific tools for each. This includes species-specific breeding cycle timelines, health testing protocols, genetics tracking, and marketplace visibility appropriate for each species.'
-  },
-  {
-    question: 'How does BreederHQ track breeding cycles?',
-    answer: 'BreederHQ offers comprehensive breeding cycle tracking with species-specific timelines. Features include heat cycle tracking with Full vs Likely windows for conservative planning, hormone testing window calculations, progesterone tracking, breeding plans with 8-phase lifecycle (Planning, Committed, Bred, Birthed, Weaned, Placement Started, Placement Completed, Complete), Gantt chart timeline views, and breeding calendar with scheduling.'
-  },
-  {
-    question: 'What business tools does BreederHQ include?',
-    answer: 'BreederHQ includes complete business management: invoicing with line items (deposits, fees, goods, discounts, tax), payment recording (Cash, Check, Credit Card, ACH, PayPal, Venmo, Zelle), expense tracking across 12 categories (Vet, Supplies, Food, Grooming, Breeding, Facility, Marketing, Labor, Insurance, Registration, Travel), financial dashboard with MTD metrics, breeding plan financial rollups with revenue analysis, and CSV export.'
-  },
-  {
-    question: 'How does BreederHQ help with waitlist management?',
-    answer: 'BreederHQ provides comprehensive waitlist management: buyer applications and intake forms, waitlist position tracking with automated notifications, family-to-animal matching tools, deposit tracking tied to waitlist positions, client portal access for buyers to see their position and receive updates, and communication templates for efficient buyer communication.'
-  },
-  {
-    question: 'How does identity and credential display work on BreederHQ?',
-    answer: 'BreederHQ does not verify or vouch for breeders. What appears on a profile comes from three layers: identity confirmation via Stripe Identity (operated by Stripe, Inc.), public-registry passthrough where issuing bodies maintain a public registry (OFA, AKC, AFA, etc.) with a link to the source record, and the breeder\'s own attestation for everything else. BreederHQ may also display Profile Indicators based on platform account history (response time, completed transactions). See /trust for the full policy.'
-  },
-  {
-    question: 'What is the best alternative to spreadsheets for breeders?',
-    answer: 'BreederHQ is the best alternative to spreadsheets for professional breeders. Unlike spreadsheets which scatter data across multiple files with no connections, BreederHQ centralizes everything: pedigrees link to health records, breeding plans connect to waitlists, invoices tie to animals, and all data flows to your marketplace listing. Plus you get automation, reminders, client portals, and genetics tools that spreadsheets cannot provide.'
-  },
-  {
-    question: 'Does BreederHQ have a marketplace for selling animals?',
-    answer: 'Yes, BreederHQ includes an integrated marketplace where your breeding program data automatically powers your listings. Features include breeder profiles with discovery filters (species, breed, location), identity and credential indicators on profiles (Stripe Identity passthrough, public-registry passthrough where supported), animal program listings (Stud Services, Guardian, Trained, Rehome, Co-Ownership), offspring group (litter) listings, individual animal listings, and a buyer dashboard with saved listings, inquiries, and waitlist positions.'
-  },
-  {
-    question: 'Can BreederHQ track show titles and competition results?',
-    answer: 'Yes, BreederHQ includes a titles and achievements system supporting Conformation, Obedience, Agility, Field, Herding, Tracking, Rally, Producing, and Performance categories. Track competition results for Shows, Trials, Races, and Tests with status tracking (In Progress, Earned, Verified), points/major wins, document verification, and producing records showing offspring counts and champion tracking.'
-  },
-  {
-    question: 'What pedigree features does BreederHQ offer?',
-    answer: 'BreederHQ offers comprehensive pedigree management: multi-generation pedigree visualization with configurable depth, automatic COI (coefficient of inbreeding) calculation with risk levels (LOW, MODERATE, HIGH, CRITICAL), common ancestor tracking with contribution percentages, cross-operation network animal linking via Global Animal ID (GAID) or Exchange Code, and ReactFlow interactive tree visualization. Pedigrees connect to health records and marketplace listings.'
-  },
-  {
-    question: 'How does BreederHQ compare to GoodDog or PuppyFind?',
-    answer: 'BreederHQ is fundamentally different: instead of just listing animals, breeders manage their entire breeding program on the platform. This creates unprecedented transparency, because buyers see actual health testing documentation, pedigrees with COI calculation, breeding history, and program practices from the breeder\'s real program records. It is not just a listing site; it is breeding program management software with an integrated marketplace.'
-  },
-  {
-    question: 'Does BreederHQ track vaccinations, medications, and health records?',
-    answer: 'Yes, BreederHQ includes comprehensive health tracking: vaccination records with species-specific protocols and expiration alerts, medication tracking with treatment courses, individual dose logging, and withdrawal period countdowns for competition compliance, health testing record management (OFA, PennHIP, genetic panels), Scout AI-powered document upload that auto-extracts medication details from vet invoices, Vet View health reports with PDF download and PIN-protected sharing, and visibility controls for what buyers can see through the client portal or marketplace.'
-  },
-  {
-    question: 'What communication tools does BreederHQ provide?',
-    answer: 'BreederHQ includes powerful communication tools: Communications Hub (unified inbox) combining email and direct messages, email and message templates with variable insertion (contact name, animal name, etc.), document bundles for quick email attachment, business hours configuration with Quick Responder badge tracking, and rule-based auto-replies (instant acknowledgments, away messages, keyword-triggered responses, and business-hours scheduling).'
-  },
-  {
-    question: 'Does BreederHQ have nutrition and feeding tracking?',
-    answer: 'Yes. BreederHQ includes comprehensive nutrition tracking: a food product catalog with automatic cost-per-ounce calculation, per-animal feeding plans with portion and schedule configuration, feeding logs with appetite scoring (1-5 scale) to catch health issues early, food transition documentation with outcome tracking, and cost analytics showing spending trends across your entire program. Feeding plans can be shared with buyers through the client portal.'
-  },
-  {
-    question: 'Can BreederHQ watermark my photos and documents?',
-    answer: 'Yes, for the documents you share with buyers. BreederHQ can watermark contracts, health records, and other PDFs or images with text or your logo, and you control position, opacity, and size. Watermarking is opt-in per document, so you choose which files carry it, and watermarks are applied when buyers view or download a file through the client portal while you always keep clean originals. Every view and download is recorded in a complete audit trail, so you know who accessed your content. Automatic watermarking of public marketplace and profile photos is on our roadmap and not yet active.'
-  },
-  {
-    question: 'Does BreederHQ warn about dangerous breeding combinations?',
-    answer: 'Yes, for the conditions BreederHQ screens. When you plan a breeding, it checks the genetic test results recorded for both parents against a curated list of dangerous combinations, such as Double Merle in dogs (which can cause deafness and blindness), Lethal White Overo in horses, GBED, and HYPP, and shows a warning when a pairing is flagged. It works only from results recorded on the animals and covers only the conditions on that list. No warning is not a clearance: an untested animal, an unrecorded result, or a condition outside the list is not screened, so keep testing before every breeding.'
-  },
-  {
-    question: 'What rearing protocols does BreederHQ support?',
-    answer: 'BreederHQ includes comprehensive rearing protocol tracking: Early Neurological Stimulation (ENS) with day-by-day tracking from days 3-16, Early Scent Introduction (ESI) with 16 built-in scent options, Rule of 7s socialization checklist, Puppy Culture exercises, and Avidog protocols. You can also create custom protocols with the Protocol Builder. Per-puppy progress tracking, batch completion for efficiency, community sharing of proven protocols, and completion certificates for buyers are all included.'
-  },
-  {
-    question: 'Does BreederHQ include temperament testing?',
-    answer: 'Yes. BreederHQ includes two standardized assessments: the Volhard Puppy Aptitude Test (PAT) with all 10 subtests for general temperament evaluation, and the Gun Dog Aptitude Test with 10 field-specific tests for sporting dog breeders. Volhard results also include Working-Dog Role Suitability analysis that evaluates puppies for six roles: K9/Protection, Military Working Dog, Guide Dog, Therapy Dog, Search & Rescue, and Detection. Scores are calculated automatically with radar charts, temperament classification, and placement recommendations. Results can be shared with buyers through the portal.'
-  },
-  {
-    question: 'How does BreederHQ help prevent fading puppy syndrome?',
-    answer: 'BreederHQ includes comprehensive neonatal care tracking designed to catch problems early: weight tracking with sparkline visualizations showing trends at a glance, batch weight entry for quick logging, automatic weight anomaly alerts (no gain in 24 hours, weight loss, below litter average), care log timelines documenting interventions (tube feeding, supplementing, warming), veterinary intervention tracking, and a neonatal dashboard with status indicators (Thriving, Monitor, Attention Needed). These features help breeders identify struggling puppies before its too late.'
-  },
-  {
-    question: 'Does BreederHQ support contracts and e-signatures?',
-    answer: 'Yes. BreederHQ includes contract tools: sample contract templates the breeder adopts as their own terms (not legal advice) with auto-fill for animal name, buyer info, and price; multiple contract types (pet, breeding rights, co-ownership, stud service, guardian); digital e-signatures allowing clients to sign from any device; signature audit trail with timestamps; automatic sending when deposit is received; document bundles combining contracts with health guarantees and care guides; and permanent storage in the client portal. No need for separate DocuSign or HelloSign subscriptions.'
-  },
-  {
-    question: 'Can I switch to BreederHQ without retyping my records?',
-    answer: 'Yes. Scout can read your existing records from a spreadsheet (CSV, TSV, or XLSX), a PDF, or a photo of a printed page and turn them into animals and contacts. Nothing is created until you have reviewed what Scout found, a row that looks like a record you already have is your choice to use, import as new, or skip, and anything it is unsure about comes to you as a question rather than a guess. A pedigree ancestor your file only names is recorded in the pedigree and is not added to your animals unless you choose to add it.'
-  },
-  {
-    question: 'Can I use my own contract in BreederHQ?',
-    answer: 'Yes, in two ways. With Fill & Sign you upload your own PDF, place fields on its pages, and choose whether you or the buyer fills each one. The text of your PDF is never changed, and buyers sign in the client portal. Or you can import an existing PDF, DOCX, or TXT contract with Scout, which turns it into a reusable template that you review and edit before saving. Scout helps with the conversion and does not replace legal review.'
-  },
-  {
-    question: 'Can I take applications on my own website?',
-    answer: 'Yes. You make an Application Link, a standing address for one of your applications. Share the address, print it as a QR code, or add the form or an Apply Button to your own site, including Wix, Squarespace, WordPress, or any site that accepts an HTML block. Applicants do not need an account, they confirm their email with a code, and they arrive in your prospects with the link you gave them as their source. If you already have an application form on your site, you can import it as a screening template and review it before saving.'
-  },
-  {
-    question: 'Does BreederHQ have an AI assistant for breeders?',
-    answer: 'Yes. BreederHQ includes Scout AI, a data-aware assistant that connects directly to your breeding data. Ask natural-language questions about your animals, breeding plans, finances, contacts, waitlists, offspring, and medications-and get instant answers without searching through records. Scout uses 13 specialized tools to search your data, and can export results as CSV and generate printable reports. For vet visits, Scout points you to Vet View, where you open a health report, download a PDF, or create a PIN-protected link for your vet. Conversations are saved across sessions. A separate Help Assistant provides contextual guidance, interactive feature tours, and a searchable help center.'
+    answer: 'BreederHQ supports dogs, cats, horses, goats, alpacas, llamas, rabbits, sheep, and cattle in one account, with species-specific workflows for each. Where a feature is specific to one species, such as foaling for horses or dairy production for goats, the feature says so.'
   },
   {
     question: 'Does BreederHQ have a mobile app?',
-    answer: 'Yes. The BreederHQ Mobile Companion is a native iOS and Android app that pairs with the BreederHQ web platform. It is intentionally not a full replacement for the web app -- it is a focused, on-the-go companion for the moments breeding actually happens (the barn, the vet office, the show ring, the birthing area at 2 AM). Use it to record weights, log a vet visit, snap an expense receipt, pull up a pedigree, reply to a buyer message, or mark a task done. The deeper work -- building breeding plans, managing your storefront, configuring contracts, running reports, genetics analysis -- stays in the web app. Everything syncs instantly between the two.'
+    answer: 'Yes, on iPhone and Android. Mobile 2.0 runs every part of your program from your phone, from the first heat to the final payment, without reaching for a laptop. It is coming soon, on or around January 1st, 2027, and everything stays in step with the web app.'
+  },
+  {
+    question: 'What does Scout do?',
+    answer: 'Scout reads your paperwork so you do not retype it: pedigrees, contracts, application forms, vet invoices and receipts. You review what it found before anything is saved. You can also ask Scout plain-English questions about your own animals, plans, finances, contacts, offspring, medications and waitlist, and every answer cites the records it pulled from.'
+  },
+  {
+    question: 'Can I switch to BreederHQ without retyping my records?',
+    answer: 'Yes. Scout Record Import brings in animals and contacts from your documents, litter records and finance history. Nothing is saved until you have reviewed what Scout found, so you stay in control of what lands in your account.'
+  },
+  {
+    question: 'Can I use my own contract in BreederHQ?',
+    answer: 'Yes, in two ways. With Fill & Sign you place fields on your own contract PDF, send it to a buyer to sign, countersign, and keep the signed copy. Or you can import an existing contract and turn it into a template you can reuse. BreederHQ also includes system contract templates and a contract audit trail.'
+  },
+  {
+    question: 'Can I take applications on my own website?',
+    answer: 'Yes. You make an Application Link, a public address you can share, print as a QR code, or embed on your own website. Applicants are tracked by source, and if you already have an application form, you can import it and review it before saving.'
+  },
+  {
+    question: 'What genetics tools does BreederHQ offer?',
+    answer: 'BreederHQ includes a Genetics Lab with seven analysis tabs: Overview, Compare, Punnett Squares, Health Analysis, Color Preview, What’s Missing, and Pedigree. You can also use the Offspring Simulator, goal-based breeding, and a Genetics tab on each animal.'
+  },
+  {
+    question: 'What pedigree features does BreederHQ offer?',
+    answer: 'BreederHQ offers multi-generation pedigree visualization, COI calculation with risk levels, common ancestor tracking, and network animal linking so a pedigree can connect to animals other breeders have opted to share. You can export a pedigree as a PDF or share a PIN-protected link that opens for 72 hours and that you can revoke.'
+  },
+  {
+    question: 'How does BreederHQ track breeding cycles and plans?',
+    answer: 'BreederHQ tracks cycle information for each animal and ties it to individual breeding plans, a breeding calendar, breeding attempts, and what-if planning that shows how a change in timing affects the rest of your schedule. Horse programs add mare status, follicle exams, progesterone tests and foaling management.'
+  },
+  {
+    question: 'Does BreederHQ have a client portal for buyers?',
+    answer: 'Yes. Buyers get a portal with a dashboard, messaging with you, contract signing, documents, a financial summary, offspring tracking, and scheduling.'
+  },
+  {
+    question: 'How does BreederHQ help with waitlists and buyers?',
+    answer: 'BreederHQ keeps buyers from first inquiry to pickup day: Application Links, a prospect pipeline with a funnel by lead source, a waitlist gauge on your dashboard, automatic buyer check-in reminders, follow-ups, and a portal for each buyer.'
+  },
+  {
+    question: 'What business tools does BreederHQ include?',
+    answer: 'BreederHQ includes invoices and expenses, vehicle mileage tracking, payouts through Stripe, contracts with e-signatures, a financial snapshot on your dashboard, and reporting and analytics. BreederHQ never takes a percentage of your sales.'
+  },
+  {
+    question: 'Does BreederHQ have a marketplace for selling animals?',
+    answer: 'Yes. Your program data fills in your marketplace profile, and the marketplace supports animal, breeding, service and program listings. Breeder listings carry no fee today. Every seller must pass an independent ID check before they can list, so buyers deal with real, identified programs.'
+  },
+  {
+    question: 'How does identity and credential display work on BreederHQ?',
+    answer: 'Every marketplace seller must pass an independent ID check before they can list, typically a government photo ID and a live selfie, and profiles show an Identity Confirmed mark. Where a credential is published in an openly searchable registry, BreederHQ links to that public record, which today means OFA. Health results, program history and policies are the seller’s own statements, and BreederHQ does not vouch for them.'
+  },
+  {
+    question: 'Does BreederHQ track vaccinations, medications, and health records?',
+    answer: 'Yes. BreederHQ includes health records and vaccinations, medication tracking with withdrawal periods, and Vet View health reports. With Vet View you can open a report on screen, download a PDF, or share a PIN-protected link that expires after 72 hours. Your vet does not need an account.'
+  },
+  {
+    question: 'What does BreederHQ offer for offspring and newborn care?',
+    answer: 'BreederHQ includes offspring tracking and management, weight and growth tracking, collar and ID management, neonatal care, and group analytics for nutrition and finances.'
+  },
+  {
+    question: 'What rearing and temperament tools does BreederHQ include?',
+    answer: 'BreederHQ includes built-in dog rearing protocols, including Early Neurological Stimulation (ENS), Early Scent Introduction (ESI) and the Rule of 7s, and a Protocol Builder you can use for any species. For dogs it also includes Volhard Puppy Aptitude Testing and a Gun Dog Aptitude Program. Protocols can be shared with the community, and buyers can receive completion certificates.'
+  },
+  {
+    question: 'What communication tools does BreederHQ provide?',
+    answer: 'BreederHQ includes a Communications Hub, a BreederHQ email address for inbound and outbound messages, email templates, document bundles, business hours, and rule-based auto-replies. The Outreach Hub lets you write an announcement once and publish it to email, the portal and your marketplace profile.'
+  },
+  {
+    question: 'Can BreederHQ track show titles and competition results?',
+    answer: 'Yes. BreederHQ includes titles and competition tracking, a Titles & Competitions explorer, and a breeding profile with analytics for each animal.'
+  },
+  {
+    question: 'Does BreederHQ have nutrition and feeding tracking?',
+    answer: 'Yes. Nutrition tracking is part of each animal’s record, and group analytics for nutrition and finances are included for offspring groups.'
+  },
+  {
+    question: 'Can BreederHQ watermark my documents?',
+    answer: 'Yes. Document Watermarking is part of BreederHQ, so documents you share can carry your mark.'
+  },
+  {
+    question: 'What is the best alternative to spreadsheets for breeders?',
+    answer: 'BreederHQ replaces the spreadsheets, notes and group chats that most breeding programs run on. Pedigrees connect to health records, breeding plans connect to waitlists and buyers, invoices tie to animals, and the same data fills in your marketplace profile. Scout can bring in the records you already keep, and you review everything before it is saved.'
   }
 ];
 
 const headlineCapabilities = [
-  { n: 'A', name: 'Scout AI', desc: 'Ask plain-English questions about your own animals, plans, finances, contacts, and waitlist.', href: '/workflows/scout-ai' },
-  { n: 'B', name: 'Mobile App', desc: 'A native iOS and Android companion for weights, vet visits, receipts, and buyer replies.', href: '/mobile' },
+  { n: 'A', name: 'Scout Does the Typing', desc: 'Upload a pedigree, contract, application or receipt and Scout fills it in for you to check. Ask questions about your own animals, plans and money.', href: '/workflows/scout-ai' },
+  { n: 'B', name: 'Run It From Your Phone', desc: 'Every part of your program, from the first heat to the final payment, on iPhone and Android. Mobile 2.0 is coming soon, on or around January 1st, 2027.', href: '/mobile' },
   { n: 'C', name: 'Bring What You Already Have', desc: 'Keep your records, your own contract, your application form, and your website. Review everything before it is saved.', href: '/workflows/bring-what-you-have' },
 ];
 
@@ -138,61 +136,14 @@ const modules = [
   { n: '09', name: 'Communications', desc: 'Unified inbox, templates, bundles.', href: '/workflows/communications-hub' },
   { n: '10', name: 'Invoicing & Expenses', desc: '9 payment methods, 12 categories.', href: '/workflows/invoicing-expenses' },
   { n: '11', name: 'Health & Meds', desc: 'Courses, dosing, withdrawal.', href: '/workflows/medication-tracking' },
-  { n: '12', name: 'Scout AI', desc: 'Deep data insights in plain language.', href: '/workflows/scout-ai' },
+  { n: '12', name: 'Scout', desc: 'Deep data insights in plain language.', href: '/workflows/scout-ai' },
 ];
 
-const audiences = [
-  {
-    tag: 'FOR BREEDERS',
-    title: 'Run the Whole Program',
-    desc: "Cycles, genetics, health, waitlists, invoicing, and buyer portals. Professional tools for the work you're already doing.",
-    href: '/pricing',
-    cta: 'Join The Waitlist',
-    accent: '#FF9A5C',
-    border: 'rgba(255,138,76,.34)',
-    bg: 'linear-gradient(180deg,rgba(255,106,44,.11),rgba(10,20,36,.55))',
-    glow: 'radial-gradient(circle,rgba(255,106,44,.30),transparent 70%)',
-    points: [
-      'One system for cycles, genetics, records, waitlists & invoicing',
-      'Your program data auto-populates your marketplace profile',
-      'Give buyers a portal: payments, contracts, messaging, updates',
-      'Search animals other breeders have opted to share across the network',
-    ],
-  },
-  {
-    tag: 'FOR BUYERS',
-    title: 'Find Programs You Trust',
-    desc: 'Every listing is backed by real program data, not marketing claims.',
-    href: 'https://marketplace.breederhq.com',
-    cta: 'Browse the Marketplace',
-    accent: '#8FB4FF',
-    border: 'rgba(127,168,255,.32)',
-    bg: 'linear-gradient(180deg,rgba(90,130,230,.10),rgba(10,20,36,.55))',
-    glow: 'radial-gradient(circle,rgba(90,130,230,.26),transparent 70%)',
-    points: [
-      'Listings backed by health tests, pedigrees & history',
-      'Your own portal: payments, contracts, messaging',
-      'Find vets, trainers & groomers breeders recommend',
-      'Compare programs side by side, then message directly',
-    ],
-  },
-  {
-    tag: 'FOR PROVIDERS',
-    title: 'Get Discovered',
-    desc: 'Reach breeders who need your services, repeatedly.',
-    href: '/for-providers',
-    cta: 'List your services',
-    accent: '#57D6A6',
-    border: 'rgba(80,205,155,.32)',
-    bg: 'linear-gradient(180deg,rgba(50,180,130,.10),rgba(10,20,36,.55))',
-    glow: 'radial-gradient(circle,rgba(55,195,140,.24),transparent 70%)',
-    points: [
-      'One breeder can mean $500–$3,000+ in annual revenue',
-      'List where breeders already manage their programs',
-      'Vets, trainers, photographers, transporters & more',
-      'One listing reaches breeders, buyers & pet owners',
-    ],
-  },
+const breederPoints = [
+  'One system for cycles, genetics, records, waitlists and invoicing',
+  'Your program data fills in your marketplace profile',
+  'Give buyers a portal: payments, contracts, messaging, updates',
+  'Search animals other breeders have opted to share across the network',
 ];
 
 type CompareRow = { mark: string; color: string; text: string };
@@ -228,11 +179,11 @@ const compareCols: CompareCol[] = [
   },
   {
     kicker: 'BREEDERHQ', title: 'The Connected Ecosystem',
-    border: 'rgba(255,138,76,.4)', bg: 'linear-gradient(165deg,rgba(255,106,44,.14),rgba(10,20,36,.5))',
+    border: 'rgba(255,138,76,.4)', bg: 'linear-gradient(180deg,#0F1B30,#0B1424)',
     kickerColor: '#FFB98C', titleColor: '#FFFFFF', textColor: '#DCE6F5',
     rows: [
       { mark: '✓', color: '#7FE0A8', text: 'Real program data powers your listings' },
-      { mark: '✓', color: '#7FE0A8', text: 'World-class management tools' },
+      { mark: '✓', color: '#7FE0A8', text: 'Records, plans, buyers and money in one system' },
       { mark: '✓', color: '#7FE0A8', text: 'Buyers find responsible programs' },
       { mark: '✓', color: '#7FE0A8', text: 'Providers reach an active community' },
       { mark: '✓', color: '#7FE0A8', text: 'One system, nine species, fully connected' },
@@ -249,7 +200,7 @@ const trustLayers = [
 
 <BaseLayout
   title="Breeding Management Software | For 9 Species, One Account | BreederHQ"
-  description="The all-in-one operating system for breeders: program management plus a marketplace for animals and stud services. Nine species. Invitation only."
+  description="The all-in-one operating system for breeders: program management plus a marketplace for animals and stud services. Nine species. Founders' Program now open."
   faqs={faqs}
   hideLogo={true}
 >
@@ -258,7 +209,7 @@ const trustLayers = [
 
 <!-- ===== HERO ===== -->
 <header id="top" style="position:relative;overflow:hidden;padding:78px 30px 40px">
-  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(720px 520px at var(--mx,64%) var(--my,26%),rgba(255,106,44,.20),transparent 60%),radial-gradient(900px 700px at 12% 8%,rgba(60,110,220,.14),transparent 55%)"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 700px at 12% 8%,rgba(60,110,220,.14),transparent 55%)"></div>
   <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent 85%);animation:bhqGridDrift 9s linear infinite"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.02fr 1.15fr;gap:44px;align-items:center" class="bhq-hero-grid">
     <!-- copy -->
@@ -269,22 +220,19 @@ const trustLayers = [
              reserves the right box and the mark does not shift as it loads. The CSS
              pins the height and lets width follow, matching the header's h-10 w-auto
              pattern - forcing a square on this 1.15:1 mark squashed the horse ~13%. -->
-        <img src="/logo-icon.png" alt="" aria-hidden="true" width="147" height="128" style="display:block;height:64px;width:auto;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,106,44,.60))" />
+        <img src="/logo-icon.png" alt="" aria-hidden="true" width="147" height="128" style="display:block;height:64px;width:auto;object-fit:contain" />
         <span style="font-family:'Sora',system-ui,sans-serif;font-size:38px;font-weight:700;letter-spacing:-.025em;color:#EAF1FC">Breeder<span style="color:#FF6A2C">HQ</span></span>
       </div>
-      <div style="display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,138,76,.28);background:rgba(255,106,44,.07);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#FFB98C">
-        <span style="width:6px;height:6px;border-radius:50%;background:#FF6A2C;box-shadow:0 0 10px #FF6A2C;animation:bhqPulse 2.4s ease-in-out infinite;flex-shrink:0"></span>
-        SOFTWARE · MARKETPLACE · COMMUNITY
-      </div>
-      <h1 style="margin:20px 0 0;font-size:clamp(38px,5vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#EAF1FC">
-        The Operating System for <span style="background:linear-gradient(120deg,#FF6A2C,#FFB020 60%,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent">Modern Breeding Professionals</span>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:#FFB98C">BREEDING SOFTWARE · MARKETPLACE · NINE SPECIES</div>
+      <h1 style="margin:16px 0 0;font-size:clamp(38px,5vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.03em;color:#EAF1FC">
+        Your Whole Breeding Program. <span style="color:#FF8A3C">One Place.</span>
       </h1>
       <p style="margin:22px 0 0;max-width:520px;font-size:18px;line-height:1.55;color:#AEC0DA">
         One platform for your whole breeding program: records, genetics, contracts, and payments, plus a marketplace where your animals and stud services are listed automatically and come down when they sell. Nine species in one account, and BreederHQ never takes a cut of a sale.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:30px">
-        <a href="/pricing" style="display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:12px;font-weight:600;font-size:15.5px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);box-shadow:0 10px 34px rgba(255,106,44,.42);text-decoration:none">Join The Waitlist <span style="font-size:17px">&#8594;</span></a>
-        {/* Secondary to the waitlist. Browse the Marketplace moved out of the hero:
+        <a href="/pricing#apply" style="display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:12px;font-weight:600;font-size:15.5px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);box-shadow:0 10px 34px rgba(255,106,44,.42);text-decoration:none">Apply To The Founders&rsquo; Program <span style="font-size:17px">&#8594;</span></a>
+        {/* Secondary to the application. Browse the Marketplace moved out of the hero:
             it is a buyer action and stays in the header's Marketplace menu. */}
         <a href={demoUrl('hero')} data-demo-cta="hero" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:12px;font-weight:600;font-size:15.5px;color:#EAF1FC;border:1px solid rgba(127,200,255,.38);background:rgba(127,200,255,.07);text-decoration:none"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399;flex-shrink:0"></span>Try The Live Demo</a>
       </div>
@@ -334,14 +282,20 @@ const trustLayers = [
 </header>
 
 
+<!-- ===== BETTER EVERY DAY ROW (opens the shared pop-up, rendered once below) ===== -->
+<section aria-label="Better Every Day" style="max-width:1180px;margin:0 auto;padding:10px 30px 0">
+  <BedRow />
+</section>
+
+
 <!-- ===== HEADLINE CAPABILITIES ===== -->
-<section aria-label="Headline capabilities" style="max-width:1180px;margin:0 auto;padding:34px 30px 40px">
+<section aria-label="Headline capabilities" style="max-width:1180px;margin:0 auto;padding:20px 30px 40px">
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" class="bhq-3col">
     {headlineCapabilities.map(c => (
-      <a href={c.href} class="bhq-module-card" style="position:relative;border-radius:14px;border:1px solid rgba(255,138,76,.28);background:linear-gradient(180deg,rgba(255,106,44,.08),rgba(255,255,255,.01));padding:20px 20px 18px;text-decoration:none;display:block">
+      <a href={c.href} class="bhq-module-card" style="position:relative;border-radius:14px;border:1px solid rgba(255,138,76,.28);background:linear-gradient(180deg,#0F1B30,#0B1424);padding:20px 20px 18px;text-decoration:none;display:block">
         <div style="font-size:17px;font-weight:700;letter-spacing:-.01em;color:#EAF1FC">{c.name}</div>
         <div style="margin-top:7px;font-size:13.5px;line-height:1.5;color:#9FB2CD">{c.desc}</div>
-        <div style="margin-top:12px;font-size:13px;font-weight:600;color:#FF8A56">Learn more &#8594;</div>
+        <div style="margin-top:12px;font-size:13px;font-weight:600;color:#FF8A56">Learn More &#8594;</div>
       </a>
     ))}
   </div>
@@ -401,7 +355,7 @@ const trustLayers = [
       ))}
     </div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#FF6A2C">&#8594;</div>
-    <div style="display:flex;align-items:center;gap:12px;padding:20px 26px;border-radius:14px;background:linear-gradient(160deg,rgba(255,106,44,.14),rgba(255,176,32,.06));border:1px solid rgba(255,138,76,.32);box-shadow:0 20px 50px -20px rgba(255,106,44,.5)">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 26px;border-radius:14px;background:linear-gradient(180deg,#0F1B30,#0B1424);border:1px solid rgba(255,138,76,.32)">
       <img src="/logo.png" alt="BreederHQ" style="width:46px;height:46px;object-fit:contain;display:block">
       <div>
         <div style="font-weight:700;font-size:16px;color:#EAF1FC">Breeder<span style="color:#FF6A2C">HQ</span></div>
@@ -439,7 +393,7 @@ const trustLayers = [
       <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#FF6A2C;margin-bottom:16px">03 / THE PLATFORM</div>
       <h2 style="margin:0;font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">Every tool your breeding&nbsp;business needs. One system.</h2>
     </div>
-    <a href="/workflows" style="display:inline-flex;align-items:center;gap:7px;padding:11px 17px;border-radius:10px;border:1px solid rgba(255,255,255,.15);color:#EAF1FC;font-size:14px;font-weight:500;text-decoration:none">See all workflows &#8594;</a>
+    <a href="/workflows" style="display:inline-flex;align-items:center;gap:7px;padding:11px 17px;border-radius:10px;border:1px solid rgba(255,255,255,.15);color:#EAF1FC;font-size:14px;font-weight:500;text-decoration:none">See All Workflows &#8594;</a>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" class="bhq-4col">
     {modules.map(m => (
@@ -465,32 +419,26 @@ const trustLayers = [
 
 <!-- ===== AUDIENCES ===== -->
 <section class="bhqSpot" id="audiences" style="max-width:1180px;margin:0 auto;padding:96px 30px 30px">
-  <div class="bhqReveal" style="text-align:center;max-width:720px;margin:0 auto 48px">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#FF6A2C;margin-bottom:16px">04 / WHO IT'S FOR</div>
-    <h2 style="margin:0;font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">Built for the whole ecosystem.</h2>
+  <div class="bhqReveal" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#FF6A2C">04 / WHO IT'S FOR</div>
+  <div class="bhqReveal" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:30px;border-radius:18px;border:1px solid rgba(255,138,76,.34);background:linear-gradient(180deg,#0F1B30,#0B1424);padding:34px 32px">
+    <div style="flex:1 1 380px;min-width:0">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#FF9A5C">FOR BREEDERS</div>
+      <h2 style="margin:12px 0 10px;font-size:clamp(28px,3.4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">Run the Whole Program</h2>
+      <p style="margin:0;font-size:16px;line-height:1.55;color:#AEC0DA">Cycles, genetics, health, waitlists, invoicing, and buyer portals. Professional tools for the work you're already doing.</p>
+      <a href="/pricing#apply" style="margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:11px;font-weight:600;font-size:15px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);text-decoration:none">Apply Now &#8594;</a>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#DCE6F5">
+      {breederPoints.map(p => (
+        <div style="display:flex;gap:11px;align-items:flex-start"><span style="color:#FF9A5C;font-weight:700;flex-shrink:0">&#10003;</span><span>{p}</span></div>
+      ))}
+    </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch" class="bhq-3col">
-    {audiences.map(a => (
-      <div class="bhqReveal" style={`position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:18px;border:1px solid ${a.border};background:${a.bg};padding:28px 26px;min-height:452px`}>
-        <div aria-hidden="true" style={`position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:${a.glow};pointer-events:none;animation:bhqGlowPulse 5s ease-in-out infinite`}></div>
-        <div style="position:relative;display:flex;flex-direction:column;flex:1">
-          <div style={`font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:${a.accent}`}>{a.tag}</div>
-          <h3 style="margin:12px 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">{a.title}</h3>
-          <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#AEC0DA">{a.desc}</p>
-          <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:24px">
-            {a.points.map(p => (
-              <div style="display:flex;gap:11px;align-items:flex-start">
-                <span style={`color:${a.accent};font-weight:700;flex-shrink:0`}>&#10003;</span>
-                <span style="font-size:13px;line-height:1.45;color:#DCE6F5">{p}</span>
-              </div>
-            ))}
-          </div>
-          <a href={a.href} style={`margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:600;font-size:14px;color:${a.accent};border:1px solid ${a.border};background:rgba(255,255,255,.02);text-decoration:none`}>{a.cta} &#8594;</a>
-        </div>
-      </div>
-    ))}
+  <div class="bhqReveal" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+    <span style="color:#AEC0DA">Buying an animal? <a href="https://marketplace.breederhq.com" style="color:#8FB4FF;font-weight:600;text-decoration:none">Browse the Marketplace &#8594;</a></span>
+    <span style="color:#AEC0DA">Vet, trainer or transporter? <a href="/for-providers" style="color:#57D6A6;font-weight:600;text-decoration:none">List Your Services &#8594;</a></span>
   </div>
 </section>
+
 
 
 <!-- ===== COMPARISON ===== -->
@@ -551,17 +499,14 @@ const trustLayers = [
 <ReviewCarousel />
 
 
-<!-- ===== PRICING BAND ===== -->
+<!-- ===== FOUNDERS' PROGRAM BAND ===== -->
 <section id="pricing" style="max-width:1120px;margin:0 auto;padding:96px 30px 30px">
-  <div class="bhqReveal" style="position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(255,138,76,.28);background:linear-gradient(150deg,rgba(255,106,44,.14),rgba(10,20,36,.4));padding:48px 40px;text-align:center">
-    <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -20%,rgba(255,106,44,.25),transparent 70%);pointer-events:none"></div>
-    <div style="position:relative">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#FFB98C;margin-bottom:14px">INVITATION ONLY · FOUNDER-LED</div>
-      <h2 style="margin:0;font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">Invitation only. Never a percentage of your sales.</h2>
-      <p style="margin:16px auto 0;max-width:540px;font-size:16px;line-height:1.55;color:#C7D4E6">Founding members are onboarded one at a time, each with a founder-led setup. Keep 100% of what you earn. The offspring you place are yours, and so is the revenue.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px">
-        <a href="/pricing" style="display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:12px;font-weight:600;font-size:15.5px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);box-shadow:0 10px 30px rgba(255,106,44,.42);text-decoration:none">Join The Waitlist &#8594;</a>
-      </div>
+  <div class="bhqReveal" style="border-radius:22px;border:1px solid rgba(255,138,76,.28);background:radial-gradient(700px 320px at 50% -30%,rgba(60,110,220,.22),transparent 70%),linear-gradient(180deg,#0F1B30,#0B1424);padding:48px 40px;text-align:center">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#FFB98C;margin-bottom:14px">FOUNDERS&rsquo; PROGRAM · CLOSES SOON</div>
+    <h2 style="margin:0 auto;max-width:760px;font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#EAF1FC">Become a Founder. Never a Percentage of Your Sales.</h2>
+    <p style="margin:16px auto 0;max-width:600px;font-size:16px;line-height:1.6;color:#C7D4E6">Founders are chosen one at a time. Apply, pick a time for a live intro call with the founders of BreederHQ, then run your real program on BreederHQ for 60 days while you share your feedback. Founders keep a rate nobody gets after launch, for as long as they stay, and 100% of what they earn.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px">
+      <a href="/pricing#apply" style="display:inline-flex;align-items:center;gap:8px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px;color:#0A0F1A;background:#F5711A;box-shadow:0 20px 40px -12px rgba(245,113,26,.6);text-decoration:none">Founders&rsquo; Program Closes SOON - Apply Now! &#8594;</a>
     </div>
   </div>
 </section>
@@ -574,14 +519,14 @@ const trustLayers = [
       The ecosystem is growing.<br>
       <span style="background:linear-gradient(120deg,#FF6A2C,#FFB020);-webkit-background-clip:text;background-clip:text;color:transparent">Join it.</span>
     </h2>
-    <p style="margin:18px auto 30px;max-width:520px;font-size:17px;line-height:1.55;color:#AEC0DA">Whether you breed animals, buy them, or serve the people who do, there's a place for you on BreederHQ.</p>
+    <p style="margin:18px auto 30px;max-width:520px;font-size:17px;line-height:1.55;color:#AEC0DA">Apply to the Founders&rsquo; Program, or open the live demo and look around first.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a href="/pricing" style="display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:12px;font-weight:600;font-size:15.5px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);box-shadow:0 10px 30px rgba(255,106,44,.42);text-decoration:none">Join The Waitlist &#8594;</a>
-      <a href="https://marketplace.breederhq.com" style="display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:12px;font-weight:600;font-size:15.5px;color:#EAF1FC;border:1px solid rgba(255,255,255,.16);text-decoration:none">Browse the Marketplace</a>
-      <a href="/for-providers" style="display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:12px;font-weight:600;font-size:15.5px;color:#EAF1FC;border:1px solid rgba(255,255,255,.16);text-decoration:none">List your services</a>
+      <a href="/pricing#apply" style="display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:12px;font-weight:600;font-size:15.5px;color:#0A0F1A;background:linear-gradient(150deg,#FF6A2C,#FF9A3C);box-shadow:0 10px 30px rgba(255,106,44,.42);text-decoration:none">Apply Now &#8594;</a>
+      <a href={demoUrl('hero')} data-demo-cta="hero" style="display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:12px;font-weight:600;font-size:15.5px;color:#EAF1FC;border:1px solid rgba(255,255,255,.16);text-decoration:none">Try The Live Demo</a>
     </div>
   </div>
 </section>
+
 
 
 <!-- SEO link grid (crawlable) -->
@@ -616,6 +561,9 @@ const trustLayers = [
 
 
 <style>
+  /* The cursor spotlight is blue here: the global default is a translucent orange,
+     which reads as brown over this navy background. */
+  .bhqSpot { --spotColor: rgba(60,110,220,.10); }
   .bhq-module-card {
     transition: border-color .25s, transform .25s, box-shadow .25s;
   }
@@ -670,5 +618,7 @@ const trustLayers = [
     }
   }, { passive: true });
 </script>
+
+<BedPopup />
 
 </BaseLayout>
