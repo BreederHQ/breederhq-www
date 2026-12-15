@@ -36,6 +36,15 @@ import IntroCallBooking from '../../components/founders/IntroCallBooking.astro';
 import IntroCallVideoCover from '../../components/founders/IntroCallVideoCover.astro';
 import FoundersReviews from '../../components/founders/FoundersReviews.astro';
 import { demoUrl } from '../../lib/demoLink';
+import {
+  FOUNDERS_CLOSE_LOCAL,
+  isFoundersClosedOnServer,
+} from '../../lib/foundersDeadline';
+
+// Pages built after the server cutoff render the closed state directly. The
+// build clock is used, not the visitor's: before the cutoff the HTML stays the
+// open application and the browser switches at the visitor's own midnight.
+const foundersClosedAtBuild = isFoundersClosedOnServer(Date.now());
 
 // All nine supported species. Cattle is excluded from the public marketplace
 // buyer directory (see marketplaceData.ts SpeciesKey) but is supported and
@@ -247,7 +256,7 @@ const SMS_CONSENT_TEXT =
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-founders-closed={foundersClosedAtBuild ? '' : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -294,7 +303,30 @@ const SMS_CONSENT_TEXT =
       5.17:1 on the same ground.
     */
     .text-edit-required { color: hsl(0 84% 60%); }
+
+    /*
+      The Founders' Program close. The state is one attribute on <html>, set in
+      the markup when the page is built after the cutoff, before first paint by
+      the script below when the visitor's own midnight has passed, and by the
+      page script if the page is still open when it arrives. Everything that
+      differs between the two states is switched here, so nothing is rebuilt
+      and nothing shifts: the closed panel sits inside the same #apply card.
+    */
+    #apply-closed { display: none; }
+    html[data-founders-closed] #apply-closed { display: block; }
+    html[data-founders-closed] [data-founders-when="open"] { display: none !important; }
+    html:not([data-founders-closed]) [data-founders-when="closed"] { display: none !important; }
   </style>
+
+  {/* Runs before first paint so a visitor who arrives after their own midnight
+      never sees the form flash. The same comparison as isFoundersClosedLocally
+      in lib/foundersDeadline.ts, which the page script uses for the live
+      switch; this copy is inline only because it must run before paint. */}
+  <script is:inline define:vars={{ closeY: FOUNDERS_CLOSE_LOCAL.year, closeM: FOUNDERS_CLOSE_LOCAL.monthIndex, closeD: FOUNDERS_CLOSE_LOCAL.day }}>
+    if (Date.now() >= new Date(closeY, closeM, closeD, 0, 0, 0).getTime()) {
+      document.documentElement.setAttribute('data-founders-closed', '');
+    }
+  </script>
 
   {/* Ordering is load-bearing and mirrors BaseLayout: the paid-query snapshot
       must run before Analytics, because gtag.js strips gclid from the URL via
@@ -326,7 +358,7 @@ const SMS_CONSENT_TEXT =
       {/* A way straight to the form at every width. The program name drops on a
           phone so the pill fits beside the logo. */}
       <a
-        href="#apply" id="apply-jump"
+        href="#apply" id="apply-jump" data-founders-when="open"
         class="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-3.5 text-sm text-slate-200 no-underline transition hover:border-[hsl(24,95%,53%)]/70"
       ><span class="hidden sm:inline">Founders&rsquo; Program &middot;</span> <span class="font-semibold text-[hsl(24,95%,62%)]">Apply Now &rarr;</span></a>
     </header>
@@ -352,7 +384,10 @@ const SMS_CONSENT_TEXT =
         <section>
           <div class="mb-6 flex items-center gap-2.5">
             <span class="h-1.5 w-1.5 rounded-full bg-[hsl(24,95%,53%)] ring-4 ring-[hsl(24,95%,53%)]/20"></span>
-            <span class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">Founders&rsquo; Program &middot; Applications Close December 31, 2026</span>
+            <span class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+              <span data-founders-when="open">Founders&rsquo; Program &middot; Applications Close December 31, 2026</span>
+              <span data-founders-when="closed">Founders&rsquo; Program &middot; Applications Closed</span>
+            </span>
           </div>
 
           <h1 class="font-serif text-[2.4rem] font-normal leading-[1.05] tracking-tight text-white [text-wrap:pretty] sm:text-5xl lg:text-[3.6rem]">
@@ -383,7 +418,7 @@ const SMS_CONSENT_TEXT =
           </p>
           {/* Phones only: there the form sits below the content. */}
           <a
-            href="#apply"
+            href="#apply" data-founders-when="open"
             class="mt-[18px] flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[hsl(24,95%,40%)] bg-[hsl(24,95%,53%)] px-6 py-3 text-base font-semibold text-white no-underline transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] lg:hidden"
           >Apply For A Founding Spot</a>
         </section>
@@ -507,6 +542,14 @@ const SMS_CONSENT_TEXT =
         id="apply"
         class="w-full max-w-md scroll-mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_12px_32px_-12px_rgba(28,25,23,0.10)] sm:p-8 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:justify-self-end lg:overflow-y-auto"
       >
+        {/* Shown in place of the application once the program has closed. It
+            keeps the #apply anchor because it lives in this section. */}
+        <div id="apply-closed" role="status">
+          <h2 class="text-lg font-semibold tracking-tight text-white">The Founders&rsquo; Program Is Now Closed</h2>
+          <p class="mt-2 text-base leading-relaxed text-slate-300">Thank you to every breeder who applied. Launch pricing is coming soon.</p>
+        </div>
+
+        <div data-founders-when="open">
         <BedRow />
         <h2 class="text-lg font-semibold tracking-tight text-white">Apply For A Founding Spot</h2>
         <p class="mt-1 text-sm leading-relaxed text-slate-400">Aaron or Carie reads every application.</p>
@@ -937,7 +980,8 @@ const SMS_CONSENT_TEXT =
           </div>
 
           <p class="text-center text-[13.5px] font-medium leading-relaxed text-slate-200">
-            The Founders&rsquo; Program closes December 31, 2026.
+            <span data-founders-when="open">The Founders&rsquo; Program closes December 31, 2026.</span>
+            <span data-founders-when="closed">The Founders&rsquo; Program is now closed.</span>
           </p>
 
           <p id="waitlist-error"class="hidden text-[13.5px] leading-relaxed text-red-400" role="alert"></p>
@@ -946,6 +990,7 @@ const SMS_CONSENT_TEXT =
             We use your details only to contact you about the Founders&rsquo; Program. No newsletter, no sharing.
           </p>
         </form>
+        </div>
         {/* The live demo is offered under the video on the page, and on the
             booking screen ("Come Try It Yourself"). */}
       </section>
@@ -1001,6 +1046,7 @@ const SMS_CONSENT_TEXT =
       saveDraft,
     } from '../../lib/applicationDraft';
     import { holdUntilDate } from '../../lib/foundersIntroCall';
+    import { watchFoundersDeadline } from '../../lib/foundersDeadline';
     import { initIntroCallBooking } from '../../components/founders/introCallBooking';
     import { AsYouType, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 
@@ -1012,6 +1058,12 @@ const SMS_CONSENT_TEXT =
     // therefore forgeable, which is fine: it is one cheap layer beside the
     // honeypot and the rate limit, not a gate on its own.
     const RENDERED_AT = Date.now();
+
+    // A page left open past the visitor's own midnight switches to the closed
+    // panel when it arrives. Markup and styles already carry both states.
+    watchFoundersDeadline(() => {
+      document.documentElement.setAttribute('data-founders-closed', '');
+    });
 
     const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
     if (form) {

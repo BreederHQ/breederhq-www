@@ -1,0 +1,34 @@
+---
+// src/pages/_site-updates/2026-12-14-founders-application-closes-dec-31.astro
+export const updateMeta = {
+  date: '2026-12-14',
+  title: 'Founders\' Program application closes at the end of December 31, 2026',
+  tags: ['pricing', 'founders', 'forms'],
+};
+---
+<article class="border-l-4 border-[hsl(24,95%,53%)] pl-6">
+  <h2 class="text-2xl font-bold text-gray-900 mb-1">December 14, 2026</h2>
+  <p class="text-sm text-gray-500 mb-4">
+    <a href="/pricing" class="text-[hsl(24,95%,53%)] hover:underline">/pricing</a> and the
+    application endpoint now close the Founders' Program on schedule.
+  </p>
+
+  <div class="mb-4">
+    <h3 class="font-semibold text-gray-900 mb-1">Why</h3>
+    <p class="text-sm text-gray-600">
+      The program's application closes at midnight on December 31, 2026. After that the site
+      should say so plainly instead of taking applications nobody can honor.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-semibold text-gray-900 mb-1">What changed</h3>
+    <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+      <li>At midnight on January 1, 2027 in the visitor's local time, the same instant the header countdown reaches zero, the application on /pricing is replaced by "The Founders' Program Is Now Closed. Thank you to every breeder who applied. Launch pricing is coming soon." The #apply link still lands on it.</li>
+      <li>The label above the headline and the line under the submit button switch to closed wording at the same moment. A page open at midnight switches without a reload, and pages built after the cutoff render closed.</li>
+      <li>The application endpoint refuses new Founders' Program applications from 12:00 UTC on January 1, 2027 (midnight in the last time zone on earth, so no visitor, including Hawaii and American Samoa, is cut off before their own midnight). It answers 410 with the code founders_program_closed and the same message, which the form shows inline. A refused application sends no confirmation email or alert and creates no record.</li>
+      <li>The contact form, interest sign-ups and every other lead source are unchanged.</li>
+      <li>The deadline lives in src/lib/foundersDeadline.ts. The header countdown still carries its own copy of the same date.</li>
+    </ul>
+  </div>
+</article>

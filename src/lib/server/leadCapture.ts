@@ -10,6 +10,40 @@ import {
   holdUntilDate,
   isHoldDate,
 } from '../foundersIntroCall';
+import {
+  FOUNDERS_CLOSED_CODE,
+  FOUNDERS_CLOSED_MESSAGE,
+  isFoundersApplicationRefused,
+} from '../foundersDeadline';
+
+/**
+ * Thrown by processLead for a Founders' Program application that arrives after
+ * the program closed. Nothing has been sent or recorded when it is thrown.
+ */
+export class FoundersProgramClosedError extends Error {
+  readonly code = FOUNDERS_CLOSED_CODE;
+  constructor() {
+    super(FOUNDERS_CLOSED_MESSAGE);
+    this.name = 'FoundersProgramClosedError';
+  }
+}
+
+/** 410 Gone: the Founders' Program application no longer exists. */
+export function foundersClosedResponse(): Response {
+  return new Response(
+    JSON.stringify({
+      success: false,
+      code: FOUNDERS_CLOSED_CODE,
+      error: FOUNDERS_CLOSED_MESSAGE,
+    }),
+    { status: 410, headers: { 'Content-Type': 'application/json' } }
+  );
+}
+
+/** The refusal for this source at this time, or null when it may proceed. */
+export function refuseIfFoundersClosed(source: string | undefined, now: Date): Response | null {
+  return isFoundersApplicationRefused(source, now) ? foundersClosedResponse() : null;
+}
 
 export interface LeadData {
   email: string;
@@ -1901,8 +1935,17 @@ export async function processLead(
     ip?: string;
     userAgent?: string;
     referrer?: string;
-  }
+  },
+  /** The clock, injectable so tests do not depend on the real date. */
+  now: () => Date = () => new Date()
 ): Promise<EnrichedLead> {
+  // First, before anything is enriched, recorded, emailed or alerted: a
+  // Founders' Program application after the cutoff has no side effects at all.
+  // Other sources are never affected.
+  if (isFoundersApplicationRefused(leadData.source, now())) {
+    throw new FoundersProgramClosedError();
+  }
+
   console.log('📥 Processing lead:', leadData.email);
 
   // Prepare enriched lead object

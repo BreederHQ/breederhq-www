@@ -5,7 +5,13 @@
 
 import type { APIRoute } from 'astro';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
-import { processLead, type LeadData } from '../../lib/server/leadCapture';
+import {
+  FoundersProgramClosedError,
+  foundersClosedResponse,
+  processLead,
+  refuseIfFoundersClosed,
+  type LeadData,
+} from '../../lib/server/leadCapture';
 
 export const prerender = false; // This endpoint requires SSR
 
@@ -239,6 +245,12 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
+    // 1b. The Founders' Program has closed. Refused before validation, rate
+    // limiting and processing, so a refused application records nothing, sends
+    // no confirmation and raises no alert. Only launch_waitlist is affected.
+    const closedResponse = refuseIfFoundersClosed(clampString(body.source, 50), new Date());
+    if (closedResponse) return closedResponse;
+
     // Server-side validation (mirrors client + acts as the source of truth)
     const email = clampString(body.email, 254)?.toLowerCase();
     if (!email) return badRequest('Email is required.');
@@ -449,6 +461,9 @@ export const POST: APIRoute = async ({ request }) => {
       }
     );
   } catch (error) {
+    // The cutoff passed between the check above and processLead's own check.
+    if (error instanceof FoundersProgramClosedError) return foundersClosedResponse();
+
     console.error('Error processing contact form:', error);
 
     return new Response(
