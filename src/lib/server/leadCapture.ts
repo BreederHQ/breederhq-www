@@ -1074,14 +1074,14 @@ interface InterestFollowUp {
   nextSteps: { label: string; url: string }[];
 }
 
-const INTEREST_FOLLOWUPS: Record<string, InterestFollowUp> = {
+export const INTEREST_FOLLOWUPS:Record<string, InterestFollowUp> = {
   manage_breeding: {
     headline: 'Running a breeding operation',
     body: "We built BreederHQ for the day-to-day reality of managing a serious breeding program: heat cycles, pedigrees, health records, contracts, waitlists, and everything in between. While we get back to you, feel free to poke around the workflows below.",
     nextSteps: [
       { label: 'See all workflows', url: 'https://breederhq.com/workflows' },
       { label: 'Pricing', url: 'https://breederhq.com/pricing' },
-      { label: 'Join the waitlist', url: 'https://breederhq.com/pricing' },
+      { label: "Apply To The Founders' Program", url: 'https://breederhq.com/pricing#apply' },
     ],
   },
   offer_services: {
@@ -1114,7 +1114,7 @@ const INTEREST_FOLLOWUPS: Record<string, InterestFollowUp> = {
     nextSteps: [
       { label: 'See the breeder workflows', url: 'https://breederhq.com/workflows' },
       { label: 'Pricing', url: 'https://breederhq.com/pricing' },
-      { label: 'Join the waitlist', url: 'https://breederhq.com/pricing' },
+      { label: "Apply To The Founders' Program", url: 'https://breederhq.com/pricing#apply' },
     ],
   },
   genetic_health: {
