@@ -98,6 +98,15 @@ export const testimonials: Testimonial[] = [
     sourceUrl: 'https://g.page/r/Cax9mYrHclivEAI',
   },
   {
+    id: 'google-cheeky-critterz',
+    source: 'google',
+    reviewerName: 'Cheeky Critterz',
+    quote:
+      "A game-changer for professional breeders!\n\nBreederHQ is an exceptionally comprehensive platform that understands the complexities of responsible breeding and business management.\n\nIts capabilities extend well beyond litter management, encompassing breeding plans, genetic compatibility, pedigrees, health clearances, competition titles, reproductive tracking, puppy development, temperament evaluations, waitlists, contracts, invoicing and financial management. The integrated client portal further elevates the professional experience for puppy families.\n\nWhat truly sets BreederHQ apart, however, is the team behind it. The owner's dedication to the breeding community, willingness to listen to feedback and commitment to continuous improvement are remarkable. Customer service is exceptional, and the IT team's responsiveness to technical issues and feature requests is unparalleled.\n\nBreederHQ isn't simply another software subscription. It's an investment in the organization, efficiency and professionalism of your entire breeding program, backed by people who genuinely care about your success.\n\nI cannot recommend it highly enough!",
+    rating: 5,
+    sourceUrl: 'https://g.page/r/Cax9mYrHclivEAI',
+  },
+  {
     id: 'app-store-whyunicornsdied',
     source: 'app-store',
     reviewerName: 'WhyUnicornsDied?',
