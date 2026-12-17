@@ -18,7 +18,7 @@ export interface ReviewPick {
 }
 
 export const FOUNDERS_REVIEW_PICKS: ReviewPick[] = [
-  { id: 'google-tk-standard-mini-toy-aussies', paragraph: 1 },
+  { id: 'google-cheeky-critterz', paragraph: 4 },
   { id: 'trustpilot-centerfire-mini-aussies', paragraph: 2, sentences: 2 },
   { id: 'app-store-whyunicornsdied', paragraph: 1, sentences: 2 },
 ];

@@ -13,7 +13,7 @@ describe('foundersReviews', () => {
   it('shows the three picked reviews in order, whatever the list order', () => {
     const shown = foundersReviews([...testimonials].reverse()).map((r) => r.review.id);
     assert.deepEqual(shown, [
-      'google-tk-standard-mini-toy-aussies',
+      'google-cheeky-critterz',
       'trustpilot-centerfire-mini-aussies',
       'app-store-whyunicornsdied',
     ]);
@@ -26,10 +26,10 @@ describe('foundersReviews', () => {
   });
 
   it('excerpts whole sentences from the chosen paragraph and marks the cut', () => {
-    const [tk, centerfire, appStore] = foundersReviews();
+    const [cheeky, centerfire, appStore] = foundersReviews();
     assert.equal(
-      tk.excerpt,
-      'Breeder HQ has not only met those expectations but exceeded them! It has allowed me to eliminate several additional subscriptions, saving both time and money while keeping everything organized in one place…',
+      cheeky.excerpt,
+      "BreederHQ isn't simply another software subscription. It's an investment in the organization, efficiency and professionalism of your entire breeding program, backed by people who genuinely care about your success…",
     );
     assert.equal(
       centerfire.excerpt,
