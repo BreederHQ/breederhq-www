@@ -244,6 +244,12 @@ const STANDALONE_PAGES = [
     description:
       'The terms for BreederHQ Founders Program text messages: what is sent, how often, how to opt out, and how to get help.',
   },
+  {
+    slug: 'site-terms',
+    title: 'Site, Demo and Marketplace Terms',
+    description:
+      'The terms for anyone who visits breederhq.com, the demo or the marketplace, with or without an account, including people and software acting for them.',
+  },
 ];
 
 /**
