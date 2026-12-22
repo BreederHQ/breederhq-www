@@ -11,7 +11,9 @@
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildLeadAlertHtml,
   buildSlackPayload,
+  isLikelyAutomated,
   isLikelySolicitation,
   sendToSlack,
   type EnrichedLead,
@@ -382,5 +384,111 @@ describe('quiet company domains', () => {
     const { bodies } = captureSlack();
     await sendToSlack(lead({ email: 'y@refused.example', message: HEY_LENDING_2 }), URL, T0 + 1000);
     assert.equal(bodies.length, 1);
+  });
+});
+
+describe('wider pitch labeling', () => {
+  // Invented messages in the shape of real approaches.
+  it('labels approaches to sell to, invest in or work for us', () => {
+    for (const m of [
+      'A digital helper for your site. If it isn\u2019t for you, say \u201cnot interested\u201d and I won\u2019t write again.',
+      'Would this suit you? And if it is not for you, just tell us and we will not contact you again.',
+      'My colleagues and I are keen on backing software companies. Who should I ask?',
+      'P.S. asking because our group would like to invest in niche SaaS businesses.',
+      'Our family office is looking for one software company to partner with this year.',
+      'I would love to help your team ship faster as a remote contractor. I am a senior QA engineer.',
+      'Could I work with you as a freelance developer?',
+      'My CV is available on request.',
+      'We make short animated videos for software teams that post on social media.',
+      'We provide verified B2B contact data for agencies.',
+      'We license de-identified business data for research.',
+      'I do capterra reviews at a low price to lift your reputation.',
+      'We help companies like yours: our AI sales assistant replies in seconds.',
+    ]) {
+      assert.equal(isLikelySolicitation(m), true, m);
+    }
+  });
+
+  it('does not label enquiries that use half of a pitch', () => {
+    for (const m of [
+      'I hired a freelancer to build my website and it never worked. Can you replace it?',
+      'Our club is looking for a software company to partner with on membership.',
+      'I am a photographer and would love to work with you as a freelance contributor.',
+      'Do you post reviews on Trustpilot? I wanted to read some before signing up.',
+      'Do you offer an AI assistant for businesses like mine?',
+      'I make videos for my own social media and want help with marketing.',
+      'If you are not interested in my feature idea that is fine.',
+      'I have used other software companies and want to go back to tech companies that answer the phone.',
+      'My kennel would like to invest in software companies, is that you?',
+      'Can you market my puppies? A freelancer did my website and reviews.',
+    ]) {
+      assert.equal(isLikelySolicitation(m), false, m);
+    }
+  });
+});
+
+describe('automated submissions', () => {
+  const HEADLESS =
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36';
+  const from = (userAgent: string | undefined, over: Partial<EnrichedLead> = {}) =>
+    lead({ metadata: { userAgent, timestamp: '2026-11-02T12:00:00Z' }, ...over });
+
+  it('recognizes only a user agent that names an automation tool', () => {
+    for (const ua of [HEADLESS, 'Lightpanda/1.0', 'Puppeteer', 'something Playwright/1.4', 'PhantomJS/2.1']) {
+      assert.equal(isLikelyAutomated(ua), true, ua);
+    }
+    for (const ua of [
+      undefined,
+      '',
+      'curl',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 [FBAN/FBIOS]',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36',
+    ]) {
+      assert.equal(isLikelyAutomated(ua), false, String(ua));
+    }
+  });
+
+  it('posts quietly with the label, and shows both labels when both apply', () => {
+    const quiet = buildSlackPayload(from(HEADLESS, { message: 'Is this live yet?' }), false);
+    assert.equal(quiet.blocks[0].text.text, 'Likely Automated');
+    assert.ok(quiet.text.startsWith('Likely Automated\n'));
+    assert.ok(!JSON.stringify(quiet).includes('<!here>'));
+    const both = buildSlackPayload(from(HEADLESS, { message: HEY_LENDING }), true);
+    assert.equal(both.blocks[0].text.text, 'Possible Solicitation / Likely Automated');
+  });
+
+  it('labels by user agent alone, whatever the message says', () => {
+    const message = 'I breed Labradors and our spring litter is due.';
+    const over = { email: 'own@autobreeder.example', name: 'Pat Sample', message };
+    assert.equal(isLikelySolicitation(message), false);
+
+    const automated = buildSlackPayload(from(HEADLESS, over), false);
+    assert.equal(automated.blocks[0].text.text, 'Likely Automated');
+    const rendered = JSON.stringify(automated);
+    assert.ok(!rendered.includes('<!here>'));
+    assert.ok(!rendered.includes('Possible Solicitation'));
+    for (const v of ['Pat Sample', 'own@autobreeder.example', message]) {
+      assert.ok(rendered.includes(v), `missing ${v}`);
+    }
+
+    const ordinary = buildSlackPayload(from('Mozilla/5.0', over), false);
+    assert.ok(ordinary.text.startsWith('<!here>'));
+    assert.ok(!JSON.stringify(ordinary).includes('Likely Automated'));
+  });
+
+  it('shows the labels in the alert email, and none on an ordinary lead', () => {
+    const both = buildLeadAlertHtml(from(HEADLESS, { message: HEY_LENDING }), undefined);
+    assert.ok(both.includes('<strong>Possible Solicitation / Likely Automated</strong>'));
+    const plain = buildLeadAlertHtml(from('Mozilla/5.0', { message: 'I breed Labradors.' }), undefined);
+    assert.ok(!plain.includes('Possible Solicitation'));
+    assert.ok(!plain.includes('Likely Automated'));
+  });
+
+  it('never quiets a company domain on the user agent alone', async () => {
+    const { bodies } = captureSlack();
+    await sendToSlack(from(HEADLESS, { email: 'a@autoco.example', message: 'Is this live yet?' }), URL, T0);
+    await sendToSlack(lead({ email: 'b@autoco.example', message: 'Another plain note.' }), URL, T0 + 1000);
+    assert.equal(bodies.length, 2);
+    assert.ok(bodies[1].text.startsWith('<!here>'));
   });
 });

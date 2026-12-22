@@ -323,7 +323,9 @@ export async function enrichWithClearbit(email: string): Promise<ClearbitCombine
 }
 
 /**
- * Slack noise control. Both rules below change ONLY the Slack notification.
+ * Alert noise control. Every rule below changes ONLY what our own team is sent:
+ * the Slack notification (repeat skip, quiet domain, labels) and the labels line
+ * in the New Lead alert email.
  *
  * The form backs the waitlist, the one way a breeder can reach us, so nothing
  * here may reject a submission, stop it being saved, or change what the
@@ -416,20 +418,97 @@ const SOLICITATION_SERVICE =
 const SOLICITATION_OFFER = /\b(?:we|our (?:team|agency|company))\s+(?:can\s+|will\s+)?(?:offer|provide|specialize|build|design|develop|deliver|help)\b/i;
 
 /**
- * True only for a clear vendor pitch: a strong phrase, a service category
- * together with an offer of it, or the opener together with a call ask, and nothing breeder-related anywhere in the
- * message. Everything else is false, so a real breeder is never labeled.
+ * Pitches that need two parts to be conclusive: what is being sold or sought,
+ * and the words that make it an approach to us. Either part alone is ordinary
+ * enough for a real enquiry.
+ */
+const SOLICITATION_PAIRS: [RegExp, RegExp][] = [
+  // Cold outreach that offers its own way out.
+  [
+    /\bnot (?:interested|for you|relevant)\b/i,
+    /\b(?:i|we) (?:won't|will not) (?:write|e-?mail|contact|message|reach out)(?: to)?(?: you)? again\b/i,
+  ],
+  // An investor looking for a company. A club looking for a software partner is
+  // a real lead, so the search counts only when the writer says they invest.
+  [
+    /\b(?:looking for|seeking) (?:one|an?) (?:software|saas|tech|technology) company to (?:partner with|back|acquire|invest in)\b/i,
+    /\b(?:family office|private equity|investment (?:firm|fund|group)|investors?)\b/i,
+  ],
+  // A freelancer or contractor asking for technical work. A service provider who
+  // wants to work with breeders is a real lead, hence the technical role.
+  [
+    /\b(?:work with (?:you|your team)|join (?:you|your team)|help (?:you|your team|breederhq)\b[^.?!]{0,60}) as an? (?:remote )?(?:freelance|contract)/i,
+    /\b(?:engineer|developer|programmer|full[- ]stack|QA)\b/i,
+  ],
+  // Selling reviews on software directories.
+  [
+    /\b(?:i|we) (?:do|write|sell|post|provide) (?:g2(?:\.com)?|capterra|trustpilot) reviews\b/i,
+    /\b(?:price|reputation|rankings?|traffic)\b/i,
+  ],
+  // Selling an AI assistant or sales bot.
+  [
+    /\b(?:ai (?:(?:sales|digital|virtual) )?(?:assistant|agent|receptionist|chatbot)|sales bot)\b/i,
+    /\b(?:i|we) help (?:businesses|companies|teams|firms) like yours\b/i,
+  ],
+];
+
+/** Phrases that are a pitch by themselves, and are specific to the sender's offer. */
+const SOLICITATION_APPROACH: RegExp[] = [
+  // Buying into software companies.
+  /\b(?:back|backing(?: of)?|invest(?:ing|ment)? in|acquire|acquiring) (?:(?:early[- ]stage|small|niche|vertical|b2b|founder[- ]led) )?(?:software|saas|tech|technology) (?:companies|businesses|startups)\b/i,
+  // A job application.
+  /\bmy (?:cv|resume|r\u00e9sum\u00e9) is (?:available|attached)\b/i,
+  // Selling videos to software companies.
+  /\b(?:i|we) (?:make|create|produce) (?:[a-z-]+ ){0,2}videos for (?:(?:software|saas|tech|b2b) (?:teams|companies|brands|businesses|startups)|(?:businesses|companies) like yours)\b/i,
+  // Selling contact lists.
+  /\b(?:i|we) (?:provide|offer|sell|supply)\b[^.?!]{0,40}\bb2b (?:contact (?:data|lists?|databases?)|e-?mail lists?|lead lists?)\b/i,
+  // Buying our data.
+  /\blicense (?:de-identified|anonymi[sz]ed) (?:business )?data\b/i,
+];
+
+/**
+ * True only for a clear approach to sell to, invest in or work for us: a
+ * conclusive phrase, a service category together with an offer of it, one of
+ * the pairs above, or the opener together with a call ask, and nothing
+ * breeder-related anywhere in the message. Everything else is false, so a real
+ * breeder is never labeled.
  */
 export function isLikelySolicitation(message?: string): boolean {
-  const text = (message || '').replace(/\s+/g, ' ').trim();
+  const text = (message || '')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!text) return false;
   if (BREEDER_TERMS.test(text)) return false;
   if (SOLICITATION_STRONG.some((re) => re.test(text))) return true;
+  if (SOLICITATION_APPROACH.some((re) => re.test(text))) return true;
+  if (SOLICITATION_PAIRS.some(([what, approach]) => what.test(text) && approach.test(text))) return true;
   if (SOLICITATION_SERVICE.test(text) && SOLICITATION_OFFER.test(text)) return true;
   return SOLICITATION_OPENER.test(text) && SOLICITATION_CALL_ASK.test(text);
 }
 
-/** A sender domain stays quiet for this long after a labeled post from it. */
+/** User agents in which an automation tool names itself. */
+const AUTOMATION_USER_AGENT = /HeadlessChrome|Lightpanda|Puppeteer|Playwright|PhantomJS/i;
+
+/** True only when the user agent names an automation tool; a missing or unusual one is not evidence. */
+export function isLikelyAutomated(userAgent?: string): boolean {
+  return AUTOMATION_USER_AGENT.test(userAgent || '');
+}
+
+/**
+ * The labels our team sees on a submission. The automation label follows the
+ * user agent alone and says nothing about who the sender is. A label never
+ * changes how a submission is saved or answered.
+ */
+function alertLabels(lead: EnrichedLead, solicitation: boolean): string[] {
+  const automated = isLikelyAutomated(lead.metadata?.userAgent);
+  return [
+    ...(solicitation ? ['Possible Solicitation'] : []),
+    ...(automated ? ['Likely Automated'] : []),
+  ];
+}
+
+/** A sender domain stays quiet for this long after a post labeled Possible Solicitation from it. */
 const SOLICITOR_DOMAIN_WINDOW_MS = 90 * 24 * 60 * 60 * 1_000;
 /** Hard cap on remembered domains. Enforced by oldest-first eviction. */
 const SOLICITOR_DOMAIN_MAX_KEYS = 500;
@@ -518,17 +597,19 @@ function slackEscape(value: string): string {
 }
 
 /**
- * The Slack request body. A possible solicitation keeps every field, so a
- * misread real lead is still fully readable, but drops the urgency styling and
- * the channel-wide mention so it does not alert anyone.
+ * The Slack request body. A labeled post (possible solicitation, likely
+ * automated) keeps every field, so a misread real lead is still fully readable,
+ * but drops the urgency styling and the channel-wide mention so it does not
+ * alert anyone.
  */
 export function buildSlackPayload(lead: EnrichedLead, solicitation: boolean): { text: string; blocks: any[] } {
+  const label = alertLabels(lead, solicitation).join(' / ');
   const blocks: any[] = [
     {
       type: 'header',
       text: {
         type: 'plain_text',
-        text: solicitation ? 'Possible Solicitation' : '🎯 New Lead Submitted!',
+        text: label || '🎯 New Lead Submitted!',
       },
     },
     {
@@ -614,8 +695,8 @@ export function buildSlackPayload(lead: EnrichedLead, solicitation: boolean): { 
 
   const identity = `Name: ${slackEscape(lead.name || 'Not provided')}\nEmail: ${slackEscape(lead.email)}`;
   return {
-    text: solicitation
-      ? `Possible Solicitation\n${identity}`
+    text: label
+      ? `${label}\n${identity}`
       : `<!here> 🚨 New Lead Submitted\n${identity}`,
     blocks,
   };
@@ -737,7 +818,8 @@ async function postToSlack(
     }
 
     if (duplicateKey) rememberSlackPost(duplicateKey, now);
-    // Only a labeled post teaches the domain; a free mail provider never does.
+    // Only a pitch read from the message teaches the domain, never an automated
+    // user agent; a free mail provider never does.
     if (solicitation) {
       const domain = companyDomain(lead.email);
       if (domain) rememberSolicitorDomain(domain, now);
@@ -923,8 +1005,10 @@ export function describeTour(tour: TourStatus | undefined, now: Date): string {
  * submission, absent when the platform did not send a valid one.
  */
 export function buildLeadAlertHtml(lead: EnrichedLead, tour: TourStatus | undefined, now: Date = new Date()): string {
+  const label = alertLabels(lead, isLikelySolicitation(lead.message)).join(' / ');
   return `
     <h2>🎯 New Lead from BreederHQ Website</h2>
+    ${label ? `<p><strong>${label}</strong></p>` : ''}
 
     <h3>Contact Information:</h3>
     <ul>
