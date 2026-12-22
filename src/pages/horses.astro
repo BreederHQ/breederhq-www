@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RelatedWorkflows from '../components/RelatedWorkflows.astro';
-import Screenshot from '../components/Screenshot.astro';
+import '../styles/horses.css';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -11,1343 +10,248 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    question: 'What coat colors can BreederHQ predict?',
-    answer: 'BreederHQ predicts outcomes for 14 horse color and pattern genes covering common phenotypes like Bay, Black, Chestnut, Palomino, Buckskin, Cremello/Perlino, Dun, Gray, Roan, Tobiano, Frame Overo, Sabino, Champagne, Silver, and Leopard Complex (Appaloosa). You can run simulations to see what 20 random foals might look like from any pairing.'
+    question: 'What does BreederHQ keep track of for my mares?',
+    answer: 'The whole season: follicle exams, breedings, pregnancy checks, care while she is in foal, foaling, and the foal at her side. Each mare has one record that your vet\'s findings and your barn\'s work both go onto. Follicle exams and palpations can also be recorded on your phone in the barn, even without a signal.'
   },
   {
-    question: 'What genetic health conditions does it screen for?',
-    answer: 'BreederHQ automatically flags dangerous genetic combinations for 15 inherited conditions: OLWS (Lethal White Overo Syndrome), HYPP, GBED, HERDA, MH, PSSM, PSSM1, WFFS, SCID, LFS, CA, OAAM, JEB, Hydrocephalus, and Friesian Dwarfism. The system warns you before you make a risky pairing.'
+    question: 'Does BreederHQ replace my veterinarian?',
+    answer: 'No. Your vet examines the mare and decides what happens next. BreederHQ keeps the record of what was found and what needs doing.'
+  },
+  {
+    question: 'Can my barn keep its own routine?',
+    answer: 'Yes. BreederHQ follows the way your vet and your barn already work, and one mare can be handled differently from the rest.'
+  },
+  {
+    question: 'Does it help with foaling watch and milk tests?',
+    answer: 'Yes. Foaling Watch keeps the mares who are close to foaling on one list, with the foaling signs and milk test results recorded at each check. It does not predict the hour she will foal, and it does not replace a foaling alarm.'
   },
   {
     question: 'Does it handle AI and embryo transfer?',
-    answer: 'Yes. Track natural cover, AI (fresh, cooled, or frozen), and embryo transfer with full details. Log semen shipment information including carrier, tracking number, arrival condition, and motility assessment. When you create a plan for a mare, you can mark it as an embryo transfer and record both the genetic dam and the recipient dam.'
+    answer: 'Yes. Record live cover and AI with cooled or frozen semen. For embryo transfer, keep donors and recipient mares together, with the genetic dam and the mare who carried the foal both on record.'
   },
   {
-    question: 'How does mare reproductive tracking work?',
-    answer: 'Track heat cycles with per-mare pattern predictions. Log follicle exams including size, ovary location, uterine edema, and ovulation detection. Anchor breeding plans to confirmed ovulation dates for accurate foaling predictions. View complete reproductive history with success rates. Follicle exams and palpations can also be recorded from the mobile app in the barn; entries made without a signal are saved on your phone and sync later.'
+    question: 'What coat colors can BreederHQ predict?',
+    answer: 'It shows the color genes a foal could inherit, based on both parents\' genetic results, for common horse colors and patterns such as black, chestnut, palomino, buckskin, dun, gray, roan, tobiano, frame overo and leopard complex. The more test results you have on file, the more it can show.'
   },
   {
-    question: 'What foaling milestones are tracked?',
-    answer: 'Auto-generated pregnancy milestones include: 15-day pregnancy check, 45-day heartbeat ultrasound, 90-day development check, 300-day monitoring begins, plus pre-foaling physical signs (udder development, wax, vulvar relaxation). Visual foaling countdown for each pregnant mare.'
+    question: 'What genetic health conditions does it cover?',
+    answer: 'You can record results for the conditions horse breeders commonly test for, including frame overo (lethal white, OLWS), HYPP, GBED, HERDA, MH, PSSM1, WFFS and SCID. Compare a mare and a stallion in the Genetics Lab, and it warns you when both parents\' results on file show the foal is at risk. It can only warn you about results that are on file.'
   },
   {
-    question: 'Can I track show results and racing records?',
-    answer: 'Yes. Track conformation shows, performance tests, and racing with full details including placements, points, major wins, prize money, track conditions, speed figures, and judge information. Build producing sire/dam records from offspring achievements.'
-  },
-  {
-    question: 'Can it manage stallion syndicate arrangements?',
-    answer: 'Yes. Track co-ownership with percentage splits, multiple owners per animal, and primary contact designation. Document ownership transfers with effective dates and maintain complete ownership history.'
+    question: 'Can I manage stallion bookings and semen inventory?',
+    answer: 'Yes. Take bookings and record deposits for each stallion, see how his season is going, and keep track of the semen and embryos you have in storage.'
   },
   {
     question: 'What registries are supported?',
-    answer: 'Track registrations from AQHA, Jockey Club, APHA, AHA, USEF, and other registries. Store registration numbers with verification status, attach registration papers, and import pedigree data where available.'
+    answer: 'You can record registrations from AQHA, the Jockey Club, APHA, AHA, USEF and other registries, and attach the papers. A horse with more than one owner can show each of them. BreederHQ keeps your records. It does not file paperwork with a registry for you.'
   },
   {
-    question: 'Does it help manage horse buyers?',
-    answer: 'Yes. Each horse has a Buyers & Placement tab where you see who is interested, move prospects through your sales pipeline, and complete the placement. Contracts, digital signatures, and a buyer portal for sharing documents support the sale.'
+    question: 'Does it help with horse buyers and contracts?',
+    answer: 'Yes. Keep each interested buyer with the horse, send contracts for e-signature and share documents with the buyer online. Stud service and semen agreements are included.'
   },
   {
-    question: 'Can I track stallion revenue?',
-    answer: 'Yes. The revenue dashboard shows total income, breeding counts, and average fee, with revenue, breeding count, and success rate for each stallion, plus recent payments. Stud service bookings move from inquiry through approval and deposit, with a cap on bookings for each availability window and a Coggins requirement you can set.'
-  },
-  {
-    question: 'Does it track frozen semen inventory?',
-    answer: 'Yes. BreederHQ tracks fresh, chilled, and frozen semen as inventory lots, and embryos too. Record quality metrics (concentration, motility, morphology), upload a CASA report and let AI read it into a draft you review, keep lots in storage facilities and tanks, get a dashboard warning when a stallion runs low, and keep a history of every lot event, whether doses were used, shipped, transferred between facilities, or discarded.'
-  },
-  {
-    question: 'How does medication and withdrawal tracking work?',
-    answer: 'Create a treatment course for any medication (Banamine, Bute, SMZs, Regumate, etc.) with dosage and frequency. Log each dose as it\'s administered. For competition horses, the withdrawal period countdown recalculates from the most recent dose, not the start date, so your clearance date is always accurate. Visual badges show red (active), amber (clearing soon), or green (cleared).'
+    question: 'Can I track show results, racing and medication?',
+    answer: 'Yes. Keep show and race results with each horse, and see what a mare\'s or stallion\'s offspring have earned. Log each dose of medication, so the whole course stays on the horse\'s record.'
   },
   {
     question: 'How do I get access?',
     answer: 'Right now you get BreederHQ through the Founders’ Program: apply on the pricing page, pick a time for a live intro call, and run your program on BreederHQ for 60 days while you share your feedback. We set up your program for you so your mares, stallions, foaling records, and registrations land correctly from the start. The Founders’ Program closes December 31, 2026.'
   }
 ];
-
-const featureCards = [
-  { id: 'genetics-lab', icon: '🧬', title: 'Genetics Lab', desc: '14 color genes, 15 health conditions' },
-  { id: 'mare-management', icon: '🐴', title: 'Mare Cycles', desc: 'Heat tracking, follicle exams, breeding records' },
-  { id: 'foaling', icon: '🍼', title: 'Foaling', desc: '11-month milestones, calendar, outcomes' },
-  { id: 'stallion-services', icon: '💰', title: 'Stallion Revenue', desc: 'Bookings, payments, performance metrics' },
-  { id: 'semen-inventory', icon: '🧪', title: 'Semen Inventory', desc: 'Dose tracking, storage, lot history' },
-  { id: 'competition', icon: '🏆', title: 'Competition', desc: 'Shows, racing, producing records' },
-  { id: 'buyer-management', icon: '👥', title: 'Buyer Management', desc: 'Interested buyers, sales pipeline, placement' },
-  { id: 'health-registry', icon: '📋', title: 'Health & Registry', desc: 'Vaccinations, Coggins, multi-registry' },
-  { id: 'medications', icon: '💊', title: 'Medications', desc: 'Treatment courses, withdrawal countdowns, stall cards' },
-  { id: 'bring-what-you-have', icon: '📥', title: 'Bring What You Already Have', desc: 'Import records with Scout, keep your own contract and application form', href: '/workflows/bring-what-you-have' }
-];
-
-const navItems = [
-  { id: 'genetics-lab', label: 'Genetics' },
-  { id: 'mare-management', label: 'Mare Cycles' },
-  { id: 'foaling', label: 'Foaling' },
-  { id: 'stallion-services', label: 'Stallion' },
-  { id: 'semen-inventory', label: 'Semen' },
-  { id: 'competition', label: 'Competition' },
-  { id: 'buyer-management', label: 'Buyers' },
-  { id: 'health-registry', label: 'Health' },
-  { id: 'medications', label: 'Meds' },
-  { id: 'faq', label: 'FAQ' },
-];
 ---
 
 <BaseLayout
   title="Horse Breeding Software | BreederHQ"
-  description="Horse breeding software with genetics lab, foaling management, and mare tracking. Predict coat colors, screen for OLWS/HYPP/HERDA, manage stud services."
+  description="Horse breeding software for follicle exams, breedings, pregnancy checks, foaling watch, foal heat and embryo transfer, all on one record for your barn."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  omitFeatureList
 >
   <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:shadow-lg focus:rounded">
     Skip to content
   </a>
 
-  <!-- Sticky Section Nav -->
-  <nav id="section-nav" class="section-nav hidden">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex gap-2 md:gap-4 overflow-x-auto">
-      {navItems.map(item => (
-        <a href={`#${item.id}`} class="nav-link" data-section={item.id}>
-          {item.label}
-        </a>
-      ))}
-    </div>
-  </nav>
+  <main id="main-content" class="hp">
 
-  <main id="main-content">
-    <nav class="breadcrumb py-4 px-4 bg-gray-50" aria-label="Breadcrumb">
-      <ol class="flex items-center space-x-2 max-w-4xl mx-auto text-sm">
-        <li><a href="/" class="text-[hsl(24,95%,53%)] hover:underline">Home</a></li>
-        <li class="text-gray-400">›</li>
-        <li><a href="/#for-breeders" class="text-[hsl(24,95%,53%)] hover:underline">For Breeders</a></li>
-        <li class="text-gray-400">›</li>
-        <li aria-current="page" class="text-gray-600">Horse Breeding</li>
-      </ol>
-    </nav>
+    <section id="hero" class="hero">
+      <div class="in">
+        <nav aria-label="Breadcrumb"><ol class="crumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li><a href="/#for-breeders">For Breeders</a></li><li aria-hidden="true">›</li><li aria-current="page">Horse Breeding</li></ol></nav>
+        <div class="hgrid">
+          <div>
+            <h1>Horse Breeding Software for <em>the Way Your Barn Runs</em></h1>
+            <p class="lead">The vet's morning round. The breeding that afternoon. The mare waxing at 2 AM. BreederHQ keeps your whole season in one place, so everyone in the barn works from the same record.</p>
+            <div class="cta"><a class="b1" href="/pricing#apply">Apply Now <span aria-hidden="true">→</span></a><a class="b2" href="https://demo.breederhq.com/?utm_source=www&utm_medium=horses_hero&utm_campaign=demo" data-demo-cta="horses_hero"><i aria-hidden="true"></i>Try The Live Demo</a></div>
+          </div>
+          <figure class="shot"><img src="/images/horses-mares-overview.webp" width="1276" height="584" alt="The Mares page in BreederHQ, with counts of the farm's mares at each point in the season." fetchpriority="high" /></figure>
+        </div>
+      </div>
+    </section>
 
-    <!-- Section 1: Hero -->
-    <section id="hero" class="py-20 px-4">
-      <div class="max-w-4xl mx-auto">
-        <h1 class="text-5xl font-bold mb-6">Horse Breeding Software for Serious Equine Programs</h1>
+    <section class="season" id="season-story">
+      <div class="in">
+        <div class="mid"><h2>One Season in Your Barn</h2>
+          <p>Good farms lose track of things for ordinary reasons: a long day, a new helper, a note left in the truck. Here is where it happens, and what changes with BreederHQ.</p></div>
+        <div class="arc">
+          <svg viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 112 Q 400 -96 800 112" fill="none" stroke="#5F8EF0" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <ol aria-label="The season on this page">
+            <li><a href="#mare-management">Morning</a></li>
+            <li><a href="#breeding">That Afternoon</a></li>
+            <li><a href="#pregnancy-checks">Two Weeks On</a></li>
+            <li><a href="#in-foal">Eleven Months</a></li>
+            <li class="moon"><a href="#foaling">2 AM</a></li>
+            <li><a href="#foal-at-side">The Week After</a></li>
+            <li><a href="#recipients">Flush Day</a></li>
+            <li><a href="#season">Season's End</a></li>
+          </ol>
+        </div>
+        <div class="four">
+          <article id="mare-management"><div class="when">Morning</div>
+            <h3>Which Mares Does the Vet Need to See?</h3>
+            <p class="was">The list is on the whiteboard, last week's scans are in a notebook, and two mares changed stalls overnight.</p>
+            <p class="now"><b>With BreederHQ</b>The morning's list is ready before the vet pulls in. Follicle exams go straight onto each mare's record, with her whole season there to look back on.</p></article>
+          <article id="breeding"><div class="when">That Afternoon</div>
+            <h3>The Vet Said Breed Her. Who Heard?</h3>
+            <p class="was">The one person who was told is at the other barn, and the semen is on the counter.</p>
+            <p class="now"><b>With BreederHQ</b>The vet's call goes into BreederHQ right at the exam, and your whole crew can see it, even at the other barn. The breeding goes on her record with her stallion, whether it was live cover, cooled or frozen semen.</p></article>
+          <article id="pregnancy-checks"><div class="when">Two Weeks On</div>
+            <h3>Did Anyone Plan Her Pregnancy Check?</h3>
+            <p class="was">A check that slips can mean twins found late, or an open mare who loses another cycle.</p>
+            <p class="now"><b>With BreederHQ</b>Mares who were bred are listed for their first pregnancy check, on the day your farm uses. If she is open, you decide what comes next and she is back in the season's work.</p></article>
+          <article id="in-foal"><div class="when">Eleven Months</div>
+            <h3>That Is a Long Time to Remember</h3>
+            <p class="was">Vaccines, daily medication and due dates sit in three places, and the person who knew it all is off this week.</p>
+            <p class="now"><b>With BreederHQ</b>Every mare in foal has her due date and her next care in one place, so whoever is on that day can see what she needs.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
-          <h2 class="text-xl font-bold mb-3">Quick Summary</h2>
-          <p class="text-gray-700 leading-relaxed">
-            Horse breeding software with advanced genetics: predict foal colors across 14 genes (Bay, Palomino, Buckskin, Tobiano, Overo, and more), screen for 15 health conditions (OLWS, HYPP, HERDA, GBED), track mare reproductive cycles with follicle exams and ovulation confirmation, manage 11-month pregnancies with milestone checklists, coordinate stallion services with revenue tracking, manage semen and embryo inventory with dose-level tracking and a history of every lot event, and keep interested buyers and placements organized on each horse's record.
-          </p>
-        </aside>
+    <section class="night" id="foaling">
+      <div class="in">
+        <div class="clock" aria-hidden="true">2 AM</div>
+        <div class="ntx">
+          <h2>Which Mare Do You Check First?</h2>
+          <p class="was">It is cold, several mares are close, and nobody is sure what the last person saw.</p>
+          <p class="now"><b>With BreederHQ</b>Foaling Watch keeps the mares who are close on one list. Foaling signs and milk tests are recorded at each check, so the next person through the barn can see how she has changed.</p>
+          <p class="note">It does not predict the hour she will foal or replace your foaling alarm. It shows whoever is up tonight where things stand.</p>
+        </div>
+      </div>
+    </section>
 
-        <!-- Feature Overview Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-          {featureCards.map(card => (
-            <a href={card.href ?? `#${card.id}`} class="feature-card group">
-              <div class="text-3xl mb-2">{card.icon}</div>
-              <h3 class="font-bold text-lg group-hover:text-[hsl(24,95%,53%)] transition-colors">{card.title}</h3>
-              <p class="text-sm text-gray-600">{card.desc}</p>
-            </a>
+    <section class="after">
+      <div class="in three">
+        <article id="foal-at-side"><div class="when">The Week After</div>
+          <h3>The Foal Is Here. So Is Foal Heat.</h3>
+          <p class="was">Everyone is watching the foal, and the mare's foal heat comes and goes.</p>
+          <p class="now"><b>With BreederHQ</b>Mare and foal stay together on the record, and you can see which mares are in the foal heat window while there is still time to decide.</p></article>
+        <article id="recipients"><div class="when">Flush Day</div>
+          <h3>Is There a Recipient Ready?</h3>
+          <p class="was">An embryo will not wait while you call around to ask which mares are ready.</p>
+          <p class="now"><b>With BreederHQ</b>See your recipient mares beside their donors and know which ones fit. The foal's record keeps both its genetic dam and the mare who carried it.</p></article>
+        <article id="season"><div class="when">Season's End</div>
+          <h3>How Did the Season Really Go?</h3>
+          <p class="was">The answer is in a notebook, a stack of vet bills and somebody's memory.</p>
+          <p class="now"><b>With BreederHQ</b>The work you recorded all season adds up to your season results. There is no second spreadsheet to keep.</p></article>
+      </div>
+    </section>
+
+    <section class="band" id="your-vet">
+      <div class="in">
+        <div class="vet">
+          <h2>Your Vet Makes the Call. Breeder<span class="hq">HQ</span> Keeps the Record.</h2>
+          <div><p>BreederHQ does not replace your veterinarian or read a scan for you. It records what the vet found and what the vet wants done next, and the vet's next check date comes before your barn's usual routine.</p>
+            <p>It also works to your barn's own routine, for the whole barn or for one mare.</p>
+            <p>When a vet needs to see a horse's history, share it with a private link. The vet does not need an account. <a class="t" href="/workflows/vet-view">See Vet View →</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dk" id="more">
+      <div class="in">
+        <div class="top"><h2>The Rest of Your Horse Business</h2>
+          <p>Mares are one part of BreederHQ. The rest works from the same horse records.</p></div>
+        <div class="list">
+          <div id="genetics-lab"><h3>Genetics and Pairings</h3><p>See the color genes a foal could inherit, and get a warning when the results on file show a pairing puts the foal at risk.</p><a class="t" href="/workflows/breeding-intelligence">See Breeding Intelligence →</a></div>
+          <div id="stallion-services"><h3>Stallion Services</h3><p>Take bookings, record deposits, and see how each stallion's season is going.</p><a class="t" href="/workflows/stallion-services">See Stallion Services →</a></div>
+          <div id="semen-inventory"><h3>Semen and Embryos</h3><p>Know what you have in storage and where it is, and keep track of where doses go.</p><a class="t" href="/workflows/semen-inventory">See Semen Inventory →</a></div>
+          <div id="buyer-management"><h3>Buyers and Contracts</h3><p>Keep each buyer with the horse they asked about, send contracts for e-signature and share papers online.</p><a class="t" href="/workflows/contracts-and-e-signatures">See Contracts →</a><a class="t" href="/workflows/client-portal">See the Client Portal →</a></div>
+          <div id="health-registry"><h3>Health and Registration</h3><p>Vaccinations, Coggins, vet exams and registration papers stay with each horse.</p><a class="t" href="/workflows/genetics-and-health-testing">See Health Testing →</a></div>
+          <div id="medications"><h3>Medication</h3><p>Log each dose, so the whole course stays on the horse's record.</p><a class="t" href="/workflows/medication-tracking">See Medication Tracking →</a></div>
+          <div id="competition"><h3>Shows and Racing</h3><p>Keep results and winnings, and see what a mare's or stallion's offspring have earned.</p><a class="t" href="/workflows/titles-competitions">See Titles and Competitions →</a></div>
+          <div id="marketplace"><h3>Marketplace Listings</h3><p>List horses for sale and stud services from the records you already keep.</p><a class="t" href="https://marketplace.breederhq.com/animals">Browse Listed Horses →</a></div>
+          <div id="bring-your-records"><h3>Bring What You Already Have</h3><p>Bring in your spreadsheets and papers, and keep your own contract and application form.</p><a class="t" href="/workflows/bring-what-you-have">See How Importing Works →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="fit">
+      <div class="in fit">
+        <div><h2>Breeder<span class="hq">HQ</span> Is Built for You If You</h2><ul class="l">
+          <li>Have several mares in checks at the same time</li>
+          <li>Work with a repro vet, on the farm or at the clinic</li>
+          <li>Breed with shipped or frozen semen, or do embryo transfer</li>
+          <li>Have more than one person doing checks and foaling watch</li>
+          <li>Stand a stallion, or sell the foals you raise</li>
+        </ul></div>
+        <div class="no"><h2>It Probably Isn't for You If You</h2><ul class="l">
+          <li>Have one mare and breed her now and then</li>
+          <li>Have a system that already does what you need</li>
+          <li>Are not breeding mares most years</li>
+        </ul><p>If a simpler system works for you, use it.</p></div>
+      </div>
+    </section>
+
+    <section class="go">
+      <div class="in">
+        <h2>Put Your Barn on Breeder<span class="hq">HQ</span></h2>
+        <p>Apply to run your own mares on it, or open the live demo and look around first.</p>
+        <div class="cta"><a class="b1" href="/pricing#apply">Apply Now <span aria-hidden="true">→</span></a><a class="b2" href="https://demo.breederhq.com/?utm_source=www&utm_medium=horses_cta&utm_campaign=demo" data-demo-cta="horses_cta"><i aria-hidden="true"></i>Try The Live Demo</a></div>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="in"><div class="faq">
+        <h2>Questions Horse Breeders Ask</h2>
+        <div>
+          {faqs.map((faq, i) => (
+            <details open={i === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>
           ))}
         </div>
+      </div></div>
+    </section>
 
-        <p class="text-xl text-gray-700 leading-relaxed mt-12 mb-4">
-          Horse breeding operates on different timescales than small animals. Eleven-month gestation. Seasonal cycling. Higher stakes per breeding. Complex ownership arrangements. Sophisticated genetics. High-value sales requiring professional buyer management.
-        </p>
-        <p class="text-xl text-gray-700 leading-relaxed">
-          Generic breeding software doesn't account for any of this. BreederHQ was built specifically for how equine breeding actually works.
-        </p>
-
-        <div class="mt-12">
-          <Screenshot
-            id="horse-platform-dashboard"
-            alt="BreederHQ horse breeder dashboard with Mare Status Overview, Foals YTD, and Season Bookings"
-          />
-          <p class="text-sm text-gray-500 mt-3 text-center italic">
-            The horse-specific dashboard surfaces what equine breeders actually need: mare status (overdue, imminent, due, pregnant), foals YTD, and stallion booking activity.
-          </p>
-        </div>
-
-        <div class="mt-16">
-          <Screenshot
-            id="horse-breeding-plan-journey"
-            alt="Horse breeding plan journey showing the phase pipeline from planning through foaling, weaning, and placement"
-            frame="native"
-          />
-          <p class="text-sm text-gray-500 mt-3 text-center italic">
-            Every plan walks the same intentional path: Planning → Cycle → Breeding → Birth → Weaned → Placed → Complete, with horse-specific milestones like the Birth Checklist tab.
-          </p>
-        </div>
-
-        <div class="mt-16">
-          <Screenshot
-            id="horse-animal-detail"
-            alt="Horse profile detail in BreederHQ showing Quarter Horse breeding status, identification, tags, and ownership"
-            frame="native"
-          />
-          <p class="text-sm text-gray-500 mt-3 text-center italic">
-            Every horse gets a complete profile: overview, health, genetics, lineage, documents, media, and titles, connected to the breeding program.
-          </p>
-        </div>
-
-        <div class="mt-16">
-          <Screenshot
-            id="horse-animal-pedigree"
-            alt="Three-generation Quarter Horse pedigree in BreederHQ with sire and dam linked to grandparents"
-            frame="native"
-          />
-          <p class="text-sm text-gray-500 mt-3 text-center italic">
-            Pedigree the way equine programs need it: three generations, sire/dam clearly marked, every ancestor's profile one click away.
-          </p>
-        </div>
-
-        <div class="mt-16">
-          <Screenshot
-            id="horse-animal-titles"
-            alt="Horse titles tab showing AQHA World Champion, Superior Halter, and Register of Merit achievements"
-            frame="native"
-          />
-          <p class="text-sm text-gray-500 mt-3 text-center italic">
-            Show records, ROMs, World Champion titles, categorized by Conformation and Performance, verified, and shared with buyers automatically.
-          </p>
+    <section class="band dk">
+      <div class="in">
+        <aside class="sum" role="complementary" aria-label="Page summary">
+          <h2>Quick Summary</h2>
+          <p>BreederHQ is horse breeding software for farms with mares in work, from a few broodmares to a full-service barn. It covers follicle exams, breedings, pregnancy checks, care for mares in foal, foaling watch and milk tests, foal heat, embryo transfer and recipient mares, and season results. Genetics, stallion bookings, semen and embryo inventory, buyers and contracts are part of the same platform.</p>
+        </aside>
+        <h2 class="lh">Learn More</h2>
+        <div class="learn">
+          <div><h3>Horse Breeding Workflows</h3><ul>
+            <li><a href="/workflows/mare-reproductive-tracking">Mare Reproductive Tracking</a></li>
+            <li><a href="/workflows/foaling-management">Foaling Management</a></li>
+            <li><a href="/workflows/stallion-services">Stallion Services</a></li>
+            <li><a href="/workflows/semen-inventory">Semen Inventory</a></li>
+            <li><a href="/workflows/breeding-plans">Breeding Plans</a></li>
+            <li><a href="/workflows/breeding-intelligence">Breeding Intelligence</a></li>
+            <li><a href="/litter-management">From Birth to Placement</a></li></ul></div>
+          <div><h3>Guides and Free Tools</h3><ul>
+            <li><a href="/tools/breeding-planner">Free Breeding Planner</a></li>
+            <li><a href="/tools/coefficient-of-inbreeding-calculator">Free Inbreeding (COI) Calculator</a></li>
+            <li><a href="/compare/best-horse-breeding-software">How to Choose Horse Breeding Software</a></li>
+            <li><a href="/compare/breederhq-vs-spreadsheets">BreederHQ and Spreadsheets Compared</a></li>
+            <li><a href="/horse-breeding-software">Horse Breeding Software for Working Farms</a></li>
+            <li><a href="/mobile">BreederHQ on Your Phone</a></li></ul></div>
+          <div><h3>On the Marketplace</h3><ul>
+            <li><a href="https://marketplace.breederhq.com/breeders">Browse Horse Breeders</a></li>
+            <li><a href="https://marketplace.breederhq.com/animals">Browse Foals, Broodmares and Stallions</a></li>
+            <li><a href="/services/farriers">Find a Farrier</a></li>
+            <li><a href="/services/equine-boarding">Find Equine Boarding</a></li>
+            <li><a href="/trust">How Trust Works on the Marketplace</a></li></ul></div>
         </div>
       </div>
     </section>
 
-    <!-- Accordion Feature Sections -->
-    <section class="py-12 px-4 bg-gray-50">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold mb-8 text-center">Everything You Need for Equine Breeding</h2>
-
-        <div class="accordion-container space-y-4">
-
-          <!-- Genetics Lab -->
-          <details id="genetics-lab" class="accordion-item" open>
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">🧬</span>
-                <div>
-                  <h3 class="text-xl font-bold">Genetics Lab</h3>
-                  <p class="text-sm text-gray-600">14 color genes • 15 health conditions • COI calculation • Best match finder</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Stop guessing what colors your foals will be. Stop worrying about dangerous genetic combinations. BreederHQ's Genetics Lab gives you data-driven breeding decisions.
-              </p>
-
-              <div class="space-y-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-6">
-                  <h4 class="text-xl font-bold mb-4">Coat Color Predictions</h4>
-                  <p class="text-gray-700 leading-relaxed mb-4">
-                    See what colors your foals could be before breeding. BreederHQ predicts outcomes across 14 horse color and pattern genes:
-                  </p>
-                  <div class="grid md:grid-cols-2 gap-4 text-gray-700">
-                    <ul class="space-y-2">
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Bay, Black, Chestnut (Extension/Agouti)</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Palomino, Buckskin, Cremello (Cream)</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Dun, Red Dun, Grullo</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Gray (progressive graying)</span></li>
-                    </ul>
-                    <ul class="space-y-2">
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Roan (true roan pattern)</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Tobiano, Frame Overo, Sabino (Paint patterns)</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Champagne, Silver Dapple</span></li>
-                      <li class="flex items-start"><span class="mr-3">•</span><span>Leopard Complex (Appaloosa)</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="bg-red-50 border border-red-200 rounded-lg p-6">
-                  <h4 class="text-xl font-bold mb-4 text-red-800">Health Risk Assessment</h4>
-                  <p class="text-gray-700 leading-relaxed mb-4">
-                    Automatically flags dangerous genetic combinations. BreederHQ screens for 15 inherited conditions:
-                  </p>
-                  <div class="grid md:grid-cols-2 gap-4 text-gray-700">
-                    <ul class="space-y-2">
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>OLWS</strong>: Lethal White Overo Syndrome</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>HYPP</strong>: Hyperkalemic Periodic Paralysis</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>HERDA</strong>: Hereditary Equine Regional Dermal Asthenia</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>GBED</strong>: Glycogen Branching Enzyme Deficiency</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>PSSM</strong>: Polysaccharide Storage Myopathy</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>PSSM1</strong>: Polysaccharide Storage Myopathy Type 1</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>MH</strong>: Malignant Hyperthermia</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>SCID</strong>: Severe Combined Immunodeficiency</span></li>
-                    </ul>
-                    <ul class="space-y-2">
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>WFFS</strong>: Warmblood Fragile Foal Syndrome</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>LFS</strong>: Lavender Foal Syndrome</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>CA</strong>: Cerebellar Abiotrophy</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>OAAM</strong>: Occipitoatlantoaxial Malformation</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>JEB</strong>: Junctional Epidermolysis Bullosa</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>Hydro</strong>: Friesian Hydrocephalus</span></li>
-                      <li class="flex items-start"><span class="mr-3 text-red-600">⚠</span><span><strong>FrDwarf</strong>: Friesian Dwarfism</span></li>
-                    </ul>
-                  </div>
-                  <p class="text-gray-700 mt-4 italic">
-                    The system warns you before you make a carrier-to-carrier breeding that could produce affected foals.
-                  </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-4">
-                  <div class="bg-white border border-gray-200 rounded-lg p-5">
-                    <h4 class="text-lg font-bold mb-2">Inbreeding Coefficient (COI)</h4>
-                    <p class="text-gray-700 text-sm">Analyzes up to 10 generations of pedigree to calculate inbreeding risk. Color-coded risk levels help you make informed decisions.</p>
-                  </div>
-                  <div class="bg-white border border-gray-200 rounded-lg p-5">
-                    <h4 class="text-lg font-bold mb-2">Punnett Square Visualization</h4>
-                    <p class="text-gray-700 text-sm">See visual inheritance grids showing exactly how genes combine for each trait.</p>
-                  </div>
-                  <div class="bg-white border border-gray-200 rounded-lg p-5">
-                    <h4 class="text-lg font-bold mb-2">Offspring Simulator</h4>
-                    <p class="text-gray-700 text-sm">Run Monte Carlo simulations to see what 20 random foals might look like from any pairing.</p>
-                  </div>
-                  <div class="bg-white border border-gray-200 rounded-lg p-5">
-                    <h4 class="text-lg font-bold mb-2">Best Match Finder</h4>
-                    <p class="text-gray-700 text-sm">Automatically ranks all your stallions or mares to find the optimal breeding match.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Mare Reproductive Management -->
-          <details id="mare-management" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">🐴</span>
-                <div>
-                  <h3 class="text-xl font-bold">Mare Reproductive Management</h3>
-                  <p class="text-sm text-gray-600">Heat cycles • Follicle exams • Breeding records • Reproductive history</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Seasonal cycling. Individual mare patterns. Optimal breeding windows. BreederHQ tracks it all so you don't miss the right moment.
-              </p>
-
-              <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Heat Cycle Tracking</h4>
-                  <p class="text-gray-700">Record cycle dates and predict upcoming heats based on your mare's individual patterns-not just textbook averages.</p>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Follicle Exam Recording</h4>
-                  <p class="text-gray-700 mb-2">Log ultrasound results with complete detail:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Follicle size progression</li>
-                    <li>• Ovary location (left/right)</li>
-                    <li>• Uterine edema scoring</li>
-                    <li>• Ovulation detection and confirmation</li>
-                  </ul>
-                  <p class="text-gray-700 text-sm mt-2">Record follicle exams and palpations from the mobile app in the barn. Entries made without a signal are saved on your phone and sync later.</p>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Breeding Documentation</h4>
-                  <p class="text-gray-700 mb-2">Track every breeding attempt. For AI shipments:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Carrier and tracking number</li>
-                    <li>• Arrival condition</li>
-                    <li>• Motility assessment</li>
-                    <li>• Insemination timing relative to ovulation</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Embryo Transfer</h4>
-                  <p class="text-gray-700">Mark a breeding plan as an embryo transfer when you create it, and record both the genetic dam and the recipient dam on the plan.</p>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Reproductive History</h4>
-                  <p class="text-gray-700">Complete breeding and foaling history with statistics on conception rates, breeding-to-pregnancy timing, and complication history.</p>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Foaling Management -->
-          <details id="foaling" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">🍼</span>
-                <div>
-                  <h3 class="text-xl font-bold">Foaling Management</h3>
-                  <p class="text-sm text-gray-600">Auto-generated milestones • Pregnancy calendar • Countdown timer • Outcome recording</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Eleven months is a long time. A lot can go wrong-or right-between breeding and birth. BreederHQ guides you through pregnancy with milestone tracking so nothing falls through the cracks.
-              </p>
-
-              <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-                <h4 class="text-xl font-bold mb-4">Auto-Generated Pregnancy Milestones</h4>
-                <div class="space-y-4">
-                  <div class="flex items-start">
-                    <div class="bg-[hsl(24,95%,53%)] text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0 text-sm">15</div>
-                    <div>
-                      <p class="font-bold">Day 15: Pregnancy Check</p>
-                      <p class="text-gray-600 text-sm">First ultrasound to confirm pregnancy and check for twins</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start">
-                    <div class="bg-[hsl(24,95%,53%)] text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0 text-sm">45</div>
-                    <div>
-                      <p class="font-bold">Day 45: Heartbeat Confirmation</p>
-                      <p class="text-gray-600 text-sm">Ultrasound to confirm fetal heartbeat and viability</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start">
-                    <div class="bg-[hsl(24,95%,53%)] text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0 text-sm">90</div>
-                    <div>
-                      <p class="font-bold">Day 90: Development Check</p>
-                      <p class="text-gray-600 text-sm">Confirm normal fetal development</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start">
-                    <div class="bg-[hsl(24,95%,53%)] text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0 text-sm">300</div>
-                    <div>
-                      <p class="font-bold">Day 300: Monitoring Begins</p>
-                      <p class="text-gray-600 text-sm">Increased observation period; prepare foaling area</p>
-                    </div>
-                  </div>
-                  <div class="flex items-start">
-                    <div class="bg-[hsl(24,95%,53%)] text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0 text-lg">⚡</div>
-                    <div>
-                      <p class="font-bold">Pre-Foaling Signs Checklist</p>
-                      <p class="text-gray-600 text-sm">Udder development, waxing, vulvar relaxation, behavior changes</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid md:grid-cols-2 gap-4">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Foaling Calendar</h4>
-                  <p class="text-gray-700 text-sm">Visual calendar showing expected and actual birth dates across your entire program.</p>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Foaling Countdown</h4>
-                  <p class="text-gray-700 text-sm">Days-until-foaling countdown for each pregnant mare.</p>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Outcome Recording</h4>
-                  <p class="text-gray-700 text-sm">Document delivery details, complications, vet calls, placenta passage timing.</p>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Pre-Foaling Alerts</h4>
-                  <p class="text-gray-700 text-sm">Record a foaling check on a mare, including udder development, and review her check history as her date approaches.</p>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Mare Status Board</h4>
-                  <p class="text-gray-700 text-sm">See where every mare in your program stands on one page, and export the list to CSV.</p>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Foal Heat Tracking</h4>
-                  <p class="text-gray-700 text-sm">A watch list of this season's foaled mares shows who is waiting, who is in the foal heat window (days 5 to 12 after foaling), and who has passed it.</p>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Stallion Services -->
-          <details id="stallion-services" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">💰</span>
-                <div>
-                  <h3 class="text-xl font-bold">Stallion Services & Revenue</h3>
-                  <p class="text-sm text-gray-600">Revenue dashboard • Booking management • Financial tracking • Performance metrics</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Whether you're standing your own stallion or managing a breeding operation, BreederHQ tracks the business side of stallion services.
-              </p>
-
-              <div class="grid md:grid-cols-2 gap-4">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Revenue Dashboard</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Total revenue per stallion</li>
-                    <li>• Breeding counts and success rate</li>
-                    <li>• Average stud fee</li>
-                    <li>• Recent payments</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Booking Management</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Bookings from Inquiry through Approved, Deposit Paid, and Completed</li>
-                    <li>• A cap on bookings for each availability window</li>
-                    <li>• Requirements checklist per booking, including Coggins</li>
-                    <li>• Stud Service and Semen/AI Agreement contract templates</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Financial Tracking</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Stud fee and deposit tracking</li>
-                    <li>• Breeding guarantees (Live Foal, Stands & Nurses, etc.)</li>
-                    <li>• Payment status per breeding</li>
-                    <li>• Recent payments dashboard</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Performance Metrics</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Conception rate per stallion</li>
-                    <li>• Breeding success rates</li>
-                    <li>• Offspring tracking</li>
-                    <li>• Producing record statistics</li>
-                    <li>• Dashboard tiles for the stallion breeding calendar, Foals YTD, and Season Bookings</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Semen Inventory -->
-          <details id="semen-inventory" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">🧪</span>
-                <div>
-                  <h3 class="text-xl font-bold">Semen Inventory Management</h3>
-                  <p class="text-sm text-gray-600">Dose tracking • Storage management • Lot history • Low-stock alerts</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Frozen semen is a valuable asset. Know exactly what you have and where it is. BreederHQ tracks fresh, chilled, and frozen semen at the dose level, keeps a history of every lot event, and handles embryo lots the same way.
-              </p>
-
-              <div class="grid md:grid-cols-2 gap-6 mb-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Collection Recording</h4>
-                  <p class="text-gray-700 mb-2">Log every collection with complete details:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Collection method (AV, manual, electroejaculation)</li>
-                    <li>• Date and facility</li>
-                    <li>• Quality assessment at collection</li>
-                    <li>• Processing notes</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Quality Tracking</h4>
-                  <p class="text-gray-700 mb-2">Record detailed quality metrics:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Concentration per batch</li>
-                    <li>• Motility percentage</li>
-                    <li>• Morphology assessment</li>
-                    <li>• Visual grades (Excellent, Good, Fair, Poor)</li>
-                    <li>• Upload a CASA report (PDF or photo) and AI reads it into a draft you review before saving</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Storage Management</h4>
-                  <p class="text-gray-700 mb-2">Track exactly where inventory is stored:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Storage type (Fresh, Chilled, Frozen)</li>
-                    <li>• Storage facilities, accounts, and tanks</li>
-                    <li>• Facility tracking for shipped semen</li>
-                    <li>• Transfer history between locations</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Dose-Level Tracking</h4>
-                  <p class="text-gray-700 mb-2">Know your inventory at all times:</p>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Available doses per batch</li>
-                    <li>• Automatic depletion as semen is used</li>
-                    <li>• Batch-specific quality history</li>
-                    <li>• Per-stallion inventory totals</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 mb-6">
-                <h4 class="text-xl font-bold mb-4 text-amber-800">Low Inventory Alerts</h4>
-                <div>
-                  <div>
-                    <p class="text-gray-700 mb-2"><strong>Low inventory warnings:</strong></p>
-                    <ul class="text-sm text-gray-600 space-y-1">
-                      <li>• Stallions needing collection</li>
-                      <li>• Threshold-based alerts</li>
-                      <li>• Plan collections before you run out</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-white border-l-4 border-[hsl(24,95%,53%)] p-5 rounded">
-                <h4 class="text-lg font-bold mb-3">Chain of Custody & Dispensing</h4>
-                <p class="text-gray-700 mb-3">A recorded history for every lot:</p>
-                <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-600">
-                  <ul class="space-y-1">
-                    <li>• <strong>Used</strong> - Doses drawn from the lot</li>
-                    <li>• <strong>Shipped</strong> - Doses sent out</li>
-                    <li>• <strong>Transferred</strong> - Moved between locations</li>
-                  </ul>
-                  <ul class="space-y-1">
-                    <li>• <strong>Disposed</strong> - Discarded doses</li>
-                    <li>• <strong>Lost</strong> - Doses that cannot be found</li>
-                    <li>• <strong>Adjusted</strong> - Count corrections</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Competition & Racing -->
-          <details id="competition" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">🏆</span>
-                <div>
-                  <h3 class="text-xl font-bold">Competition & Racing Records</h3>
-                  <p class="text-sm text-gray-600">Shows • Performance tests • Racing • Producing records</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Show ring. Race track. Performance arena. BreederHQ tracks achievements wherever your horses compete.
-              </p>
-
-              <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Competition Types</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Conformation shows</li>
-                    <li>• Performance tests</li>
-                    <li>• Racing (flat, harness, steeplechase)</li>
-                    <li>• Field trials</li>
-                    <li>• Breed specialties</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Result Recording</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Placements and points</li>
-                    <li>• Major wins and championships</li>
-                    <li>• Qualifying scores</li>
-                    <li>• Judge information</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Racing-Specific Data</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Prize money and purses</li>
-                    <li>• Finish times</li>
-                    <li>• Track and distance</li>
-                    <li>• Track conditions and speed figures</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Producing Records</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Offspring achievement tracking</li>
-                    <li>• Champion/titled offspring counts</li>
-                    <li>• Earnings summaries</li>
-                    <li>• Build producing sire/dam records</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Buyer Management -->
-          <details id="buyer-management" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">👥</span>
-                <div>
-                  <h3 class="text-xl font-bold">Professional Buyer Management</h3>
-                  <p class="text-sm text-gray-600">Interested buyers • Sales pipeline • Placement</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                Horse sales are high-value transactions. Managing buyers professionally isn't optional-it's expected. BreederHQ keeps your buyers on the horse they are interested in, so the sale stays organized from first inquiry to placement.
-              </p>
-
-              <div class="grid md:grid-cols-2 gap-4 mb-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Buyers & Placement</h4>
-                  <p class="text-gray-700 text-sm">Open a horse and use its Buyers & Placement tab to see who is interested and complete the placement.</p>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Sales Pipeline</h4>
-                  <p class="text-gray-700 text-sm">Advance prospects through your sales pipeline, from first inquiry to a completed placement.</p>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-2">Contracts & Buyer Portal</h4>
-                  <p class="text-gray-700 text-sm">Send contracts for digital signature and share documents with buyers through the portal.</p>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Health & Registry + Marketplace (Combined) -->
-          <details id="health-registry" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">📋</span>
-                <div>
-                  <h3 class="text-xl font-bold">Health, Registry & Marketplace</h3>
-                  <p class="text-sm text-gray-600">Vaccinations • Coggins • Medications • Multi-registry • Sales listings • Stud services</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Health & Veterinary Records</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Vaccination tracking (Core + Non-Core protocols)</li>
-                    <li>• Automatic status: Current, Due Soon, Expired</li>
-                    <li>• Coggins and health certificates</li>
-                    <li>• <a href="/workflows/medication-tracking" class="text-[hsl(24,95%,53%)] hover:underline">Medication tracking</a> with withdrawal countdowns</li>
-                    <li>• Veterinary exam logging</li>
-                    <li>• Weight and body condition scoring</li>
-                    <li>• Dental records</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Registry & Documentation</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Multi-registry tracking (AQHA, Jockey Club, APHA, AHA, USEF)</li>
-                    <li>• Registration verification status</li>
-                    <li>• Document storage and organization</li>
-                    <li>• Buyer portal document sharing</li>
-                  </ul>
-                </div>
-
-                <div id="marketplace" class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Contracts & Ownership</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Contract templates with merge fields, including Stud Service and Semen/AI Agreement</li>
-                    <li>• Digital signatures</li>
-                    <li>• Multi-owner/syndicate tracking</li>
-                    <li>• Ownership transfer history</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Marketplace Listings</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Stallion stud service listings</li>
-                    <li>• Horses for sale</li>
-                    <li>• Lease and guardian arrangements</li>
-                    <li>• Inquiry management</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Medication Tracking -->
-          <details id="medications" class="accordion-item">
-            <summary class="accordion-header">
-              <div class="flex items-center gap-4">
-                <span class="text-3xl">💊</span>
-                <div>
-                  <h3 class="text-xl font-bold">Medication Tracking</h3>
-                  <p class="text-sm text-gray-600">Treatment courses • Withdrawal countdowns • Stall cards • Batch treatments</p>
-                </div>
-              </div>
-              <svg class="accordion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Treatment Course Logging</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Course-based tracking (Banamine, Bute, SMZs, Regumate, etc.)</li>
-                    <li>• Individual dose check-off with compliance tracking</li>
-                    <li>• Dosage, route, frequency, and duration</li>
-                    <li>• Prescribing vet and prescription number</li>
-                    <li>• Controlled substance flagging and audit trail</li>
-                    <li>• Adverse reaction documentation</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Withdrawal Period Compliance</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Live countdown recalculates from most recent dose</li>
-                    <li>• Visual status: red (active), amber (clearing soon), green (clear)</li>
-                    <li>• Pre-loaded withdrawal days for common equine medications</li>
-                    <li>• Withdrawal badges visible in animal list and detail views</li>
-                    <li>• Dashboard alerts for upcoming and cleared withdrawals</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Barn-Ready Tools</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Printable stall cards with current meds and dosages</li>
-                    <li>• Mobile quick-log for barn staff</li>
-                    <li>• Next-dose-due reminders and overdue alerts</li>
-                    <li>• Scout AI auto-extracts medication details from vet invoices</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 class="text-lg font-bold mb-3">Health Reports & Sharing</h4>
-                  <ul class="text-sm text-gray-600 space-y-1">
-                    <li>• Full health report PDF (meds + vaccinations + clearances)</li>
-                    <li>• Vet View for an animal, an offspring, or a litter</li>
-                    <li>• Share With Vet: a link and PIN, no account needed</li>
-                    <li>• Client portal visibility for buyers</li>
-                  </ul>
-                </div>
-              </div>
-              <p class="mt-4 text-sm text-gray-500">
-                <a href="/workflows/medication-tracking" class="text-[hsl(24,95%,53%)] hover:underline">Learn more about medication tracking →</a>
-              </p>
-            </div>
-          </details>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-20 px-4 bg-[hsl(24,95%,53%)] text-white">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold mb-8">Built for How Equine Breeding Actually Works</h2>
-
-        <p class="text-xl leading-relaxed mb-8">
-          Genetics lab with 14 color genes and 15 health screenings. Mare reproductive tracking with follicle exams and ovulation confirmation. Foaling milestones from day 15 through birth. Stallion revenue dashboards. Medication tracking with withdrawal period countdowns. Professional buyer management. Competition and racing records.
-        </p>
-
-        <p class="text-xl leading-relaxed mb-8">
-          Not a small-animal tool with horses added. A system built specifically for equine breeding programs.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/pricing#apply" class="inline-block bg-white text-[hsl(24,95%,53%)] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition text-center" style="min-height: 44px;">
-            Apply Now →
-          </a>
-          <a href="/workflows/breeding-intelligence" class="inline-block bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-[hsl(24,95%,53%)] transition text-center" style="min-height: 44px;">
-            See breeding intelligence →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who This Is For -->
-    <section class="py-20 px-4">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold mb-8">BreederHQ is built for equine breeders who:</h2>
-
-        <ul class="space-y-3 text-lg text-gray-700">
-          <li class="flex items-start"><span class="mr-3">•</span><span>Manage multiple mares with overlapping breeding schedules</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Care about genetics-colors, health markers, and COI</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Coordinate with outside stallions and semen shipments</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Stand their own stallions and track breeding revenue</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Need organized records for registration and sales</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Compete or race and want to track achievements</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Sell high-value horses and need professional buyer management</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Want planning visibility across seasons</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Are tired of scattered systems that don't talk to each other</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Who This Is Not For -->
-    <section class="py-20 px-4 bg-gray-50">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold mb-8">BreederHQ probably isn't for you if:</h2>
-
-        <ul class="space-y-3 text-lg text-gray-700 mb-8">
-          <li class="flex items-start"><span class="mr-3">•</span><span>You have one mare and breed occasionally</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>Your current system handles your needs</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>You're not producing foals regularly</span></li>
-          <li class="flex items-start"><span class="mr-3">•</span><span>You don't track genetics or health testing</span></li>
-        </ul>
-
-        <p class="text-lg text-gray-700 leading-relaxed">
-          If a simpler system works for your operation, use it. BreederHQ exists for when those tools stop being enough.
-        </p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-20 px-4 faq-section">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold mb-12">Questions equine breeders ask</h2>
-
-        {faqs.map(faq => (
-          <details class="faq-item">
-            <summary class="faq-question">
-              <span>{faq.question}</span>
-              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              <p>{faq.answer}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-
-    <!-- Related Resources -->
-    <section class="py-20 px-4 bg-gray-50">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold mb-6">Learn more</h2>
-        <div class="space-y-3 text-lg">
-          <div>
-            <a href="/tools/breeding-planner" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-              → Free Breeding Planner: project mare cycles, breeding windows, and foaling dates (no signup)
-            </a>
-          </div>
-          <div>
-            <a href="https://marketplace.breederhq.com/breeders" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-              → Browse horse breeders on the BreederHQ Marketplace
-            </a>
-          </div>
-          <div>
-            <a href="https://marketplace.breederhq.com/animals" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-              → Browse foals, broodmares, and stallions listed by breeders on BreederHQ
-            </a>
-          </div>
-        </div>
-
-        <!-- Equine specialist services (ecosystem reinforcement) -->
-        <div class="mt-8 pt-8 border-t border-gray-200">
-          <h3 class="text-lg font-semibold text-gray-900 mb-3">Equine specialist services on BreederHQ Marketplace</h3>
-          <p class="text-sm text-gray-600 mb-4 max-w-3xl">The specialists every horse operation runs on: farriers, boarding facilities, and the provider network behind them.</p>
-          <div class="space-y-3 text-lg">
-            <div>
-              <a href="/services/farriers" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-                → Find a farrier: trim, shoeing, corrective, and performance specialists
-              </a>
-            </div>
-            <div>
-              <a href="/services/equine-boarding" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-                → Find equine boarding: full-care, pasture, training, and breeding facilities
-              </a>
-            </div>
-            <div>
-              <a href="/trust" class="text-[hsl(24,95%,53%)] hover:underline">
-                → How verification and trust work on BreederHQ Marketplace
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-3 text-lg mt-8">
-          <div>
-            <a href="/horse-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">
-              → Horse breeding software for working farms
-            </a>
-          </div>
-          <div>
-            <a href="/compare/best-horse-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline">
-              → How to choose horse breeding software (buyer's guide)
-            </a>
-          </div>
-          <div>
-            <a href="/litter-management" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Litter / foaling management: birthing area to placement
-            </a>
-          </div>
-          <div>
-            <a href="/tools/coefficient-of-inbreeding-calculator" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Free Coefficient of Inbreeding (COI) Calculator
-            </a>
-          </div>
-          <div>
-            <a href="/workflows/breeding-intelligence" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Breeding Intelligence Tools
-            </a>
-          </div>
-          <div>
-            <a href="/workflows/foaling-management" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Foaling Management Workflow
-            </a>
-          </div>
-          <div>
-            <a href="/workflows/mare-reproductive-tracking" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Mare Reproductive Tracking
-            </a>
-          </div>
-          <div>
-            <a href="/workflows/stallion-services" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Stallion Services Management
-            </a>
-          </div>
-          <div>
-            <a href="/workflows/semen-inventory" class="text-[hsl(24,95%,53%)] hover:underline">
-              → Semen Inventory Management
-            </a>
-          </div>
-          <div>
-            <a href="/compare/breederhq-vs-spreadsheets" class="text-[hsl(24,95%,53%)] hover:underline">
-              → BreederHQ vs. Spreadsheets
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sticky Mobile CTA -->
-    <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t-2 border-gray-200 shadow-lg md:hidden z-40">
-      <a href="/pricing#apply" class="block w-full text-center bg-[hsl(24,95%,53%)] text-white px-6 py-4 rounded-lg font-bold text-lg hover:bg-[hsl(24,95%,48%)] transition" style="min-height: 44px;">
-        Apply Now →
-      </a>
-    </div>
-  <RelatedWorkflows
-    heading="Related Horse Breeding Workflows"
-    links={[
-      { title: "Mare Reproductive Tracking", description: "Heat detection, teasing, and ovulation timing for mares.", url: "/workflows/mare-reproductive-tracking" },
-      { title: "Foaling Management", description: "Foaling window prediction and post-foaling records.", url: "/workflows/foaling-management" },
-      { title: "Stallion Services", description: "Manage breeding contracts, semen collection, and stud services.", url: "/workflows/stallion-services" },
-      { title: "Semen Inventory", description: "Track frozen and chilled semen straws across breeding programs.", url: "/workflows/semen-inventory" },
-      { title: "Breeding Plans", description: "8-phase breeding plan lifecycle from goal to placement.", url: "/workflows/breeding-plans" },
-      { title: "Free Breeding Planner", description: "Calculate gestation timelines and milestone dates.", url: "/tools/breeding-planner" }
-    ]}
-  />
-
-
+    <div class="hp-bar"><a href="/pricing#apply">Apply Now →</a></div>
   </main>
-
-  <style>
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border-width: 0;
-    }
-
-    /* Feature Overview Grid */
-    .feature-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.5rem;
-      padding: 1rem;
-      text-align: center;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .feature-card:hover {
-      border-color: hsl(24, 95%, 53%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transform: translateY(-2px);
-    }
-
-    /* Sticky Section Nav */
-    .section-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-
-    .nav-link {
-      padding: 0.5rem 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #6b7280;
-      white-space: nowrap;
-      border-radius: 0.375rem;
-      transition: all 0.15s ease;
-      text-decoration: none;
-    }
-
-    .nav-link:hover {
-      color: hsl(24, 95%, 53%);
-      background: #f3f4f6;
-    }
-
-    .nav-link.active {
-      color: hsl(24, 95%, 53%);
-      background: hsl(24, 95%, 53%, 0.1);
-    }
-
-    /* Accordion Styles */
-    .accordion-item {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
-
-    .accordion-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 1.5rem;
-      cursor: pointer;
-      list-style: none;
-      transition: background 0.15s ease;
-    }
-
-    .accordion-header::-webkit-details-marker {
-      display: none;
-    }
-
-    .accordion-header:hover {
-      background: #f9fafb;
-    }
-
-    .accordion-icon {
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      color: #9ca3af;
-    }
-
-    details[open] .accordion-icon {
-      transform: rotate(180deg);
-    }
-
-    details[open] .accordion-header {
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .accordion-content {
-      padding: 1.5rem;
-    }
-
-    /* FAQ Styles */
-    .faq-item {
-      border-bottom: 1px solid #e5e7eb;
-      padding: 1.5rem 0;
-    }
-
-    .faq-question {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-size: 1.25rem;
-      font-weight: 600;
-      list-style: none;
-    }
-
-    .faq-question::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-icon {
-      transition: transform 200ms ease;
-      flex-shrink: 0;
-      margin-left: 1rem;
-    }
-
-    details[open] .faq-icon {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      padding-top: 1rem;
-      color: #4b5563;
-      line-height: 1.6;
-    }
-
-    .faq-answer p {
-      font-size: 1.125rem;
-    }
-
-    /* Mobile adjustments */
-    @media (max-width: 768px) {
-      .accordion-header {
-        padding: 1rem;
-      }
-
-      .accordion-content {
-        padding: 1rem;
-      }
-
-      .feature-card {
-        padding: 0.75rem;
-      }
-
-      .feature-card h3 {
-        font-size: 0.875rem;
-      }
-
-      .feature-card p {
-        font-size: 0.75rem;
-      }
-
-      .feature-card .text-3xl {
-        font-size: 1.5rem;
-      }
-    }
-
-    /* Dark shell overrides */
-    :global(body.bhq-dark-shell) .feature-card {
-      background: #0F1826;
-      border-color: rgba(255,255,255,.1);
-      color: #EAF1FC;
-    }
-    :global(body.bhq-dark-shell) .section-nav {
-      background: rgba(7,12,22,.95);
-      border-color: rgba(255,255,255,.08);
-    }
-    :global(body.bhq-dark-shell) .nav-link {
-      color: #8DA0BD;
-    }
-    :global(body.bhq-dark-shell) .nav-link:hover {
-      color: hsl(24,95%,53%);
-      background: #14233D;
-    }
-    :global(body.bhq-dark-shell) .accordion-item {
-      background: #0F1826;
-      border-color: rgba(255,255,255,.1);
-    }
-    :global(body.bhq-dark-shell) .accordion-header:hover {
-      background: #162035;
-    }
-    :global(body.bhq-dark-shell) details[open] .accordion-header {
-      border-color: rgba(255,255,255,.08);
-    }
-    :global(body.bhq-dark-shell) .accordion-icon {
-      color: #6B82A0;
-    }
-    :global(body.bhq-dark-shell) .faq-item {
-      border-color: rgba(255,255,255,.08);
-    }
-    :global(body.bhq-dark-shell) .faq-answer {
-      color: #A9BAD4;
-    }
-  </style>
-
-  <script>
-    // Sticky nav show/hide based on scroll
-    document.addEventListener('DOMContentLoaded', () => {
-      const hero = document.getElementById('hero');
-      const nav = document.getElementById('section-nav');
-
-      if (!hero || !nav) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          nav.classList.toggle('hidden', entry.isIntersecting);
-        },
-        { threshold: 0, rootMargin: '-100px 0px 0px 0px' }
-      );
-
-      observer.observe(hero);
-
-      // Scroll spy for active nav link
-      const sections = document.querySelectorAll('.accordion-item, #faq');
-      const navLinks = document.querySelectorAll('.nav-link');
-
-      const updateActiveLink = () => {
-        let current = '';
-
-        sections.forEach(section => {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            current = section.id;
-          }
-        });
-
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('data-section') === current) {
-            link.classList.add('active');
-          }
-        });
-      };
-
-      window.addEventListener('scroll', updateActiveLink, { passive: true });
-      updateActiveLink();
-
-      // Smooth scroll for nav links
-      navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetId = link.getAttribute('href')?.slice(1);
-          const target = document.getElementById(targetId || '');
-
-          if (target) {
-            // If it's an accordion, open it
-            if (target instanceof HTMLDetailsElement) {
-              target.open = true;
-            }
-
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
-      // Smooth scroll for feature cards
-      document.querySelectorAll('.feature-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-          e.preventDefault();
-          const href = card.getAttribute('href');
-          const targetId = href?.slice(1);
-          const target = document.getElementById(targetId || '');
-
-          if (target) {
-            // If it's an accordion, open it
-            if (target instanceof HTMLDetailsElement) {
-              target.open = true;
-            }
-
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-    });
-  </script>
 </BaseLayout>
