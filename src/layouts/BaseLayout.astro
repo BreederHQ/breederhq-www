@@ -100,9 +100,11 @@ interface Props {
    * preview image on social platforms.
    */
   ogImage?: string;
+  /** Leave the site-wide featureList out of the SoftwareApplication structured data. */
+  omitFeatureList?: boolean;
 }
 
-const { title, description, breadcrumbs, faqs, howTo, article, service, product, noindex, hideLogo, ogImage: ogImageProp, canonicalOverride } = Astro.props;
+const { title, description, breadcrumbs, faqs, howTo, article, service, product, noindex, hideLogo, ogImage: ogImageProp, canonicalOverride, omitFeatureList = false } = Astro.props;
 // Astro is configured with `trailingSlash: 'never'`, so every page's canonical
 // URL must be slash-free - including the homepage. Without this normalization
 // the homepage canonical was `https://breederhq.com/` (with slash) while every
@@ -196,7 +198,7 @@ const softwareSchema = {
     "Breeding goal planner for coat, health, and physical traits",
     "Punnett square analysis for inheritance visualization",
     "8-phase breeding plan lifecycle management",
-    "Heat cycle tracking with species-specific timelines",
+    "Heat cycle tracking with species-specific timelines, and follicle exams for mares",
     "Health testing record management (OFA, PennHIP, Embark)",
     "Scout genetics report reader - upload reports from recognized labs (Embark, Wisdom Panel, Paw Print Genetics, UC Davis VGL) and extract test results; other reports are saved as printed with no result stated",
     "Vaccination protocols with expiration alerts",
@@ -467,7 +469,7 @@ if (article) {
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(omitFeatureList ? { ...softwareSchema, featureList: undefined } : softwareSchema)} />
     {breadcrumbSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     )}
