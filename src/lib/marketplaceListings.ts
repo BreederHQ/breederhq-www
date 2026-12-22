@@ -1,6 +1,10 @@
 /**
  * Build-time marketplace listing fetch + URL builders for /services and /facilities pages.
  *
+ * All public listings are read ONCE per build and every page is answered from
+ * that copy, so the number of pages does not change the number of requests. The
+ * matching rules must stay those of the API's /public/listings.
+ *
  * SOURCE OF TRUTH — DO NOT INVENT ROUTES OR PARAMS.
  *
  * Real marketplace contracts (verified against breederhq):
@@ -55,8 +59,11 @@
  * Mirrors the pattern proven by src/pages/dog-parks/[city].astro.
  */
 
+import { areRecords, readMarketplace, unanswered } from './marketplaceFetch';
+
 export interface MarketplaceListing {
   id: number;
+  category?: string | null;
   slug: string;
   title: string;
   city: string | null;
@@ -280,59 +287,100 @@ function buildListingFlowUrl(_intentCategory: string, _scope: ScopedQuery = {}):
   return url.toString();
 }
 
-async function fetchPublicListings(
-  query: URLSearchParams
-): Promise<{ items: MarketplaceListing[]; total: number }> {
-  try {
-    const res = await fetch(`${API_BASE}?${query.toString()}`, {
-      signal: AbortSignal.timeout(10000),
-      headers: { Accept: 'application/json' }
+const PAGE_LIMIT = 50;
+/** Far above today's catalog. Reaching it with listings left over fails the read. */
+const MAX_PAGES = 100;
+
+interface ListingPage {
+  items: MarketplaceListing[];
+  total: number;
+}
+
+let allListings: Promise<MarketplaceListing[]> | null = null;
+
+async function loadAllListings(): Promise<MarketplaceListing[]> {
+  const byId = new Map<number, MarketplaceListing>();
+  let total: number | null = null;
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const query = new URLSearchParams({
+      limit: String(PAGE_LIMIT),
+      page: String(page),
+      sort: '-publishedAt',
     });
-    if (!res.ok) return { items: [], total: 0 };
-    const data = (await res.json()) as { items?: MarketplaceListing[]; total?: number };
-    return { items: data.items || [], total: data.total || 0 };
-  } catch {
-    return { items: [], total: 0 };
+    const data = await readMarketplace<ListingPage>(
+      `${API_BASE}?${query}`,
+      (d) =>
+        Number.isInteger(d.total) &&
+        d.total >= 0 &&
+        areRecords(d.items, 'slug', 'title', 'category') &&
+        d.items.every(
+          (i) =>
+            Number.isInteger(i.id) &&
+            [i.city, i.state].every((v) => v === null || typeof v === 'string')
+        )
+    );
+    if (!data) return [];
+    if (total !== null && data.total !== total) {
+      unanswered(`The listings changed while they were being read (${total} then ${data.total})`);
+      return [];
+    }
+    total = data.total;
+    for (const item of data.items) byId.set(item.id, item);
+    if (data.items.length < PAGE_LIMIT || byId.size >= total) break;
   }
+  if (byId.size < (total ?? 0)) {
+    unanswered(`The listings read is incomplete (${byId.size} of ${total})`);
+    return [];
+  }
+  return [...byId.values()];
+}
+
+/** Forget the listings read, for tests. */
+export function resetListings(): void {
+  allListings = null;
+}
+
+/** Category names the API accepts that differ from the one it stores and matches. */
+const STORED_CATEGORY: Record<string, string> = { farriers: 'farrier' };
+
+/**
+ * The listings the API would return for these filters, in its -publishedAt
+ * order: category equal ignoring case, city and state each "contains",
+ * ignoring case.
+ */
+async function matchingListings(
+  apiEnum: string,
+  city?: string,
+  state?: string
+): Promise<MarketplaceListing[]> {
+  const category = STORED_CATEGORY[apiEnum] ?? apiEnum;
+  const contains = (value: string | null, part?: string) =>
+    !part || (value ?? '').toLowerCase().includes(part.trim().toLowerCase());
+  allListings ||= loadAllListings();
+  return (await allListings).filter(
+    (l) =>
+      (l.category ?? '').toLowerCase() === category &&
+      contains(l.city, city) &&
+      contains(l.state, state)
+  );
 }
 
 /**
- * Fetch ALL listings for a service category, paginated through the public API.
- *
- * Used for build-time aggregation (state grids, getStaticPaths over states).
- * Stops at MAX_PAGES to avoid runaway builds if the API misbehaves.
- *
- * Returns raw items array — caller does its own grouping/filtering.
- * Empty array on any failure (build must not break when the API is down).
+ * ALL listings for a service category, for build-time aggregation (state grids,
+ * getStaticPaths over states). The caller does its own grouping and filtering.
  */
 export async function fetchAllListingsForCategory(
   category: CategoryKey
 ): Promise<MarketplaceListing[]> {
   const desc = CATEGORY_MAP[category];
   if (!desc || !desc.apiEnum) return [];
-
-  const PAGE_LIMIT = 50;
-  const MAX_PAGES = 20; // hard ceiling: 1000 listings per category
-  const all: MarketplaceListing[] = [];
-
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const query = new URLSearchParams({
-      category: desc.apiEnum,
-      limit: String(PAGE_LIMIT),
-      page: String(page),
-      sort: '-publishedAt',
-    });
-    const { items, total } = await fetchPublicListings(query);
-    all.push(...items);
-    if (all.length >= total || items.length < PAGE_LIMIT) break;
-  }
-
-  return all;
+  return matchingListings(desc.apiEnum);
 }
 
 /**
  * Fetch listings for a service category, optionally scoped to a city/state.
- * Returns empty result on any failure — caller renders an empty state.
+ * An empty result is a real "none": see marketplaceFetch.ts for what happens
+ * when the API does not answer.
  */
 export async function fetchServiceListings(
   category: CategoryKey,
@@ -349,17 +397,14 @@ export async function fetchServiceListings(
       scopedToRealCategory: false,
     };
   }
-  const query = new URLSearchParams({
-    category: desc.apiEnum,
-    limit: String(limit),
-    sort: '-publishedAt',
-  });
-  if (scope.city) query.set('city', scope.city);
-  if (scope.state) query.set('state', normalizeStateForApi(scope.state));
-  const { items, total } = await fetchPublicListings(query);
+  const all = await matchingListings(
+    desc.apiEnum,
+    scope.city,
+    scope.state && normalizeStateForApi(scope.state)
+  );
   return {
-    items,
-    total,
+    items: all.slice(0, limit),
+    total: all.length,
     browseUrl: buildServiceCategoryBrowseUrl(desc.browseSlug, scope),
     listingFlowUrl: buildListingFlowUrl(desc.intentCategory, scope),
     scopedToRealCategory: true,
@@ -375,17 +420,14 @@ export async function fetchFacilityListings(
   limit = 9
 ): Promise<ListingsResult> {
   const desc = FACILITY_MAP[facility];
-  const query = new URLSearchParams({
-    category: desc.apiEnum,
-    limit: String(limit),
-    sort: '-publishedAt',
-  });
-  if (scope.city) query.set('city', scope.city);
-  if (scope.state) query.set('state', normalizeStateForApi(scope.state));
-  const { items, total } = await fetchPublicListings(query);
+  const all = await matchingListings(
+    desc.apiEnum,
+    scope.city,
+    scope.state && normalizeStateForApi(scope.state)
+  );
   return {
-    items,
-    total,
+    items: all.slice(0, limit),
+    total: all.length,
     browseUrl: buildFacilityBrowseUrl(desc.browseSlug, scope),
     listingFlowUrl: buildListingFlowUrl(desc.intentCategory, scope),
     scopedToRealCategory: true,

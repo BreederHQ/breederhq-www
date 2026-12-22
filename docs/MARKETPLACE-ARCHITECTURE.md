@@ -268,3 +268,14 @@ When facing an ambiguous IA call, ask:
 ---
 
 **Locked 2026-05-19. Do not edit without one of the Item 12 triggers.**
+
+## Build-Time Marketplace Reads
+
+Deployment and operation are treated differently: the build must not use up limits meant for visitors, and must never publish pages built on missing data.
+
+- All public listings are read once per build (src/lib/marketplaceListings.ts) and every page is answered from that copy. Breeder and breed page reads are made once per distinct URL.
+- Every read goes through src/lib/marketplaceFetch.ts: timeout, retries with backoff, Retry-After honored, bounded total wait.
+- An empty answer is published as an empty state. No answer, a malformed answer or an incomplete list FAILS a production build, so the last good deployment stays live.
+- Local and preview builds log a warning and continue with the empty state.
+- A build continues only when VERCEL_ENV is preview or development, or when nothing marks it as a Vercel build and it is not running on Linux. Vercel builds on Linux and sets VERCEL_ENV only while the project exposes system environment variables, so a missing value is treated as production. A Linux machine outside Vercel is treated the same way.
+- MARKETPLACE_BUILD_ALLOW_MISSING=1 lets a production build continue anyway, for an urgent text fix while the API is down. Set it in the Vercel project for that one deploy, remove it afterwards, then redeploy once the API answers.

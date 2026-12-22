@@ -5,11 +5,12 @@
  * no client JS needed. The marketing site stays fully static, but with live
  * marketplace data baked in.
  *
- * If the marketplace API is unreachable (e.g. local dev without an API
- * running, or transient network failure during deploy), these helpers return
- * empty arrays so the build doesn't fail. The pages render their static
- * fallback copy instead of breaker errors.
+ * Every read goes through marketplaceFetch.ts: if the API does not answer, a
+ * production deploy fails and the last good site stays live, while local and
+ * preview builds continue with the pages' empty-state copy.
  */
+
+import { areRecords, readMarketplace } from "./marketplaceFetch";
 
 const MARKETPLACE_API =
   process.env.MARKETPLACE_API_URL || "https://app.breederhq.com";
@@ -65,16 +66,11 @@ export function breedersBrowseUrl(species?: string): string {
 }
 
 async function fetchBreederPage(query: URLSearchParams): Promise<BreederCard[] | null> {
-  try {
-    const res = await fetch(`${MARKETPLACE_API}/api/v1/marketplace/breeders?${query}`, {
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { items?: BreederCard[] };
-    return data.items || [];
-  } catch {
-    return null;
-  }
+  const data = await readMarketplace<{ items: BreederCard[] }>(
+    `${MARKETPLACE_API}/api/v1/marketplace/breeders?${query}`,
+    (d) => areRecords(d.items, "tenantSlug", "businessName") && d.items.every((b) => Array.isArray(b.breeds)),
+  );
+  return data && data.items;
 }
 
 /**
@@ -84,8 +80,8 @@ async function fetchBreederPage(query: URLSearchParams): Promise<BreederCard[] |
  * earlier version read the unfiltered first page and filtered it here, which
  * silently dropped every breeder past the 24th. Two requests, never one per
  * breeder: the breeders with animals available now first, then the API's own
- * default order (newest published first) to fill the rest. Empty array on any
- * failure - caller is responsible for fallback copy.
+ * default order (newest published first) to fill the rest. An empty array means
+ * none (or a non-production build without the API): the caller has the copy.
  */
 export async function fetchBreeders(
   species?: SpeciesKey,
@@ -101,9 +97,12 @@ export async function fetchBreeders(
     fetchBreederPage(base),
   ]);
 
+  // One read failing makes the pair unusable: the other alone is a partial list.
+  if (!withAvailability || !defaultOrder) return [];
+
   const seen = new Set<string>();
   const out: BreederCard[] = [];
-  for (const b of [...(withAvailability || []), ...(defaultOrder || [])]) {
+  for (const b of [...withAvailability, ...defaultOrder]) {
     if (!b || !b.tenantSlug || seen.has(b.tenantSlug)) continue;
     seen.add(b.tenantSlug);
     out.push(b);
@@ -137,18 +136,15 @@ function titleFromSlug(slug: string): string {
 
 async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
   const out: Record<string, BreedPageLinks[]> = {};
-  try {
     // The breed index lists the national breed and stud-service pages with
     // their species. It carries no breeder or listing counts, and state pages
     // are deliberately not read: they would be thousands of links, and a
     // state has no single page across breeds.
-    const res = await fetch(`${MARKETPLACE_API}/api/v1/public/seo-pages/breeds`, {
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) return out;
-    const data = (await res.json()) as {
-      pages?: Array<{ kind: string; family: string; name: string; slug: string; species: string; path: string }>;
-    };
+  const data = await readMarketplace<{
+    pages: Array<{ kind: string; family: string; name: string; slug: string; species: string; path: string }>;
+  }>(`${MARKETPLACE_API}/api/v1/public/seo-pages/breeds`, (d) => areRecords(d.pages, "slug", "path", "species"));
+  if (!data) return out;
+
     const bySlug = new Map<string, BreedPageLinks & { species: string }>();
     for (const p of data.pages || []) {
       if (!p || !p.slug || !p.path || !p.species) continue;
@@ -170,16 +166,13 @@ async function loadBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
       (out[species] ||= []).push(rest);
     }
     for (const list of Object.values(out)) list.sort((a, b) => a.name.localeCompare(b.name));
-  } catch {
-    return {};
-  }
   return out;
 }
 
 /**
  * Marketplace breed pages grouped by species key (DOG, CAT, ...), each list
- * alphabetical. Fetched once per build. Empty object on any failure so pages
- * fall back to the static link to the /breeds hub.
+ * alphabetical. Fetched once per build. An empty object makes pages fall back
+ * to the static link to the /breeds hub.
  */
 export function fetchBreedPages(): Promise<Record<string, BreedPageLinks[]>> {
   breedPagesPromise ||= loadBreedPages();

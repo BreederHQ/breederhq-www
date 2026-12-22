@@ -1,33 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { dogParkCities, type DogParkCity } from '../../data/dog-park-cities';
+import { fetchFacilityListings } from '../../lib/marketplaceListings';
 
 export async function getStaticPaths() {
   return dogParkCities.map((city) => ({
     params: { city: city.slug },
     props: { city }
   }));
-}
-
-interface MarketplaceListing {
-  id: number;
-  slug: string;
-  title: string;
-  city: string | null;
-  state: string | null;
-  priceCents: number | null;
-  priceType: string | null;
-  priceDisplay?: string;
-  images: string[];
-  cardSummary?: string | null;
-}
-
-interface ListingsResponse {
-  items: MarketplaceListing[];
-  total: number;
-  page: number;
-  limit: number;
-  hasMore: boolean;
 }
 
 const { city } = Astro.props as { city: DogParkCity };
@@ -38,28 +18,14 @@ const breadcrumbs = [
   { name: city.name, url: `/dog-parks/${city.slug}` }
 ];
 
-// Fetch live listings at build time. Fall back to empty list if unreachable -
-// the page still ships with full content; the listings section just shows the
-// "Be the first to list" empty state.
-//
-// API contract is `category=<lowercase_enum>&city=&state=` — see
-// docs MARKETPLACE-ARCHITECTURE.md and src/lib/marketplaceListings.ts.
-// The marketplace stores private dog parks under category=PRIVATE_DOG_PARK,
-// not under a parent category "facilities". That older form returned empty
-// silently against the real backend.
-let listings: MarketplaceListing[] = [];
-let listingsTotal = 0;
-try {
-  const apiUrl = `https://marketplace.breederhq.com/api/v1/marketplace/public/listings?category=private_dog_park&city=${encodeURIComponent(city.apiCityName)}&state=${encodeURIComponent(city.state)}&limit=12&sort=-publishedAt`;
-  const res = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
-  if (res.ok) {
-    const data = (await res.json()) as ListingsResponse;
-    listings = data.items || [];
-    listingsTotal = data.total || 0;
-  }
-} catch {
-  // Build proceeds with empty listings; not a fatal failure.
-}
+// Live listings, matched at build time from the one read of all public listings
+// (src/lib/marketplaceListings.ts). The marketplace stores private dog parks
+// under category=PRIVATE_DOG_PARK, not under a parent category "facilities".
+const { items: listings, total: listingsTotal } = await fetchFacilityListings(
+  'dog-parks',
+  { city: city.apiCityName, state: city.state },
+  12
+);
 
 const faqs = [
   {

@@ -1,19 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchBreeders } from "../src/lib/marketplaceData";
+import { host, resetMarketplaceReads } from "../src/lib/marketplaceFetch";
 
-type Card = { tenantSlug: string; businessName: string };
-const card = (slug: string): Card => ({ tenantSlug: slug, businessName: slug });
+// A failed read continues only off a production build, whatever runs the tests.
+host.platform = "win32";
+delete process.env.VERCEL;
+delete process.env.VERCEL_ENV;
+
+type Card = { tenantSlug: string; businessName: string; breeds: [] };
+const card = (slug: string): Card => ({ tenantSlug: slug, businessName: slug, breeds: [] });
 
 function mockFetch(handler: (url: URL) => Card[] | null) {
   const urls: URL[] = [];
+  resetMarketplaceReads();
   const original = globalThis.fetch;
   globalThis.fetch = (async (input: unknown) => {
     const url = new URL(String(input));
     urls.push(url);
     const items = handler(url);
-    if (items === null) return { ok: false, json: async () => ({}) } as Response;
-    return { ok: true, json: async () => ({ items }) } as Response;
+    if (items === null) return new Response("{}", { status: 404 });
+    return Response.json({ items });
   }) as typeof fetch;
   return { urls, restore: () => (globalThis.fetch = original) };
 }
