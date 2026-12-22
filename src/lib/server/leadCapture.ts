@@ -105,6 +105,8 @@ export interface LeadData {
   utm_campaign?: string;
   utm_term?: string;
   utm_content?: string;
+  /** Set by /api/contact when the human check gave no answer. For the team only. */
+  human_check_incomplete?: boolean;
 }
 
 const INTEREST_LABELS: Record<string, string> = {
@@ -496,15 +498,25 @@ export function isLikelyAutomated(userAgent?: string): boolean {
 }
 
 /**
- * The labels our team sees on a submission. The automation label follows the
+ * The labels that quiet a post. The automation label follows the
  * user agent alone and says nothing about who the sender is. A label never
  * changes how a submission is saved or answered.
  */
-function alertLabels(lead: EnrichedLead, solicitation: boolean): string[] {
+function quietLabels(lead: EnrichedLead, solicitation: boolean): string[] {
   const automated = isLikelyAutomated(lead.metadata?.userAgent);
   return [
     ...(solicitation ? ['Possible Solicitation'] : []),
     ...(automated ? ['Likely Automated'] : []),
+  ];
+}
+
+const HUMAN_CHECK_LABEL = 'Human Check Not Completed';
+
+/** Every label our team sees. The human check mark is informational and quiets nothing. */
+function alertLabels(lead: EnrichedLead, solicitation: boolean): string[] {
+  return [
+    ...quietLabels(lead, solicitation),
+    ...(lead.human_check_incomplete ? [HUMAN_CHECK_LABEL] : []),
   ];
 }
 
@@ -604,12 +616,14 @@ function slackEscape(value: string): string {
  */
 export function buildSlackPayload(lead: EnrichedLead, solicitation: boolean): { text: string; blocks: any[] } {
   const label = alertLabels(lead, solicitation).join(' / ');
+  const quiet = quietLabels(lead, solicitation).length > 0;
+  const mark = !quiet && label ? ` (${label})` : '';
   const blocks: any[] = [
     {
       type: 'header',
       text: {
         type: 'plain_text',
-        text: label || '🎯 New Lead Submitted!',
+        text: quiet ? label : `🎯 New Lead Submitted!${mark}`,
       },
     },
     {
@@ -695,9 +709,9 @@ export function buildSlackPayload(lead: EnrichedLead, solicitation: boolean): { 
 
   const identity = `Name: ${slackEscape(lead.name || 'Not provided')}\nEmail: ${slackEscape(lead.email)}`;
   return {
-    text: label
+    text: quiet
       ? `${label}\n${identity}`
-      : `<!here> 🚨 New Lead Submitted\n${identity}`,
+      : `<!here> 🚨 New Lead Submitted${mark}\n${identity}`,
     blocks,
   };
 }

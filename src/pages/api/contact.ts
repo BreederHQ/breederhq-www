@@ -12,6 +12,7 @@ import {
   refuseIfFoundersClosed,
   type LeadData,
 } from '../../lib/server/leadCapture';
+import { checkHuman } from '../../lib/server/turnstile';
 
 export const prerender = false; // This endpoint requires SSR
 
@@ -83,6 +84,12 @@ const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
  * 3. Rate limit. Deliberately loose, and it BLOCKS rather than silently
  *    discarding, so a person behind a shared corporate or mobile IP is told to
  *    try again instead of believing they applied when they did not.
+ * 4. Cloudflare Turnstile, on the contact form only, and only when both keys
+ *    are set (lib/server/turnstile.ts). It refuses when Cloudflare says the
+ *    check failed, and the sender is asked to try again with their answers
+ *    kept. A submission with no result (blocker, outage) is accepted and marked
+ *    for the team. The Founders and breed club forms carry no check, so a caller
+ *    posting under their sources is not marked; the mark is informational.
  */
 
 /** Below this, a submission is suspiciously fast — but see COMBINED_* below. */
@@ -360,6 +367,27 @@ export const POST: APIRoute = async ({ request }) => {
       return tooManyRequests();
     }
 
+    // 4. Human check. Last of the refusals, so only a submission that is
+    // otherwise acceptable spends its single-use result.
+    const humanCheck = await checkHuman(
+      { source, token: body.human_check, remoteIp: clientIp !== 'unknown' ? clientIp : undefined },
+      {
+        siteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+        secretKey: import.meta.env.TURNSTILE_SECRET_KEY,
+      }
+    );
+    if (humanCheck === 'rejected') {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          code: 'human_check',
+          error:
+            'We could not confirm that this message came from a person. Your answers are still here, so please send it again.',
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
     // Extract lead data
     const leadData: LeadData = {
       email,
@@ -371,6 +399,7 @@ export const POST: APIRoute = async ({ request }) => {
       interest: interests?.[0],
       interests,
       source,
+      human_check_incomplete: humanCheck === 'unchecked' || undefined,
       // Minted by the browser so it survives a client retry of the same attempt.
       // Absent for an older cached page; the platform then mints its own and the
       // submission degrades to per-request behaviour rather than being rejected.

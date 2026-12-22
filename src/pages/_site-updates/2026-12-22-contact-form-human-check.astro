@@ -1,0 +1,19 @@
+---
+export const updateMeta = {
+  date: '2026-12-22',
+  title: 'Human check on the contact form',
+  tags: ['contact', 'spam'],
+};
+---
+<article class="border-l-4 border-[hsl(24,95%,53%)] pl-6">
+  <h2 class="text-2xl font-bold text-gray-900 mb-1">December 22, 2026</h2>
+  <p class="text-sm text-gray-500 mb-4">Added a Cloudflare Turnstile human check to the contact form on the Contact, Support and Let's Connect pages. It loads when a visitor first touches the form and shows only if the visitor has to act. A message Cloudflare rejects is refused with the answers kept, so it can be sent again. A message with no result, for example from an ad blocker or during an outage, is accepted and marked Human Check Not Completed for the team. The Founders and breed club forms have no check.</p>
+
+  <h3 class="text-lg font-semibold text-gray-900 mt-4 mb-2">Files</h3>
+  <ul class="list-disc pl-5 text-gray-700 space-y-1">
+    <li><code>src/components/ContactForm.astro</code> and <code>src/lib/humanCheck.ts</code>: the check on the form.</li>
+    <li><code>src/pages/api/contact.ts</code> and <code>src/lib/server/turnstile.ts</code>: verification.</li>
+    <li><code>src/lib/server/leadCapture.ts</code>: the mark in Slack and the alert email.</li>
+    <li><code>.env.example</code>: the two keys; the check is off unless both are set.</li>
+  </ul>
+</article>
