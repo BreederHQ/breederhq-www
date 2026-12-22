@@ -10,35 +10,35 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    question: 'When are the pregnancy milestones generated?',
-    answer: 'Milestones are auto-generated when you confirm a pregnancy or when ovulation is recorded in a breeding plan. The system calculates dates based on confirmed ovulation or breeding date.'
+    question: 'When are pregnancy checks due?',
+    answer: 'On your farm\'s own days. You can change them for the farm or for one mare.'
   },
   {
-    question: 'Can I customize the milestone schedule?',
-    answer: 'Yes. While default milestones follow standard equine pregnancy checkpoints (15-day, 45-day, 90-day, 300-day), you can add custom milestones or adjust dates based on your veterinarian\'s recommendations.'
+    question: 'What care can I schedule for mares in foal?',
+    answer: 'You can schedule care through the pregnancy, starting from a ready-made schedule you can edit. Ask your veterinarian what your mares need.'
   },
   {
-    question: 'How does foaling countdown work?',
-    answer: 'The foaling countdown shows days remaining until expected foaling for each pregnant mare. Expected dates are calculated from confirmed ovulation (adding ~340 days) or from breeding date. Countdowns appear on dashboards and the foaling calendar.'
+    question: 'What can I record at a foaling check?',
+    answer: 'The mare\'s physical signs, her behavior and milk tests.'
   },
   {
-    question: 'Can I track multiple pregnant mares at once?',
-    answer: 'Yes. The foaling calendar shows all pregnant mares with their expected and actual foaling dates. Visual color-coding helps you see who is due soon, who is overdue, and upcoming milestone dates.'
+    question: 'Does BreederHQ connect to a foaling alarm?',
+    answer: 'No. You can record that her alarm is on or off, but BreederHQ does not receive a signal from the device.'
   },
   {
-    question: 'What pre-foaling signs can I track?',
-    answer: 'The pre-foaling checklist includes udder development, waxing (milk droplets), vulvar relaxation, behavior changes, and any custom signs you want to monitor. Each sign can be dated as it appears.'
+    question: 'Can I track several mares in foal at once?',
+    answer: 'Yes. You see them together, with their due dates and the care coming up.'
   },
   {
-    question: 'How do I record foaling outcomes?',
-    answer: 'When a mare foals, you record the actual date/time, foal details (sex, color, markings), delivery notes (normal vs. assisted), complications, vet involvement, placenta passage timing, and mare post-foaling condition.'
+    question: 'How do I record a foaling?',
+    answer: 'Record the foaling and add each foal, including twins. The mare then shows with her foal at side.'
   }
 ];
 ---
 
 <BaseLayout
   title="Foaling Management Workflow | BreederHQ"
-  description="Manage horse pregnancy from confirmation to birth: auto milestones, a foaling calendar, checklists, and outcome recording. See foaling management."
+  description="Follow mares in foal, schedule their care, record foaling checks with milk tests, and record each foal. See foaling management for horse breeders."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
 >
@@ -65,16 +65,16 @@ const faqs = [
       <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
         <h2 class="text-xl font-bold mb-3">Quick Summary</h2>
         <p class="text-gray-700 leading-relaxed">
-          Eleven months is a long time to track manually. BreederHQ auto-generates pregnancy milestones (15-day check, 45-day heartbeat, 90-day development, 300-day monitoring), provides a visual foaling calendar across your program, includes pre-foaling sign checklists, and records complete foaling outcomes. Never miss a critical checkpoint again.
+          Eleven months is a long time to keep in your head. BreederHQ keeps your mares in foal in one place, with due dates and the care coming up, pregnancy checks on your farm's days, foaling checks as they get close, and a record for each foal from birth.
         </p>
       </aside>
 
       <p class="text-xl text-gray-700 leading-relaxed mb-4">
-        Horse pregnancy is an 11-month journey with critical checkpoints along the way. Missing a 15-day twin check or a 45-day heartbeat confirmation can have serious consequences. Scrambling to remember when each mare is due leads to preventable mistakes.
+        A mare carries for about eleven months, with checks and care along the way and long nights at the end.
       </p>
 
       <p class="text-xl text-gray-700 leading-relaxed">
-        BreederHQ tracks it all so you can focus on the care, not the calendar math.
+        BreederHQ keeps the dates and the observations in one place so you can see which mare needs you. It does not replace your veterinarian.
       </p>
     </div>
   </section>
@@ -82,7 +82,7 @@ const faqs = [
   <!-- The Challenge -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Why foaling management matters</h2>
+      <h2 class="text-4xl font-bold mb-8">Why Foaling Management Matters</h2>
 
       <p class="text-lg text-gray-700 leading-relaxed mb-6">
         The stakes in equine pregnancy are high:
@@ -91,23 +91,23 @@ const faqs = [
       <ul class="space-y-3 text-lg text-gray-700">
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span><strong>Twin pregnancies</strong> - Must be detected early (by day 15-16) for reduction. Missed twins often result in late-term loss.</span>
+          <span><strong>Twin pregnancies.</strong> Must be detected early (by day 15-16) for reduction. Missed twins often result in late-term loss.</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span><strong>Early pregnancy loss</strong> - Common before day 45. Heartbeat confirmation is critical for knowing you have a viable pregnancy.</span>
+          <span><strong>Early pregnancy loss.</strong> Common before day 45. Heartbeat confirmation is critical for knowing you have a viable pregnancy.</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span><strong>Long gestation</strong> - 340+ days means dates calculated months ago need to be tracked reliably.</span>
+          <span><strong>Long gestation.</strong> 340+ days means dates calculated months ago need to be tracked reliably.</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span><strong>Pre-foaling signs</strong> - Udder development, waxing, and behavior changes signal imminent foaling but vary by mare.</span>
+          <span><strong>Pre-foaling signs.</strong> Udder development, waxing, and behavior changes signal imminent foaling but vary by mare.</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span><strong>Dystocia risk</strong> - Being present at foaling can mean the difference between a live foal and a tragedy.</span>
+          <span><strong>Dystocia risk.</strong> Being present at foaling can mean the difference between a live foal and a tragedy.</span>
         </li>
       </ul>
 
@@ -117,301 +117,79 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Milestone Tracking -->
+  <!-- In Foal -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Auto-Generated Pregnancy Milestones</h2>
+      <h2 class="text-4xl font-bold mb-8">Every Mare in Foal in One Place</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        When you record a confirmed breeding or ovulation date, BreederHQ automatically generates a milestone schedule for each pregnancy.
-      </p>
-
-      <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-        <h3 class="text-2xl font-bold mb-6">Standard Equine Pregnancy Milestones</h3>
-
-        <div class="space-y-6">
-          <div class="flex items-start border-l-4 border-blue-500 pl-4">
-            <div class="flex-shrink-0 mr-4">
-              <div class="bg-blue-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">15</div>
-            </div>
-            <div>
-              <p class="font-bold text-lg">Day 15 - First Pregnancy Check</p>
-              <p class="text-gray-600">Ultrasound to confirm pregnancy and detect twins. Twin reduction, if needed, is typically done at this stage.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start border-l-4 border-green-500 pl-4">
-            <div class="flex-shrink-0 mr-4">
-              <div class="bg-green-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">45</div>
-            </div>
-            <div>
-              <p class="font-bold text-lg">Day 45 - Heartbeat Confirmation</p>
-              <p class="text-gray-600">Ultrasound confirms fetal heartbeat and viability. Many consider pregnancy "safe" after this point.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start border-l-4 border-yellow-500 pl-4">
-            <div class="flex-shrink-0 mr-4">
-              <div class="bg-yellow-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">90</div>
-            </div>
-            <div>
-              <p class="font-bold text-lg">Day 90 - Development Check</p>
-              <p class="text-gray-600">Confirms normal fetal development. Some breeders confirm sex via ultrasound around this time.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start border-l-4 border-orange-500 pl-4">
-            <div class="flex-shrink-0 mr-4">
-              <div class="bg-orange-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">300</div>
-            </div>
-            <div>
-              <p class="font-bold text-lg">Day 300 - Monitoring Period Begins</p>
-              <p class="text-gray-600">Increased observation starts. Prepare foaling area, begin pre-foaling sign monitoring.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start border-l-4 border-red-500 pl-4">
-            <div class="flex-shrink-0 mr-4">
-              <div class="bg-red-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">⚡</div>
-            </div>
-            <div>
-              <p class="font-bold text-lg">Pre-Foaling Signs Watch</p>
-              <p class="text-gray-600">Checklist for udder development, waxing, vulvar relaxation, and behavior changes.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p class="text-gray-700 leading-relaxed">
-        Each milestone shows as upcoming, due, or completed. You'll never wonder "when was her 45-day check supposed to be?" again.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Due dates end up on a barn calendar, and the person who knew them all is off this week. BreederHQ shows your mares in foal together, with when each one is due and what care is coming up. Whoever is on that day can see what she needs.
       </p>
     </div>
   </section>
 
-  <!-- Foaling Calendar -->
+  <!-- Checks and Care -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Foaling Calendar</h2>
+      <h2 class="text-4xl font-bold mb-8">Pregnancy Checks and Care</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        See your entire breeding program's foaling schedule at a glance.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Expected Dates</h3>
-          <p class="text-gray-700">
-            Calculated from confirmed ovulation or breeding date. Updated automatically when you record earlier/later ovulation.
-          </p>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Visual Timeline</h3>
-          <p class="text-gray-700">
-            Color-coded by status: early pregnancy, mid-pregnancy, monitoring period, due soon, overdue.
-          </p>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Countdown Display</h3>
-          <p class="text-gray-700">
-            Days until expected foaling for each mare. Sort by soonest-due to see who needs attention first.
-          </p>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Milestone Overlay</h3>
-          <p class="text-gray-700">
-            See upcoming milestones across all mares. Schedule vet visits efficiently when multiple mares need checks.
-          </p>
-        </div>
-      </div>
-
-      <p class="text-gray-700 leading-relaxed">
-        Whether you have 3 pregnant mares or 30, the foaling calendar keeps you organized without spreadsheet gymnastics.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Over eleven months, a vaccine or a pregnancy check is easy to let slide, especially when one mare is handled differently from the rest. With BreederHQ, you set check days and a care schedule for the farm and change them for one mare. Ask your veterinarian what your mares need.
       </p>
     </div>
   </section>
 
-  <!-- Pre-Foaling Signs -->
+  <!-- Foaling Watch -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Pre-Foaling Sign Tracking</h2>
+      <h2 class="text-4xl font-bold mb-8">Foaling Watch</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        Every mare is different. Some wax for days, others foal hours after first signs. Tracking pre-foaling signs helps you learn each mare's pattern and predict when foaling is imminent.
-      </p>
-
-      <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-        <h3 class="text-2xl font-bold mb-4">Pre-Foaling Checklist</h3>
-        <div class="space-y-4">
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Udder Development</p>
-              <p class="text-gray-600 text-sm">Progressive filling, typically begins 2-6 weeks before foaling</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Waxing (Milk Droplets)</p>
-              <p class="text-gray-600 text-sm">Waxy secretion on teats, often 24-48 hours before foaling</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Vulvar Relaxation</p>
-              <p class="text-gray-600 text-sm">Elongation and relaxation of vulva in final days</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Tail Head Softening</p>
-              <p class="text-gray-600 text-sm">Muscles around tail head become soft and relaxed</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Behavior Changes</p>
-              <p class="text-gray-600 text-sm">Restlessness, isolation, nesting behavior</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="w-6 h-6 border-2 border-gray-300 rounded mr-4 flex-shrink-0"></div>
-            <div>
-              <p class="font-semibold">Milk Dripping</p>
-              <p class="text-gray-600 text-sm">Active dripping often signals foaling within hours</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p class="text-gray-700 leading-relaxed">
-        Each sign can be dated when first observed. Over time, you'll build a history of each mare's pre-foaling patterns.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        When several mares are close, the night person has to choose which stall to look in first, often from a note or a text. Foaling Watch keeps the mares who are close on one list. It does not predict the hour she will foal or replace your foaling alarm.
       </p>
     </div>
   </section>
 
-  <!-- Foaling Outcome Recording -->
+  <!-- Foaling Checks -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Foaling Outcome Recording</h2>
+      <h2 class="text-4xl font-bold mb-8">Foaling Checks</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        When the foal arrives, complete documentation ensures you have records for registration, veterinary follow-up, and future breeding decisions.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        At 2 AM it is hard to say whether a mare has changed since the last look, because someone else took it. With BreederHQ, foaling signs and milk tests are recorded at each check, so the next person through the barn can see how she has changed. Reminders help you catch what needs attention, and foaling checks are part of Foaling Watch.
       </p>
+    </div>
+  </section>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h3 class="text-2xl font-bold mb-4">Foaling Details</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Actual foaling date and time</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Normal vs. assisted delivery</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Veterinarian involvement</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Placenta passage timing</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Complications (dystocia, red bag, etc.)</span>
-            </li>
-          </ul>
-        </div>
+  <!-- Foaling -->
+  <section class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-8">When the Foal Arrives</h2>
 
-        <div>
-          <h3 class="text-2xl font-bold mb-4">Foal Information</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Sex</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Color and markings</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Birth weight (if measured)</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>IgG test results</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Time to stand/nurse</span>
-            </li>
-          </ul>
-        </div>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        A foaling is a long night, and the details blur by morning. In BreederHQ, you record the foaling and start each foal's own record from day one, including twins. Mare and foal stay together on the record.
+      </p>
+    </div>
+  </section>
 
-        <div>
-          <h3 class="text-2xl font-bold mb-4">Mare Post-Foaling</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Mare condition</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Colostrum quality</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Foal heat date tracking</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Rebreeding notes</span>
-            </li>
-          </ul>
-        </div>
+  <!-- Foal Heat -->
+  <section class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-8">Foal Heat and Rebreeding</h2>
 
-        <div>
-          <h3 class="text-2xl font-bold mb-4">Documentation</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Photos at birth</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Veterinary notes attachment</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Free-form notes</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Registration application prep</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Everyone is watching the foal, and the mare's foal heat can come and go. BreederHQ shows you the foal heat window while there is still time to decide. You can also see whether you bred her on it.
+      </p>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="py-20 px-4 bg-[hsl(24,95%,53%)] text-white">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Never Miss a Milestone</h2>
+      <h2 class="text-4xl font-bold mb-8">From In Foal to Foal at Side</h2>
 
       <p class="text-xl leading-relaxed mb-8">
-        Auto-generated pregnancy milestones. Visual foaling calendar. Pre-foaling sign tracking. Complete outcome documentation. Everything you need to manage equine pregnancies professionally.
+        Due dates, care, foaling checks and each foal's first record, on the same board you breed from.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4">
@@ -449,7 +227,7 @@ const faqs = [
   <!-- Related -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold mb-6">Related workflows</h2>
+      <h2 class="text-2xl font-bold mb-6">Related Workflows</h2>
       <div class="space-y-3 text-lg">
         <div>
           <a href="/workflows/mare-reproductive-tracking" class="text-[hsl(24,95%,53%)] hover:underline">
@@ -484,8 +262,8 @@ const faqs = [
   <RelatedWorkflows
     heading="Related Workflows"
     links={[
-      { title: "Mare Reproductive Tracking", description: "Heat detection, teasing, and ovulation timing for mares.", url: "/workflows/mare-reproductive-tracking" },
-      { title: "Stallion Services", description: "Manage breeding contracts, semen collection, and stud services.", url: "/workflows/stallion-services" },
+      { title: "Mare Reproductive Tracking", description: "Follicle exams, ovulation, breedings and pregnancy checks.", url: "/workflows/mare-reproductive-tracking" },
+      { title: "Stallion Services", description: "Stud bookings, payments and listings for your stallions.", url: "/workflows/stallion-services" },
       { title: "Kidding & Lambing Management", description: "Caprine and ovine equivalent: 150-day pregnancy milestones, kidding calendar, multi-kid outcomes.", url: "/workflows/kidding-management" },
       { title: "Breeding Plans", description: "8-phase breeding plan lifecycle from goal to placement.", url: "/workflows/breeding-plans" },
       { title: "Horse Breeding Software", description: "Mare reproductive tracking, foaling, and stallion services.", url: "/horses" }
