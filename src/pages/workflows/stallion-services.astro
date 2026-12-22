@@ -10,35 +10,31 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    question: 'Can I limit breeding slots per season?',
-    answer: 'Yes. Set a maximum number of bookings per season for each stallion. The system tracks available vs. booked slots and can show "slots remaining" on marketplace listings.'
-  },
-  {
     question: 'How does revenue tracking work?',
-    answer: 'The revenue dashboard shows total income per stallion, broken down by stud fees, booking fees, and other charges. See revenue by season, by mare owner, or across your entire stud operation. Outstanding balances are highlighted.'
+    answer: 'You can see what each stallion has earned this year and over time, and what is still owed.'
   },
   {
-    question: 'Can I track different breeding guarantee types?',
-    answer: 'Yes. Common guarantee types include Live Foal, Stands and Nurses, 60-Day Pregnancy, and Certified Pregnant. Each booking can specify the guarantee type, which affects rebred rights and financial tracking.'
+    question: 'Can I record the guarantee on a booking?',
+    answer: 'Yes. Each booking can record the guarantee you offered, such as live foal or stands and nurses.'
   },
   {
-    question: 'How do I manage mare approvals?',
-    answer: 'When a mare owner requests a booking, you can review the mare\'s information (health testing, pedigree, photos) before approving. The system tracks approved, pending, and declined mares per stallion.'
+    question: 'How do I handle mare requirements?',
+    answer: 'List what you require before a mare comes, such as health paperwork, check it off on her booking, and mark the booking approved or cancel it.'
   },
   {
-    question: 'Can I track outside mare owners as contacts?',
-    answer: 'Yes. Mare owners are contacts in your system with full communication history, documents, and financial records. When they book again, all history is available.'
+    question: 'Can I keep outside mare owners as contacts?',
+    answer: 'Yes. A mare owner is a contact in BreederHQ, and her booking is linked to that contact.'
   },
   {
-    question: 'Does it integrate with the marketplace?',
-    answer: 'Yes. Stallion listings on the BreederHQ marketplace pull from your stallion\'s profile, including stud fee, available slots, AI availability, health testing, and pedigree. Inquiries flow directly into your client management system.'
+    question: 'Can I list my stallion on the marketplace?',
+    answer: 'Yes. You can publish a stud listing with his fee and your requirements, and choose what else to show, such as pedigree and health testing.'
   }
 ];
 ---
 
 <BaseLayout
   title="Stallion Services Management | BreederHQ"
-  description="Manage stallion breeding operations: revenue dashboard, booking management, mare approvals, stud fee tracking, and breeding success metrics for equine breeders."
+  description="Stallion bookings, mare requirements, deposits and payments, revenue by stallion, and a stud listing mare owners can find. See stallion services."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
 >
@@ -65,580 +61,93 @@ const faqs = [
       <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
         <h2 class="text-xl font-bold mb-3">Quick Summary</h2>
         <p class="text-gray-700 leading-relaxed">
-          Running a stallion operation means tracking bookings, managing mare approvals, collecting stud fees, monitoring success rates, and marketing to mare owners. BreederHQ provides a revenue dashboard, slot management, mare approval workflow, financial tracking, breeding success metrics, and marketplace integration-everything you need to run a professional stud service.
+          BreederHQ keeps the business of standing a stallion in one place. Each mare's booking, the money and each stallion's record are there when you need them.
         </p>
       </aside>
 
       <p class="text-xl text-gray-700 leading-relaxed mb-4">
-        Whether you're standing one stallion or managing a multi-stallion operation, the business side requires organization. Bookings, approvals, payments, contracts, shipping coordination, and success tracking all need to work together.
+        Whether you stand one stallion or several, the business side follows you from the breeding shed to the kitchen table.
       </p>
 
       <p class="text-xl text-gray-700 leading-relaxed">
-        BreederHQ handles the business operations so you can focus on producing quality foals.
+        BreederHQ keeps that side in order, so your attention stays on the horses.
       </p>
     </div>
   </section>
 
-  <!-- The Challenge -->
+  <!-- Why It Matters -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">The complexity of stallion services</h2>
+      <h2 class="text-4xl font-bold mb-8">What Standing a Stallion Takes</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        Standing a stallion means running a business:
-      </p>
-
-      <ul class="space-y-3 text-lg text-gray-700">
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Booking management</strong> - Inquiries, approvals, contracts, deposits, and confirmations for each mare.</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Mare quality control</strong> - Reviewing health testing, pedigrees, and photos before approving mares.</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Financial tracking</strong> - Stud fees, booking fees, chute fees, collection fees-and knowing who has paid.</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Guarantee management</strong> - Different guarantee types with different rebred rights and financial implications.</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Success tracking</strong> - Conception rates, live foal rates, and building the stallion's reputation with data.</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span><strong>Marketing</strong> - Getting your stallion in front of mare owners looking for the right match.</span>
-        </li>
-      </ul>
-
-      <p class="text-lg text-gray-700 leading-relaxed mt-6 font-semibold">
-        Spreadsheets and paper files don't scale when you're managing dozens of bookings across multiple stallions.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        A stallion is a business as well as a horse. Every mare brings her owner, paperwork, money to collect and a result people will ask about, and it gets hard to hold together across a full book.
       </p>
     </div>
   </section>
 
-  <!-- Revenue Dashboard -->
+  <!-- Bookings -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Revenue Dashboard</h2>
+      <h2 class="text-4xl font-bold mb-8">Every Booking in One Place</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        See the financial picture of your stallion operation at a glance.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        A mare owner calls, sends a message and drops off paperwork, and somebody has to remember where her booking stands. With BreederHQ, you keep each booking from first inquiry to completed, with the health paperwork you require before she comes and the deposits and payments you record. You can also send a stud service agreement for e-signature.
       </p>
-
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Per-Stallion Revenue</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Total revenue per stallion</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Revenue by season/year</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Average fee per booking</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Revenue trends over time</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Booking Summary</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Total bookings per season</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Slots booked vs. available</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Breeding method breakdown</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Repeat mare owner rate</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Outstanding Balances</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Total outstanding amount</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Per-client breakdown</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Aging report</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Payment reminders</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Recent Activity</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Recent payments received</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>New booking requests</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Contracts pending signature</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Shipments scheduled</span>
-            </li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Booking Management -->
+  <!-- Money -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Booking Management</h2>
+      <h2 class="text-4xl font-bold mb-8">Know What Each Stallion Earns</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        From inquiry to confirmation to breeding, track every booking through its lifecycle.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Season totals pieced together from a checkbook and a notepad are never quite right. With BreederHQ, you see what each stallion has earned this year and over time, and what is still owed.
       </p>
-
-      <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-        <h3 class="text-2xl font-bold mb-4">Booking Workflow</h3>
-        <div class="space-y-4">
-          <div class="flex items-center">
-            <div class="bg-blue-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">1</div>
-            <div>
-              <p class="font-bold">Inquiry Received</p>
-              <p class="text-gray-600 text-sm">Mare owner contacts you about booking</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="bg-blue-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">2</div>
-            <div>
-              <p class="font-bold">Mare Review</p>
-              <p class="text-gray-600 text-sm">Review health testing, pedigree, photos</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="bg-blue-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">3</div>
-            <div>
-              <p class="font-bold">Approval/Decline</p>
-              <p class="text-gray-600 text-sm">Accept or decline the mare</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="bg-blue-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">4</div>
-            <div>
-              <p class="font-bold">Contract & Deposit</p>
-              <p class="text-gray-600 text-sm">Send contract, collect booking fee/deposit</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="bg-blue-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">5</div>
-            <div>
-              <p class="font-bold">Confirmed</p>
-              <p class="text-gray-600 text-sm">Slot reserved, ready for breeding</p>
-            </div>
-          </div>
-          <div class="flex items-center">
-            <div class="bg-green-500 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center mr-4 flex-shrink-0">6</div>
-            <div>
-              <p class="font-bold">Bred</p>
-              <p class="text-gray-600 text-sm">Breeding completed, tracking pregnancy</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Slot Management</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Max bookings per stallion/season</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Available slots display</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Waitlist when full</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Priority booking options</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Booking Details</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Mare and owner information</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Breeding method (live cover, AI)</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Guarantee type selected</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Special terms/notes</span>
-            </li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Financial Tracking -->
+  <!-- Guarantees -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Financial Tracking</h2>
+      <h2 class="text-4xl font-bold mb-8">The Guarantee Stays With the Booking</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        Stud fees, booking fees, collection fees, shipping fees-track every dollar.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Months later, nobody wants to argue about what was promised. Each booking records the guarantee you offered, such as live foal or stands and nurses, so it is there when the question comes up.
       </p>
-
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Fee Types</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Stud fee (full breeding fee)</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Booking fee/deposit</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Collection fee</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Shipping/handling fee</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Chute/facility fee</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Custom fee types</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Payment Tracking</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Payment status per booking</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Partial payments</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Payment methods accepted</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Payment date recording</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Invoice generation</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Receipt sending</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-white border-l-4 border-[hsl(24,95%,53%)] p-6 rounded">
-        <h3 class="text-xl font-bold mb-3">Breeding Guarantee Types</h3>
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <h4 class="font-bold mb-2">Live Foal Guarantee</h4>
-            <p class="text-gray-700 text-sm">Rebred if mare doesn't produce a live foal that stands and nurses. Most common guarantee type.</p>
-          </div>
-          <div>
-            <h4 class="font-bold mb-2">Stands & Nurses</h4>
-            <p class="text-gray-700 text-sm">Foal must stand and nurse within 24 hours. More specific than basic live foal.</p>
-          </div>
-          <div>
-            <h4 class="font-bold mb-2">60-Day Pregnancy</h4>
-            <p class="text-gray-700 text-sm">Rebred if mare is not confirmed pregnant at 60 days. No guarantee after that point.</p>
-          </div>
-          <div>
-            <h4 class="font-bold mb-2">Certified Pregnant</h4>
-            <p class="text-gray-700 text-sm">Guarantee satisfied when vet certifies pregnancy. No rebred rights after certification.</p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Success Metrics -->
+  <!-- Results -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Breeding Success Metrics</h2>
+      <h2 class="text-4xl font-bold mb-8">Results You Can Show</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        Build your stallion's reputation with data. Track conception rates, live foal rates, and producing record statistics.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Mare owners ask how he settles mares and what he throws. BreederHQ keeps each sire's record of breedings, pregnancies and offspring, along with conception and foaling figures for your season.
       </p>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Conception Rates</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>First-cycle conception rate</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Overall conception rate</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>By breeding method (live cover vs. AI)</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Fresh vs. cooled vs. frozen results</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Foaling Statistics</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Live foal rate</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Pregnancy loss rate</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Colt/filly ratio</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Average foals per season</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Producing Record</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Total registered foals</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Foals by year</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Offspring achievements</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Champion offspring count</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Trend Analysis</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Year-over-year comparison</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Seasonal patterns</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Mare owner retention</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Demand trends</span>
-            </li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Marketplace Integration -->
+  <!-- Marketplace -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Marketplace Integration</h2>
+      <h2 class="text-4xl font-bold mb-8">Let Mare Owners Find Him</h2>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        Get your stallion in front of mare owners actively looking for the right match. Your stallion listing pulls directly from your program data.
+      <p class="text-lg text-gray-700 leading-relaxed">
+        A good stallion does no business with owners who never hear of him. With BreederHQ, you can publish a stud listing with his fee and your requirements, and choose what else to show, such as pedigree and health testing. Inquiries from the listing reach your messages.
       </p>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Listing Content</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Photos and video</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Pedigree display</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Health testing documentation</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Competition/show record</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Producing record statistics</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Service Details</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Stud fee pricing</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Available breeding methods</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Slots remaining this season</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Mare requirements</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Shipping availability</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Inquiry Management</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Inquiries flow to your contacts</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Quick response tracking</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Mare owner qualification</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Inquiry-to-booking conversion</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-white border border-gray-200 rounded-lg p-6">
-          <h3 class="text-xl font-bold mb-3">Identity &amp; Credentials</h3>
-          <ul class="space-y-2 text-gray-700">
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Identity confirmation via Stripe Identity</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Health Testing badge</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Quick Responder badge</span>
-            </li>
-            <li class="flex items-start">
-              <span class="mr-3">•</span>
-              <span>Experienced Breeder badge</span>
-            </li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="py-20 px-4 bg-[hsl(24,95%,53%)] text-white">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Run Your Stallion Operation Professionally</h2>
+      <h2 class="text-4xl font-bold mb-8">Run Your Stallion Business from One Place</h2>
 
       <p class="text-xl leading-relaxed mb-8">
-        Revenue dashboards. Booking management. Mare approval workflows. Financial tracking. Success metrics. Marketplace exposure. Everything you need to stand stallions and grow your breeding business.
+        Bookings, payments, guarantees, results and a stud listing for every stallion you stand.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4">
@@ -676,7 +185,7 @@ const faqs = [
   <!-- Related -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold mb-6">Related workflows</h2>
+      <h2 class="text-2xl font-bold mb-6">Related Workflows</h2>
       <div class="space-y-3 text-lg">
         <div>
           <a href="/workflows/semen-inventory" class="text-[hsl(24,95%,53%)] hover:underline">
@@ -716,8 +225,8 @@ const faqs = [
   <RelatedWorkflows
     heading="Related Workflows"
     links={[
-      { title: "Mare Reproductive Tracking", description: "Heat detection, teasing, and ovulation timing for mares.", url: "/workflows/mare-reproductive-tracking" },
-      { title: "Foaling Management", description: "Foaling window prediction and post-foaling records.", url: "/workflows/foaling-management" },
+      { title: "Mare Reproductive Tracking", description: "Follicle exams, ovulation, breedings, and pregnancy checks for mares.", url: "/workflows/mare-reproductive-tracking" },
+      { title: "Foaling Management", description: "Foaling Watch, foaling checks, and foaling records.", url: "/workflows/foaling-management" },
       { title: "Semen Inventory", description: "Track frozen and chilled semen straws across breeding programs.", url: "/workflows/semen-inventory" },
       { title: "Reproductive Inventory", description: "Manage breeding inventory across animals and seasons.", url: "/workflows/reproductive-inventory" },
       { title: "Horse Breeding Software", description: "Mare reproductive tracking, foaling, and stallion services.", url: "/horses" }
