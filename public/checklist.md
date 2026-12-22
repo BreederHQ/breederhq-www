@@ -1,6 +1,6 @@
 # Breeder Software Checklist
 
-Last updated: 2026-11-09
+Last updated: 2026-12-22
 Canonical page: https://breederhq.com/breeder-software-checklist
 Currency: USD
 
@@ -16,7 +16,7 @@ BreederHQ access is invitation only, and the Founders Program is open now. There
 2. Unlimited Animals, Litters And Offspring: Yes. There is no cap on animals, litters, offspring, contacts or breeding plans. (https://breederhq.com/for-breeders)
 3. DNA And Genetic Testing Records: Yes. Keep OFA, PennHIP, Embark, Wisdom Panel, Paw Print, UC Davis and other lab reports as printed, and scan a lab PDF or photo with Scout to extract results for your review. (https://breederhq.com/workflows/genetics-and-health-testing)
 4. Pedigrees And COI: Yes. Multi-generation pedigrees with automatic COI calculation when planning a breeding, and a pedigree you can share as a PDF or PIN-protected link. (https://breederhq.com/workflows/pedigrees)
-5. Heat Cycle And Breeding Tracking: Yes. Species-specific heat tracking with Full and Likely windows, hormone and progesterone testing windows, and an eight-phase breeding plan from Planning to Complete. (https://breederhq.com/workflows/heat-tracking)
+5. Heat Cycle And Breeding Tracking: Yes. Species-specific heat tracking with Full and Likely windows, hormone and progesterone testing windows, and an eight-phase breeding plan from Planning to Complete. Mares do not use heat tracking: they have their own tools, built around follicle exams, ovulation and breedings. (https://breederhq.com/workflows/heat-tracking, https://breederhq.com/workflows/mare-reproductive-tracking)
 6. Offspring Weight And Development Tracking: Yes. Birth records, daily and batch weight entry, trend sparklines, weight anomaly alerts, care logs and rearing protocols for every offspring. (https://breederhq.com/workflows/offspring-care)
 7. Applications And Waitlists: Yes. Take applications by public link, QR code or website embed, screen them, manage waitlists and place animals with buyers. (https://breederhq.com/workflows/applications-and-screening, https://breederhq.com/workflows/waitlists-and-placement)
 8. Contracts And E-Signatures: Yes. Turn your own contract PDF into a template with Fill & Sign, send it to the buyer to sign in the client portal, countersign, and keep the signed copy. (https://breederhq.com/workflows/contracts-and-e-signatures)

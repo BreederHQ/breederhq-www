@@ -10,27 +10,27 @@ const breadcrumbs = [
 const faqs = [
   {
     question: 'What is horse breeding software, and how is it different from generic equine record-keeping?',
-    answer: 'Horse breeding software is built around the operational reality of equine reproduction — mare cycles, teasing notes, breeding session logs (live cover, AI with cooled or frozen semen, embryo transfer), pregnancy checks, foaling records, registration paperwork, and the handoff to a buyer or new owner. Generic equine record-keeping treats horses as line items in a barn database. BreederHQ treats your breeding program as a connected operation, with mare and stallion records, breeding bookings, semen inventory, foals as individuals from day one, and a buyer pipeline that stays in the same account as the records.'
+    answer: 'Horse breeding software is built around the way a mare\'s season runs: exams, ovulation, breedings (live cover, AI with cooled or frozen semen, embryo transfer), pregnancy checks, foaling records, registration details, and the handoff to a buyer or new owner. Generic equine record-keeping treats horses as line items in a barn database. BreederHQ keeps mare and stallion records, stud bookings, semen inventory, each foal\'s own record, and your buyers in the same account.'
   },
   {
     question: 'Does BreederHQ support AI, frozen semen, and embryo transfer cycles?',
-    answer: 'Yes. Each breeding session is logged with the method — live cover, AI with cooled semen, AI with frozen semen, or embryo transfer recipient mare — along with the stallion, collection or shipment date, insemination date, and any reproductive vet notes. Multiple sessions per cycle are supported. BreederHQ does not perform the procedure itself and does not replace your reproductive veterinarian; it tracks what happened and when, so the records are complete when you need them for registry paperwork or a future planning decision.'
+    answer: 'Yes. You can record live cover, AI with cooled or frozen semen, and embryo transfer, including the recipient mare. BreederHQ does not perform the procedure and does not replace your reproductive veterinarian. It keeps what happened and when.'
   },
   {
-    question: 'How does the stallion side work — bookings, contracts, semen inventory?',
-    answer: 'Stallion owners can record stud bookings against each mare, track contracts and stud fees, and manage semen inventory by collection batch — straws or doses on hand, location, shipment history, and what has been used on which mare in which season. The same buyer pipeline that handles foal sales also handles stud bookings, so you are not running a separate spreadsheet for stallion-side commerce.'
+    question: 'How does the stallion side work: bookings, contracts, semen inventory?',
+    answer: 'Stallion owners can publish stud offerings, take breeding bookings, use contracts for stud fees, and keep semen inventory.'
   },
   {
     question: 'Will it work for sport horse, ranch, and hobby breeders the same way?',
-    answer: 'Yes, with the caveat that BreederHQ does not impose a workflow. A small hobby breeder running one mare can use the same product as a Warmblood breeder running ten mares with live cover and AI, or a ranch program running a stallion battery on natural service. Field names are the same; how much of the system you use is yours to decide. There is no separate "lite" version that you outgrow when the operation gets bigger.'
+    answer: 'Yes. Farms from a few broodmares to a full-service barn, using live cover, AI or embryo transfer, use the same product, and how much of it you use is yours to decide.'
   },
   {
     question: 'Can I run a waitlist and take foal deposits in BreederHQ?',
-    answer: 'Yes. Buyers apply through your storefront, approved applicants land on your waitlist tied to a specific mare or upcoming foal, deposits settle through Stripe directly into your bank account, contracts are signed in the same workflow, and once a foal is matched the buyer gets a portal with the foal\'s records, photos, pedigree, and documents. No PayPal screenshots, no "did you get my deposit?" texts at 9 p.m.'
+    answer: 'Yes. Buyers apply through your storefront, approved applicants land on your waitlist tied to a specific mare or upcoming foal, deposits can be paid through Stripe directly into your bank account, contracts are signed in the same workflow, and once a foal is matched the buyer gets a portal with the foal\'s records, photos, pedigree, and documents. No PayPal screenshots, no "did you get my deposit?" texts at 9 p.m.'
   },
   {
-    question: 'What about registry submissions — AQHA, Jockey Club, USEF, Warmblood registries?',
-    answer: 'BreederHQ tracks registration numbers, titles, performance records, DNA test results, and the paperwork you need for registry submissions. It does not file the paperwork on your behalf — you still submit through AQHA, the Jockey Club, your Warmblood registry, or wherever your foals are registered. The point is that when you sit down to fill out the forms, the data is already organized, exportable, and in one place.'
+    question: 'What about registry submissions: AQHA, Jockey Club, USEF, Warmblood registries?',
+    answer: 'BreederHQ tracks registration numbers, titles, performance records, DNA test results for your registry submissions. It does not file the paperwork on your behalf. You still submit through AQHA, the Jockey Club, your Warmblood registry, or wherever your foals are registered. The point is that when you sit down to fill out the forms, the data is already organized and in one place.'
   },
   {
     question: 'How do I get access?',
@@ -40,8 +40,8 @@ const faqs = [
 
 // Equine workflow stages: visual content only, not structured data
 const workflowStages = [
-  'Mare Cycle',
-  'Breeding Session',
+  'Exams and Ovulation',
+  'Breeding',
   'Pregnancy Check',
   'Foaling',
   'Foal Records',
@@ -57,31 +57,31 @@ const workflowStages = [
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "BreederHQ — Horse Breeding Software",
+  "name": "BreederHQ Horse Breeding Software",
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Horse Breeding Software",
   "operatingSystem": "Web, iOS, Android",
   "url": "https://breederhq.com/horse-breeding-software",
-  "description": "Horse breeding software for working farms. Track mares, stallions, foals, breeding bookings, AI and embryo transfer cycles, semen inventory, registrations, waitlists, deposits, contracts, and a buyer portal in one account. Supports nine species including horses.",
+  "description": "Horse breeding software for working farms. Track mares, stallions, foals, breeding bookings, AI and embryo transfer, semen inventory, registrations, waitlists, deposits, contracts, and a buyer portal in one account. Supports nine species including horses.",
   "audience": {
     "@type": "Audience",
     "audienceType": "Horse Breeders"
   },
   "featureList": [
-    "Mare cycle tracking with teasing and ultrasound notes",
-    "Breeding session log — live cover, AI cooled, AI frozen, embryo transfer",
+    "Mare exam records with follicle findings and ovulation dates",
+    "Breeding records: live cover, AI cooled, AI frozen, embryo transfer",
     "Pregnancy confirmation and gestation tracking",
-    "Foaling records with foal-side individual records from day one",
-    "Stallion bookings and stud fee contracts",
-    "Semen inventory by collection batch and location",
+    "Foaling records with an individual record for each foal",
+    "Stud offerings, breeding bookings and stud fee contracts",
+    "Semen inventory and storage",
     "Pedigree generation with COI calculation",
-    "Registry-aware records — AQHA, Jockey Club, USEF, Warmblood registries",
+    "Registration numbers for AQHA, Jockey Club, USEF and Warmblood registries",
     "Performance and titling records on the horse",
     "Waitlist management",
     "Deposit and contract tracking (Stripe)",
     "Per-buyer portal with foal records, photos, pedigree, documents",
     "Built-in marketplace presence at marketplace.breederhq.com",
-    "Mobile-first design (iOS, Android, web)",
+    "Web, iOS and Android",
     "Multi-species support (9 species: horses, dogs, cats, goats, rabbits, sheep, alpacas, llamas, cattle)"
   ],
   "offers": {
@@ -95,7 +95,7 @@ const softwareSchema = {
 
 <BaseLayout
   title="Horse Breeding Software | Mares, Stallions, Foals | BreederHQ"
-  description="Equine breeding software for working farms. Track mares, stallions, foals, breeding bookings, AI/ET cycles, registrations, and buyer records in one place."
+  description="Equine breeding software for working farms. Track mares, stallions, foals, breeding bookings, AI and embryo transfer, registrations, and buyer records in one place."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
 >
@@ -118,7 +118,7 @@ const softwareSchema = {
   <section class="py-20 px-4">
     <div class="max-w-5xl mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold mb-6">Horse Breeding Software for Working Farms</h1>
-      <p class="text-xl text-gray-700 mb-6 leading-relaxed">Mares, stallions, foals, breeding bookings, registrations, buyer records — built for the operational reality of equine reproduction. Nine species in one account, and you can apply to the Founders’ Program now.</p>
+      <p class="text-xl text-gray-700 mb-6 leading-relaxed">Mares, stallions, foals, breeding bookings, registrations, buyer records, built for the operational reality of equine reproduction. Nine species in one account, and you can apply to the Founders’ Program now.</p>
 
       <div class="flex flex-col sm:flex-row gap-4 mb-10">
         <a href="/pricing#apply" class="inline-block bg-[hsl(24,95%,53%)] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[hsl(24,95%,48%)] transition text-center" style="min-height: 44px;">
@@ -127,18 +127,18 @@ const softwareSchema = {
       </div>
 
       <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
-        <h2 class="text-xl font-bold mb-3">Quick Summary for working farms</h2>
+        <h2 class="text-xl font-bold mb-3">Quick Summary for Working Farms</h2>
         <p class="text-gray-700 leading-relaxed mb-3">
-          Equine breeding is operational work on 1,000-pound athletes, with a vet schedule, a breeding shed, a foaling stall, and a registry deadline all running in parallel. Most "breeder software" is dog-first; horse support is a label change and a longer gestation field. That mismatch shows up on every screen.
+          Equine breeding is operational work, with a vet schedule, a breeding shed, a foaling stall and a registry deadline all running in parallel.
         </p>
         <p class="text-gray-700 leading-relaxed">
-          BreederHQ is one of nine species in the same account. Equine surfaces use equine vocabulary — mare, stallion, foal, in-foal, live cover, AI, embryo transfer, breeding session, covering — and the workflow tracks the things a working farm actually records: cycles, breeding sessions across methods, pregnancy checks, foaling, registrations, stud bookings, semen inventory, and a buyer pipeline for both foals and stud services. Right now you get BreederHQ through the Founders’ Program. <a href="/compare/best-horse-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">Comparing equine breeding tools? Read the buyer's guide.</a>
+          BreederHQ is one of nine species in the same account. Equine surfaces use equine vocabulary (mare, stallion, foal, in foal, live cover, AI, embryo transfer), and the workflow follows the things a working farm records: exams, ovulation, breedings by any method, pregnancy checks, foaling, registrations, stud bookings, semen inventory, and a buyer pipeline for both foals and stud services. Right now you get BreederHQ through the Founders’ Program. <a href="/compare/best-horse-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">Comparing equine breeding tools? Read the buyer's guide.</a>
         </p>
       </aside>
 
       <!-- Workflow visual: pill strip (visual content, not schema) -->
       <div class="my-10">
-        <h2 class="text-2xl font-bold mb-4">The equine breeding workflow, one connected system</h2>
+        <h2 class="text-2xl font-bold mb-4">The Equine Breeding Workflow, One Connected System</h2>
         <ol class="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="Stages of a working equine breeding program">
           {workflowStages.map((stage, i) => (
             <>
@@ -152,15 +152,12 @@ const softwareSchema = {
           ))}
         </ol>
         <p class="mt-4 text-lg text-gray-700">
-          <strong>Most horse breeders run this on five different surfaces.</strong> A whiteboard in the barn for cycles, a notebook for the breeding shed, a binder for vet records, PayPal or paper checks for deposits, and email for buyer questions. Horse breeding software collapses that into one operation.
+          <strong>One place instead of several.</strong> Exams, breedings, vet records, deposits and buyer questions can live in one system instead of on a whiteboard, in a notebook, in a binder and in your email.
         </p>
       </div>
 
       <p class="text-lg text-gray-700 leading-relaxed mt-8">
-        Equine reproduction is operational work. Between teasing notes, ultrasounds, breeding sessions across live cover and AI and embryo transfer, pregnancy checks at 14 / 28 / 60 days, foaling, IgG, foal weights, registrations, and the steady drip of buyer and stud-client questions — the software you choose either makes that easier or quietly makes it harder.
-      </p>
-      <p class="text-lg text-gray-700 leading-relaxed mt-4">
-        The hard part is that most software in this category is dog-first. Horse support is usually a checkbox added later, with field names borrowed from another species and a workflow that assumes a one-litter-a-year cadence. For a working farm with a breeding shed, a stallion roster, and a registration deadline coming up, that mismatch shows up everywhere.
+        Between exams, breedings by live cover, AI or embryo transfer, pregnancy checks on your farm's days, foaling, foal weights, registrations and questions from buyers and stud clients, your software either makes the work easier or makes it harder.
       </p>
       <p class="text-lg text-gray-700 leading-relaxed mt-4">
         This page is about what changes when you move equine reproduction off the whiteboard and into a system built for it.
@@ -168,61 +165,61 @@ const softwareSchema = {
     </div>
   </section>
 
-  <!-- What changes when you go from spreadsheet to system -->
+  <!-- What Changes When You Go from Spreadsheet to System -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-8">What changes when you go from spreadsheet to system</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">What Changes When You Go from Spreadsheet to System</h2>
       <p class="text-lg text-gray-700 leading-relaxed mb-10">
         The honest version of the upgrade: here is what stops living in your head, your phone, and three separate notebooks.
       </p>
 
       <div class="grid md:grid-cols-2 gap-8">
         <div>
-          <h3 class="text-2xl font-bold mb-3">1. Mare cycle tracking, not a date field</h3>
+          <h3 class="text-2xl font-bold mb-3">1. A Mares Board, Not a Date Field</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            Each mare has her own cycle history — teasing notes, follicle scans, ovulation calls, the cycles she missed, and the seasonal pattern across years. Open the mare and the picture is already there, instead of paging through a notebook.
+            See which mares need a check today. Each mare's exams, breedings and pregnancy checks stay together, along with her earlier seasons. <a href="/workflows/mare-reproductive-tracking" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">See mare reproductive tracking.</a>
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">2. Breeding sessions across every method</h3>
+          <h3 class="text-2xl font-bold mb-3">2. Breedings by Every Method</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            Live cover, AI with cooled semen, AI with frozen semen, embryo transfer with a recipient mare — each session is logged with stallion, date, semen source, insemination notes, and the reproductive vet's call. Multiple sessions per cycle is the default, not a workaround.
+            Live cover, AI with cooled or frozen semen, and embryo transfer with a recipient mare. Each breeding stays with the mare's history.
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">3. Pregnancy confirmation and tracking</h3>
+          <h3 class="text-2xl font-bold mb-3">3. Pregnancy Confirmation and Tracking</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            14-day, 28-day, 60-day checks are logged on the mare, gestation runs in the background, and the expected foaling window is in front of you — not in the back of a planner that may or may not be in the truck.
+            Pregnancy checks fall on your farm's own days, and you can see when each mare in foal is due.
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">4. Foaling records you can actually find</h3>
+          <h3 class="text-2xl font-bold mb-3">4. Foaling Records You Can Actually Find</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            Foaling notes, presentation, IgG, foal heat, the parts of the night you want to remember and the parts you would rather not. The record stays with the mare, and the foal becomes their own record from day one.
+            Foaling checks as she gets close, then the foaling itself. The foal gets their own record from day one. <a href="/workflows/foaling-management" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">See foaling management.</a>
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">5. Foals as individuals, not a line item</h3>
+          <h3 class="text-2xl font-bold mb-3">5. Foals as Individuals, Not a Line Item</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
             Every foal gets a record from the night they are on the ground. Color and markings, registration number, microchip, growth records, vaccinations, deworming, performance notes later. Not a "Mare X had a foal this year" row.
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">6. Registration paperwork that is already organized</h3>
+          <h3 class="text-2xl font-bold mb-3">6. Registration Paperwork That Is Already Organized</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            Registration numbers across AQHA, Jockey Club, USEF, and the Warmblood registries — plus titles, DNA tests, color, markings, and parents — live on the horse. When the registration form is due, the data is already in one place to export or copy across, not scattered across three apps.
+            Registration numbers across AQHA, Jockey Club, USEF, and the Warmblood registries, plus titles, DNA tests, color, markings, and parents, live on the horse. When the registration form is due, the data is already in one place to copy across, not scattered across three apps.
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">7. Buyer handoff stops being a 30-email loop</h3>
+          <h3 class="text-2xl font-bold mb-3">7. Buyer Handoff Stops Being a 30-Email Loop</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            A serious tool treats waitlists, deposits, and contracts as core objects tied to the mare and the upcoming foal. The buyer gets a portal with their foal's records, photos, pedigree, and documents. The single biggest time win in modern equine breeding software is letting buyers see their own foal without asking you.
+            Waitlists, deposits and contracts stay tied to the mare and the foal she is carrying. The buyer gets a portal with their foal's records, photos, pedigree and documents.
           </p>
         </div>
         <div>
-          <h3 class="text-2xl font-bold mb-3">8. It works on the phone, in the barn aisle</h3>
+          <h3 class="text-2xl font-bold mb-3">8. It Goes to the Barn with You</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            Half the actual work happens away from a desk. Ultrasound notes in the breeding shed, a foal weight in the stall, a stud-client question answered from the truck. The tool should be usable one-handed on a phone — not just "mobile-friendly enough."
+            You can work your mares from a computer or a tablet. BreederHQ also has iPhone and Android apps.
           </p>
         </div>
       </div>
@@ -232,15 +229,12 @@ const softwareSchema = {
   <!-- Stallion-side coverage -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">Stallion side: bookings, contracts, and semen inventory in the same account</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Stallion Side: Bookings, Contracts, and Semen Inventory in the Same Account</h2>
       <p class="text-lg text-gray-700 leading-relaxed mb-4">
-        If you stand a stallion — or several — the commerce side is its own operation. Stud bookings against each mare, contracts and stud fees, season-by-season bookings, refund and live-foal guarantees, and the buyer (mare owner) communications that go with it. In BreederHQ that lives in the same buyer pipeline that handles foal sales, so you are not running a second spreadsheet for stallion-side work.
+        If you stand a stallion, the commerce side is its own operation. Publish stud offerings, take breeding bookings, and use contracts for stud fees, in the same account as your records.
       </p>
       <p class="text-lg text-gray-700 leading-relaxed mb-4">
-        Semen inventory is tracked by collection batch — straws or doses on hand, frozen or cooled, where they are stored, what has been shipped, and which mare and cycle each shipment was used on. When a stud client calls asking how many straws are left from a particular collection, the answer is in front of you.
-      </p>
-      <p class="text-lg text-gray-700 leading-relaxed">
-        For single-stallion hobby programs the semen-inventory module is optional. For a stallion battery with frozen and cooled programs across multiple disciplines, it earns its keep on the first season.
+        Semen inventory keeps track of what you have on hand.
       </p>
     </div>
   </section>
@@ -248,15 +242,12 @@ const softwareSchema = {
   <!-- Multi-discipline -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">Sport horse, ranch, hobby — the tool does not impose a workflow</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Sport Horse, Ranch, Hobby: The Tool Does Not Impose a Workflow</h2>
       <p class="text-lg text-gray-700 leading-relaxed mb-4">
-        BreederHQ does not assume you are a particular kind of breeder. A Warmblood program running ten mares with embryo transfer recipients, an AQHA ranch standing a stallion on natural service, a small Thoroughbred hobby operation with one in-foal mare a year, a Friesian breeder importing frozen semen from Europe — all use the same field names and the same screens. How much of the system you use is up to you.
-      </p>
-      <p class="text-lg text-gray-700 leading-relaxed mb-4">
-        There is no separate "lite" version that you outgrow when the operation gets bigger, and no separate "enterprise" version that condescends to small programs. Every member gets the full thing.
+        BreederHQ does not assume you are a particular kind of breeder. A Warmblood program with embryo transfer recipients, an AQHA ranch standing a stallion on natural service, a Thoroughbred program with a few broodmares and a Friesian breeder using frozen semen from Europe can all use it. How much of it you use is up to you.
       </p>
       <p class="text-lg text-gray-700 leading-relaxed">
-        If your program runs horses plus another species — a sport horse breeder who also runs a small kennel, a ranch with cattle and quarter horses, a goat dairy with a couple of riding horses on the side — all of it lives in the same account. One login, one buyer pipeline, one set of records.
+        If your program runs horses plus another species (a sport horse breeder who also runs a small kennel, a ranch with cattle and quarter horses, a goat dairy with a couple of riding horses on the side), all of it lives in the same account. One login, one buyer pipeline, one set of records.
       </p>
     </div>
   </section>
@@ -264,15 +255,15 @@ const softwareSchema = {
   <!-- Honest scope -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">What BreederHQ does not do for horses</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">What BreederHQ Does Not Do for Horses</h2>
       <p class="text-lg text-gray-700 leading-relaxed mb-4">
         Honest scope, because it matters on this side of the industry.
       </p>
       <ul class="list-disc pl-6 text-lg text-gray-700 leading-relaxed space-y-3">
         <li><strong>We do not perform embryo transfer, AI, or any reproductive procedure.</strong> Your reproductive veterinarian does the work. BreederHQ records what was done and when, so the paperwork is complete.</li>
-        <li><strong>We do not provide veterinary services or treatment recommendations.</strong> The tool tracks vet visits, ultrasounds, IgG, vaccinations, and notes; clinical decisions are between you and your vet.</li>
-        <li><strong>We do not file registry submissions on your behalf.</strong> AQHA, the Jockey Club, USEF, the Warmblood registries — you still submit through them directly. BreederHQ keeps the data you need to submit organized in one place.</li>
-        <li><strong>We do not verify, vet, or vouch for breeders.</strong> No "verified breeder" badges, no curated tiers. Identity and credentials on BreederHQ are handled through third-party passthroughs (Stripe Identity, public registries) and provider self-attestation — not platform endorsement.</li>
+        <li><strong>We do not provide veterinary services or treatment recommendations.</strong> The tool tracks vet visits, ultrasounds, vaccinations, and notes; clinical decisions are between you and your vet.</li>
+        <li><strong>We do not file registry submissions on your behalf.</strong> AQHA, the Jockey Club, USEF, the Warmblood registries: you still submit through them directly. BreederHQ keeps the data you need to submit organized in one place.</li>
+        <li><strong>We do not verify, vet, or vouch for breeders.</strong> No "verified breeder" badges, no curated tiers. Identity and credentials on BreederHQ are handled through third-party passthroughs (Stripe Identity, public registries) and provider self-attestation, not platform endorsement.</li>
       </ul>
       <p class="text-lg text-gray-700 leading-relaxed mt-6">
         For the full posture on what verification means (and does not mean) on BreederHQ, see <a href="/trust" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">Identity and Credentials</a>.
@@ -283,12 +274,12 @@ const softwareSchema = {
   <!-- Pricing teaser -->
   <section class="py-20 px-4 bg-[hsl(24,95%,53%)] text-white">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">Built for working farms, not enterprise SaaS</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Built for Working Farms, Not Enterprise SaaS</h2>
       <p class="text-lg leading-relaxed mb-6">
         Right now you get BreederHQ through the Founders’ Program: apply on the pricing page, pick a time for a live intro call, and run your program on BreederHQ for 60 days while you share your feedback. We set up your program for you so your mares, stallions, and breeding records are in place before you start working in the platform. The Founders’ Program closes December 31, 2026.
       </p>
       <p class="text-lg leading-relaxed mb-8">
-        Same product whether you run one in-foal mare or a stallion battery and ten broodmares. You get the full thing — no "lite" version you outgrow.
+        Built for farms from a few broodmares to a full-service barn.
       </p>
       <div class="flex flex-col sm:flex-row gap-4">
         <a href="/pricing#apply" class="inline-block bg-white text-[hsl(24,95%,53%)] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition text-center" style="min-height: 44px;">
@@ -301,7 +292,7 @@ const softwareSchema = {
   <!-- FAQ -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-8">Frequently asked questions</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">Frequently Asked Questions</h2>
       <div class="space-y-6">
         {faqs.map((faq) => (
           <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
@@ -316,7 +307,7 @@ const softwareSchema = {
   <!-- Related resources -->
   <section class="py-16 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold mb-6">Learn more</h2>
+      <h2 class="text-2xl font-bold mb-6">Learn More</h2>
       <div class="space-y-3 text-lg">
         <div><a href="/horses" class="text-[hsl(24,95%,53%)] hover:underline font-semibold">→ Horse breeding software features</a></div>
         <div><a href="/compare/best-horse-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline">→ Compare horse breeding software (buyer's guide)</a></div>
@@ -332,9 +323,9 @@ const softwareSchema = {
   <!-- Final CTA -->
   <section class="py-20 px-4">
     <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">Run your whole breeding program in one system</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Run Your Whole Breeding Program in One System</h2>
       <p class="text-lg text-gray-700 leading-relaxed mb-8">
-        Mares, stallions, foals, bookings, registrations, waitlists, deposits, contracts, buyer portal — connected, on your phone. The Founders’ Program closes December 31, 2026, so apply now.
+        Mares, stallions, foals, bookings, registrations, waitlists, deposits, contracts and a buyer portal, all connected. The Founders’ Program closes December 31, 2026, so apply now.
       </p>
       <a href="/pricing#apply" class="inline-block bg-[hsl(24,95%,53%)] text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-[hsl(24,95%,48%)] transition" style="min-height: 44px;">
         Apply Now →

@@ -35,14 +35,14 @@ BreederHQ supports nine species, all fully live and public, with species-specifi
 
 ### Horses (All Breeds)
 
-- Mare reproductive cycle tracking with follicle exams.
-- Stallion syndicate management.
+- A Mares board with follicle exams, ovulation, breedings, pregnancy checks, foaling checks and recipient mares.
+- Stud offerings and breeding bookings.
 - Semen inventory (fresh, chilled, frozen).
-- Embryo inventory with ET recipient placement.
-- AI (artificial insemination) workflow.
-- AQHA, Jockey Club, APHA, AHA, USEF registry support.
+- Embryo inventory, and embryo transfer with recipient mares.
+- Records of live cover and AI (artificial insemination) breedings.
+- Registration details for registries such as AQHA, the Jockey Club, APHA, AHA and USEF.
 - Foaling calendar.
-- Audit readiness: Coggins (EIA) testing, state interstate health certificates, USEF drug testing, breed-association registration audits, state racing commissions.
+- Stud bookings can require a health certificate and Coggins (EIA) results.
 
 ### Goats (All Breeds)
 

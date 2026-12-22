@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     question: 'Does heat tracking work for cats, horses, goats, rabbits, or sheep?',
-    answer: 'Yes. The biology is different across species (induced ovulators like cats and rabbits work differently from spontaneous ovulators like dogs and horses), but the principle is the same: record actual cycles, learn the individual\'s pattern, predict the next window. BreederHQ adapts cycle tracking to each species.'
+    answer: 'Yes for cats, goats, rabbits, and sheep. The biology is different across species (induced ovulators like cats and rabbits work differently from spontaneous ovulators like dogs), but the principle is the same: record actual cycles, learn the individual\'s pattern, predict the next window. BreederHQ adapts cycle tracking to each of them. Mares get their own tools, built around follicle exams, ovulation and breedings.'
   }
 ];
 
@@ -444,7 +444,7 @@ const howTo = {
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>{faq.answer}</p>
+            <p>{faq.answer}{faq.answer.includes('Mares get their own tools') && <> <a href="/workflows/mare-reproductive-tracking" class="text-[hsl(24,95%,53%)] hover:underline">See mare reproductive tracking</a></>}</p>
           </div>
         </details>
       ))}
