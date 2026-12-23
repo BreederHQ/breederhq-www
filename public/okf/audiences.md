@@ -27,7 +27,7 @@ Landing page: [/for-breeders](https://breederhq.com/for-breeders).
 1. Help me run a real program without living in spreadsheets or losing data across tools.
 2. Help me look professional and trustworthy to buyers I've never met.
 3. Help me make better breeding decisions (pedigree, COI, genetics, health, lethal-combination warnings).
-4. Give me the paper trail I need to survive an audit, inspection, or program review (USDA/APHIS Animal Welfare Act, state ag kennel licensing, DHIA/DHIR milk records, ADGA Linear Appraisal, FAMACHA parasite scoring, USDA Scrapie Flock Certification, Brucellosis and bTB and BQA, National Dairy FARM, Coggins/EIA testing, USEF drug testing, ARBA registration audits, CFA/TICA audits, IRS and accountant audits, insurance audits).
+4. Give me the paper trail I need to survive an audit, inspection, or program review (USDA/APHIS Animal Welfare Act, state ag kennel licensing, DHIA/DHIR milk records, ADGA Linear Appraisal, FAMACHA parasite scoring, USDA Scrapie Flock Certification, Brucellosis and bTB and BQA, National Dairy FARM, Coggins/EIA testing, USEF, ARBA registration audits, CFA/TICA audits, IRS and accountant audits, insurance audits).
 5. Make my program legible to the people who need to see inside it (vets, co-owners, guardian homes, business partners, spouses, accountants, buyers).
 6. Actually run this as a business (financial dashboard, expense categorization, revenue rollups per breeding plan and per litter and per year, exportable P&L).
 7. Automate the busywork so the animals get more of my time.

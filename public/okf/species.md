@@ -41,7 +41,7 @@ BreederHQ supports nine species, all fully live and public, with species-specifi
 - Embryo inventory, and embryo transfer with recipient mares.
 - Records of live cover and AI (artificial insemination) breedings.
 - Registration details for registries such as AQHA, the Jockey Club, APHA, AHA and USEF.
-- Foaling calendar.
+- Mares in foal, due dates and care, foaling checks and foaling records.
 - Stud bookings can require a health certificate and Coggins (EIA) results.
 
 ### Goats (All Breeds)

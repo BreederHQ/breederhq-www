@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: 'How does the withdrawal period countdown work?',
-    answer: 'When you record a medication with a withdrawal period, BreederHQ calculates the clearance date automatically. The countdown updates every time you log a new dose, so the expiry is always based on the most recent administration, not just the start date. You\'ll see a red countdown badge that turns green when the animal is clear.'
+    answer: 'When you record a medication with a withdrawal period, BreederHQ calculates the clearance date automatically. The countdown updates every time you log a new dose, so the expiry is always based on the most recent administration, not just the start date. You\'ll see a red countdown badge that turns green when the animal is clear. The countdown covers meat and milk withdrawal. It does not cover show, competition or racing withdrawal, so check those rules with your vet and the governing body.'
   },
   {
     question: 'Can I track a multi-day treatment course?',
@@ -49,7 +49,7 @@ const howTo = {
   steps: [
     { name: 'Add a medication course', text: 'Select the animal, choose from common medication templates or enter a custom medication. Set the dosage, route, frequency, and treatment duration. Add withdrawal period days if applicable.' },
     { name: 'Log each dose', text: 'As you administer each dose, tap "Log Dose" in the mobile or web app to record the date, time, and who gave it. The system tracks compliance, calculates the next due date automatically, and sends a push notification when the next dose is coming up.' },
-    { name: 'Monitor withdrawal periods', text: 'For competition or sale animals, the withdrawal countdown updates with every dose. A red badge shows days remaining. When the withdrawal clears, the badge turns green.' },
+    { name: 'Monitor withdrawal periods', text: 'For meat and milk withdrawal, the countdown updates with every dose. A red badge shows days remaining. When the withdrawal clears, the badge turns green.' },
     { name: 'Upload supporting documents', text: 'Attach prescriptions, vet invoices, or lab results to any treatment course. Upload a PDF or photo and Scout AI auto-extracts medication details.' },
     { name: 'Use group medication for herds or kennels', text: 'For group treatments like deworming, select multiple animals and log the medication once. Each animal gets individual tracking.' },
     { name: 'Share health records with Vet View', text: 'Open the Vet View from the animal\'s Health tab to read the report on screen, then download a PDF or choose Share With Vet to create a PIN-protected link your vet can open without an account. Print a stall card for at-a-glance reference.' }
@@ -59,7 +59,7 @@ const howTo = {
 
 <BaseLayout
   title="Medication Tracking That Keeps Up With You | BreederHQ"
-  description="BreederHQ keeps medication records organized: treatment courses, automatic withdrawal countdowns, and a Vet View for your vet. See medication tracking."
+  description="BreederHQ keeps medication records organized: treatment courses, meat and milk withdrawal countdowns, and a Vet View for your vet. See medication tracking."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
   howTo={howTo}
@@ -87,11 +87,11 @@ const howTo = {
       <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
         <h2 class="text-xl font-bold mb-3">Quick Summary</h2>
         <p class="text-gray-700 leading-relaxed">
-          You already manage medications for your animals, from routine deworming to post-surgical antibiotics to withdrawal compliance for competition or sale. BreederHQ keeps the record-keeping organized: treatment courses with dose-by-dose logging, automatic withdrawal countdowns, next-dose reminders that push to the BreederHQ mobile app, and a Vet View that turns your records into a health report for your vet.
+          You already manage medications for your animals, from routine deworming to post-surgical antibiotics to meat and milk withdrawal periods. BreederHQ keeps the record-keeping organized: treatment courses with dose-by-dose logging, automatic withdrawal countdowns, next-dose reminders that push to the BreederHQ mobile app, and a Vet View that turns your records into a health report for your vet.
         </p>
       </aside>
       <p class="text-xl text-gray-700 leading-relaxed">
-        You know how to care for your animals. The challenge is keeping track of everything: multi-day courses, next-dose timing, and withdrawal periods for competition or sale. BreederHQ makes sure that record stays complete and accessible, without adding work to your day.
+        You know how to care for your animals. The challenge is keeping track of everything: multi-day courses, next-dose timing, and meat and milk withdrawal periods. BreederHQ makes sure that record stays complete and accessible, without adding work to your day.
       </p>
     </div>
   </section>
@@ -114,7 +114,7 @@ const howTo = {
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span>Withdrawal periods that must be tracked accurately for competition eligibility</span>
+          <span>Meat and milk withdrawal periods that must be tracked accurately</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
@@ -130,7 +130,7 @@ const howTo = {
         </li>
       </ul>
       <p class="text-lg text-gray-700 leading-relaxed">
-        A missed dose, a miscounted withdrawal day, or a lost prescription record can mean a failed drug test, a disqualification, or a conversation with your vet or buyer you'd rather not have.
+        A missed dose, a miscounted withdrawal day, or a lost prescription record can mean milk or meat that goes out too soon, or a conversation with your vet or buyer you'd rather not have.
       </p>
     </div>
   </section>
@@ -188,7 +188,7 @@ const howTo = {
         <div>
           <h3 class="text-2xl font-bold mb-4">Withdrawal periods get miscalculated</h3>
           <p class="text-lg text-gray-700 leading-relaxed">
-            An animal gets a dose on the 1st, clearance is the 11th. Then something comes up and they get another dose on the 5th. Now clearance should be the 15th, but if you're counting from the first dose, you think they're clear on the 11th. That four-day gap can mean a positive drug test at a show or an unhappy buyer taking home an animal that hasn't cleared.
+            An animal gets a dose on the 1st, clearance is the 11th. Then something comes up and they get another dose on the 5th. Now clearance should be the 15th, but if you're counting from the first dose, you think they're clear on the 11th. That four-day gap can mean milk in the tank, or an animal sent for meat, before it has cleared.
           </p>
         </div>
 
@@ -373,7 +373,7 @@ const howTo = {
       <ul class="space-y-3 text-lg text-gray-700">
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span>Show or compete and need accurate withdrawal tracking</span>
+          <span>Sell milk or meat and need accurate withdrawal tracking</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
@@ -411,7 +411,7 @@ const howTo = {
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
-          <span>You don't compete and don't need withdrawal tracking</span>
+          <span>You don't sell milk or meat and don't need withdrawal tracking</span>
         </li>
         <li class="flex items-start">
           <span class="mr-3">•</span>
@@ -446,7 +446,7 @@ const howTo = {
           </svg>
         </summary>
         <div class="faq-answer">
-          <p>When you record a medication with a withdrawal period, BreederHQ calculates the clearance date automatically. The countdown updates every time you log a new dose, so the expiry is always based on the most recent administration, not just the start date. You'll see a red countdown badge that turns green when the animal is clear.</p>
+          <p>When you record a medication with a withdrawal period, BreederHQ calculates the clearance date automatically. The countdown updates every time you log a new dose, so the expiry is always based on the most recent administration, not just the start date. You'll see a red countdown badge that turns green when the animal is clear. The countdown covers meat and milk withdrawal. It does not cover show, competition or racing withdrawal, so check those rules with your vet and the governing body.</p>
         </div>
       </details>
 
