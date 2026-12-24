@@ -58,12 +58,6 @@ const DOCUMENTS = [
     title: 'Privacy Policy',
     description:
       'How BreederHQ collects, uses, shares and protects your data across the platform and mobile apps.',
-    // Version 1.2.1 is published ahead of its December 21, 2026 effective date
-    // so that the advance notice can link to it. Version 1.2 stays in effect
-    // until then and is kept at a stable URL below. Remove this notice and the
-    // entry below once 1.2.1 is in effect.
-    notice:
-      'This is version 1.2.1 of the Privacy Policy, which takes effect on December 21, 2026. Until then, version 1.2 remains in effect: <a href="/legal/privacy-1-2" class="text-[hsl(24,95%,45%)] underline">read version 1.2</a>.',
   },
   {
     slug: 'privacy-1-2',
@@ -73,7 +67,7 @@ const DOCUMENTS = [
       'Version 1.2 of the BreederHQ Privacy Policy, in effect until December 21, 2026.',
     unlisted: true,
     notice:
-      'This is version 1.2 of the Privacy Policy, which remains in effect until December 21, 2026. Version 1.2.1 takes effect on that date: <a href="/legal/privacy" class="text-[hsl(24,95%,45%)] underline">read version 1.2.1</a>.',
+      'This is version 1.2 of the Privacy Policy, which was in effect through December 20, 2026 and has been superseded: <a href="/legal/privacy" class="text-[hsl(24,95%,45%)] underline">read the current Privacy Policy</a>.',
   },
   {
     slug: 'acceptable-use',
