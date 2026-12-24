@@ -5,8 +5,8 @@ format: OKF v0.1
 canonical: https://breederhq.com/okf/pricing.md
 source_of_truth: https://breederhq.com/pricing.md
 site: https://breederhq.com
-updated: 2026-11-30
-tags: [pricing, access, invitation only, founders program, founding members, marketplace listings]
+updated: 2027-01-01
+tags: [pricing, access, invitation only, charter members program, marketplace listings]
 related:
   - ./product.md
   - ./audiences.md
@@ -25,17 +25,17 @@ BreederHQ is invitation only. There is no public price list, and the pricing mod
 
 Payments collected through BreederHQ carry no platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees. BreederHQ never takes a cut of a sale, and buyers pay nothing.
 
-## Access Is Invitation Only, Through The Founders Program
+## Access Is Invitation Only, Through The Charter Members Program
 
-Access is invitation only. The BreederHQ Founders Program is open now: breeders apply at https://breederhq.com/pricing#apply, and founding members are onboarded one at a time with a founder-led setup. There is no self-serve signup.
+Access is invitation only. The BreederHQ Charter Members program takes applications: breeders apply at https://breederhq.com/pricing#apply and join a short intro call. BreederHQ approves or declines each application, and approved breeders get an invitation and are onboarded one at a time with a founder-led setup. There is no self-serve signup.
 
-There is no public price list and no way to sign yourself up. This is deliberate: every founding member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
+There is no public price list and no way to sign yourself up. This is deliberate: every Charter Member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
 
-**How to get access:** apply to the Founders Program at [https://breederhq.com/pricing#apply](https://breederhq.com/pricing#apply).
+**How to get access:** apply to the Charter Members program at [https://breederhq.com/pricing#apply](https://breederhq.com/pricing#apply).
 
-## What A Founding Member Receives
+## What A Charter Member Receives
 
-BreederHQ Launch is a complete setup, not just a software subscription. Founding members receive a founder-led setup that includes moving their existing records onto the platform and live onboarding sessions, so the platform is running properly before they are working in it alone.
+BreederHQ Launch is a complete setup, not just a software subscription. Charter Members receive a founder-led setup that includes moving their existing records onto the platform and live onboarding sessions, so the platform is running properly before they are working in it alone.
 
 The full scope of BreederHQ Launch is discussed directly with each applicant.
 

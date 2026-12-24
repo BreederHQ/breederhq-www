@@ -236,7 +236,7 @@ const STANDALONE_PAGES = [
     slug: 'sms-terms',
     title: 'SMS Terms',
     description:
-      'The terms for BreederHQ Founders Program text messages: what is sent, how often, how to opt out, and how to get help.',
+      'The terms for BreederHQ text messages about Founders Program and Charter Members applications: what is sent, how often, how to opt out, and how to get help.',
   },
   {
     slug: 'site-terms',

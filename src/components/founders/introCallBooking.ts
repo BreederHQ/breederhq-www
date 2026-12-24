@@ -34,7 +34,7 @@ export interface IntroCallBookingOptions {
 
 const RECLAIM_ORIGIN = 'https://app.reclaim.ai';
 
-const INTRO_CALL_TITLE = 'BreederHQ Founders Intro Call';
+const INTRO_CALL_TITLE = 'BreederHQ Intro Call';
 const INTRO_CALL_DETAILS = 'Join with the Zoom link in your calendar invite from admin@breederhq.com.';
 /** Used when Reclaim's message carries no usable end time. */
 const INTRO_CALL_MINUTES = 60;
@@ -137,7 +137,7 @@ function introCallIcs(start: Date, end: Date): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//BreederHQ//Founders Intro Call//EN',
+    'PRODID:-//BreederHQ//Intro Call//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -229,7 +229,7 @@ export function initIntroCallBooking(options: IntroCallBookingOptions): void {
   if (urls.embed && embedCard) {
     const frame = document.createElement('iframe');
     frame.src = urls.embed;
-    frame.title = "Book your Founders' Program intro call";
+    frame.title = 'Book your BreederHQ intro call';
     // Reclaim's embed posts no size messages (only MEETING_BOOKED), so the page
     // sizes the frame. Both layouts pin their Next / Back buttons to the
     // frame's bottom edge and scroll the time list inside the frame (a day
@@ -262,7 +262,7 @@ export function initIntroCallBooking(options: IntroCallBookingOptions): void {
     const url = URL.createObjectURL(new Blob([icsText], { type: 'text/calendar;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'breederhq-founders-intro-call.ics';
+    a.download = 'breederhq-intro-call.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();

@@ -4,7 +4,7 @@ slug: glossary
 format: OKF v0.1
 canonical: https://breederhq.com/okf/glossary.md
 site: https://breederhq.com
-updated: 2026-07-01
+updated: 2027-01-01
 tags: [glossary, terminology, breeder vocabulary]
 related:
   - ./product.md
@@ -44,9 +44,10 @@ Terms breeders and buyers use, with BreederHQ-specific meanings where relevant.
 | Offspring | Species-neutral term for newborns (puppies, kittens, foals, kids, lambs, calves, crias, kits). Used on shared species-neutral pages. |
 | Birthing | Species-neutral term for whelping, foaling, kidding, lambing, calving, queening, kindling. Used on shared species-neutral pages. |
 | Trust page | The Identity and Credentials policy page at /trust. Legally reviewed. |
-| BreederHQ Launch | The founding-member offer. A founder-led setup covering record migration and live onboarding sessions, plus platform access. Offered through the Founders Program; scope is discussed directly with each applicant. |
-| Founding member | A breeder onboarded through the Founders Program. A permanent identity, shown as an optional storefront badge. |
-| Founders Program | The way breeders get BreederHQ access, which is invitation only. The program is open now; breeders apply at https://breederhq.com/pricing#apply and are onboarded one at a time. |
+| BreederHQ Launch | The Charter Member offer. A founder-led setup covering record migration and live onboarding sessions, plus platform access. Offered through the Charter Members program; scope is discussed directly with each applicant. |
+| Charter Member | A breeder approved and invited through the Charter Members program, which starts with a 60-day trial and no card. |
+| Founding member | A breeder who joined through the earlier Founders Program, now closed to new applicants. A permanent identity, shown as an optional storefront badge. |
+| Charter Members program | The way new breeders get BreederHQ access, which is invitation only. Breeders apply at https://breederhq.com/pricing#apply, join a short intro call and, if approved, are onboarded one at a time. |
 
 ## Cross-References
 

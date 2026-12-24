@@ -1,6 +1,6 @@
 # Breeder Software Checklist
 
-Last updated: 2026-12-22
+Last updated: 2027-01-01
 Canonical page: https://breederhq.com/breeder-software-checklist
 Currency: USD
 
@@ -8,7 +8,7 @@ A plain, item-by-item checklist for comparing breeder software: fees, pedigrees,
 
 ## Access Note
 
-BreederHQ access is invitation only, and the Founders Program is open now. There is no public price list, no self-serve signup, and the pricing model has not been set. Apply at https://breederhq.com/pricing#apply. Payments carry no BreederHQ platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees.
+BreederHQ access is invitation only, and the Charter Members program takes applications. There is no public price list, no self-serve signup, and the pricing model has not been set. Apply at https://breederhq.com/pricing#apply. Payments carry no BreederHQ platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees.
 
 ## Checklist
 
@@ -47,7 +47,7 @@ BreederHQ access is invitation only, and the Founders Program is open now. There
 ## Links
 
 - Checklist page: https://breederhq.com/breeder-software-checklist
-- Founders Program application: https://breederhq.com/pricing#apply
+- Charter Members program application: https://breederhq.com/pricing#apply
 - Machine-readable pricing: https://breederhq.com/pricing.md
 - Marketplace: https://marketplace.breederhq.com
 - LLM context: https://breederhq.com/llms.txt

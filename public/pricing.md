@@ -1,6 +1,6 @@
 # BreederHQ Pricing
 
-Last updated: 2026-11-30
+Last updated: 2027-01-01
 Canonical page: https://breederhq.com/pricing
 Currency: USD
 
@@ -10,17 +10,17 @@ BreederHQ is invitation only. There is no public price list, and the pricing mod
 
 Payments collected through BreederHQ carry no platform fee: breeders and providers keep 100% apart from Stripe's standard processing fees. BreederHQ never takes a cut of a sale, and buyers pay nothing.
 
-## Access Is Invitation Only, Through The Founders Program
+## Access Is Invitation Only, Through The Charter Members Program
 
-Access is invitation only. The BreederHQ Founders Program is open now: breeders apply at https://breederhq.com/pricing#apply, and founding members are onboarded one at a time with a founder-led setup. There is no self-serve signup.
+Access is invitation only. The BreederHQ Charter Members program takes applications: breeders apply at https://breederhq.com/pricing#apply and join a short intro call. BreederHQ approves or declines each application, and approved breeders get an invitation and are onboarded one at a time with a founder-led setup. There is no self-serve signup.
 
-There is no public price list and no way to sign yourself up. This is deliberate: every founding member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
+There is no public price list and no way to sign yourself up. This is deliberate: every Charter Member receives a founder-led setup, and onboarding capacity is the constraint that limits how many breeders can start at once.
 
-**How to get access:** apply to the Founders Program at https://breederhq.com/pricing#apply.
+**How to get access:** apply to the Charter Members program at https://breederhq.com/pricing#apply.
 
-## What A Founding Member Receives
+## What A Charter Member Receives
 
-BreederHQ Launch is a complete setup, not just a software subscription. Founding members receive a founder-led setup that includes moving their existing records onto the platform and live onboarding sessions, so the platform is running properly before they are working in it alone. Breeders can also bring their own material in themselves: records through Scout import, their own contract PDF through Fill & Sign, and their existing application form (see https://breederhq.com/workflows/bring-what-you-have).
+BreederHQ Launch is a complete setup, not just a software subscription. Charter Members receive a founder-led setup that includes moving their existing records onto the platform and live onboarding sessions, so the platform is running properly before they are working in it alone. Breeders can also bring their own material in themselves: records through Scout import, their own contract PDF through Fill & Sign, and their existing application form (see https://breederhq.com/workflows/bring-what-you-have).
 
 The full scope of BreederHQ Launch is discussed directly with each applicant.
 
@@ -47,11 +47,11 @@ This is a deliberate difference from extractive-broker marketplaces, which take 
 
 ## Frequently Asked
 
-- **How much does BreederHQ cost?** There is no public price list. Access is invitation only, and the pricing model has not been set. Apply to the Founders Program at https://breederhq.com/pricing#apply.
-- **Can I sign up right now?** There is no self-serve signup, and access is invitation only. The Founders Program is open now: apply at https://breederhq.com/pricing#apply and founding members are onboarded one at a time.
-- **Is there a free trial?** No. The 14-day free trial has been retired. Founding members receive a founder-led setup instead.
+- **How much does BreederHQ cost?** There is no public price list. Access is invitation only, and the pricing model has not been set. Apply to the Charter Members program at https://breederhq.com/pricing#apply.
+- **Can I sign up right now?** There is no self-serve signup, and access is invitation only. The Charter Members program takes applications: apply at https://breederhq.com/pricing#apply. After a short intro call, BreederHQ approves or declines, and approved breeders are onboarded one at a time.
+- **Is there a free trial?** There is no self-serve trial. Approved breeders get an invitation and start with a 60-day trial, with no card, and a founder-led setup.
 - **Is there a free tier?** No.
-- **Why is there no price on the pricing page?** Spots are limited by onboarding capacity, not by software licences. Every founding member gets a personal setup, so BreederHQ onboards breeders one at a time rather than selling seats at scale.
+- **Why is there no price on the pricing page?** Spots are limited by onboarding capacity, not by software licences. Every Charter Member gets a personal setup, so BreederHQ onboards breeders one at a time rather than selling seats at scale.
 - **What species does BreederHQ support?** Nine: Dogs, Cats, Horses, Goats, Sheep, Cattle, Alpacas, Llamas, Rabbits.
 - **Does the marketplace charge transaction fees?** No. BreederHQ never takes a percentage of a sale.
 - **Is BreederHQ audit-ready?** Yes. Health records, vaccination logs, medication logs with meat and milk withdrawal periods, milk and production records, parasite-management logs, ownership provenance, timestamped signed contracts, financial ledger, and movement records are exportable and timestamped for USDA/APHIS, DHIA/DHIR, ADGA Linear Appraisal, FAMACHA/SCSRPC, USDA Scrapie, Brucellosis/bTB/BQA, National Dairy FARM, Coggins/EIA, USEF, ARBA, CFA/TICA, and breed-club registration audits, plus IRS, accountant, and insurance audits.
@@ -59,7 +59,7 @@ This is a deliberate difference from extractive-broker marketplaces, which take 
 
 ## Links
 
-- Founders Program application: https://breederhq.com/pricing#apply
+- Charter Members program application: https://breederhq.com/pricing#apply
 - Large-scale operations and registries: https://breederhq.com/contact
 - Dog breeding software comparison: https://breederhq.com/compare/best-dog-breeding-software
 - Marketplace: https://marketplace.breederhq.com
