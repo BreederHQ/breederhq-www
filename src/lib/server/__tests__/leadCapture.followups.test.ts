@@ -1,5 +1,5 @@
 /**
- * Interest-based auto-reply follow-ups point breeders at the Founders' Program
+ * Interest-based auto-reply follow-ups point breeders at the Charter Members
  * application, not a waitlist.
  *
  * Run: node --import tsx --test src/lib/server/__tests__/leadCapture.followups.test.ts
@@ -8,9 +8,9 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { INTEREST_FOLLOWUPS } from '../leadCapture';
 
-const APPLY = { label: "Apply To The Founders' Program", url: 'https://breederhq.com/pricing#apply' };
+const APPLY = { label: 'Apply To Become A Charter Member', url: 'https://breederhq.com/pricing#apply' };
 
-describe('interest follow-ups: Founders\' Program application button', () => {
+describe('interest follow-ups: Charter Members application button', () => {
   for (const key of ['manage_breeding', 'list_animals']) {
     it(`${key} offers the application button`, () => {
       assert.ok(INTEREST_FOLLOWUPS[key].nextSteps.some((s) => s.label === APPLY.label && s.url === APPLY.url));

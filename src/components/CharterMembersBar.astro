@@ -1,0 +1,49 @@
+---
+/**
+ * The Charter Members invitation bar: one line and an Apply Now button.
+ *
+ * Shared by HeaderV3 and by the pages that render their own header.
+ *
+ * applyHref is where Apply Now goes. A value that starts with "#" is an anchor on
+ * the same page: the bar scrolls to it and focuses its first field instead of
+ * navigating, so /pricing does not reload.
+ */
+interface Props {
+  applyHref?: string;
+}
+const { applyHref = '/pricing#apply' } = Astro.props;
+---
+
+<div class="cm-bar" data-pagefind-ignore="all" data-program-banner>
+  <div class="cm-row">
+    <span>Charter Members, By Invitation</span>
+    <a class="cm-btn" href={applyHref} data-cm-apply>Apply Now <span aria-hidden="true">&#8594;</span></a>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    // An on-page target (the /pricing form): scroll to it and focus its first field.
+    var apply = document.querySelector('[data-cm-apply]');
+    var href = apply && apply.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href.length < 2) return;
+    apply.addEventListener('click', function (e) {
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var fields = target.querySelectorAll('input:not([type="hidden"]):not([tabindex="-1"]), select, textarea');
+      for (var i = 0; i < fields.length; i++) {
+        if (fields[i].offsetParent !== null) { fields[i].focus({ preventScroll: true }); break; }
+      }
+    });
+  })();
+</script>
+
+<style is:global>
+  /* Navy on bright orange, no brown. */
+  .cm-bar { position: relative; z-index: 60; background: linear-gradient(90deg, #FF5A1F, #FF7A2E 55%, #FF9A3C); color: #0A0F1A; font-weight: 600; font-size: 14.5px; text-align: center; }
+  .cm-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; padding: 10px 18px; }
+  .cm-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; background: #0A0F1A; color: #FFFFFF; font-weight: 700; font-size: 13.5px; text-decoration: none; }
+  @media (max-width: 639px) { .cm-row { padding: 8px 12px; gap: 8px 10px; } }
+</style>

@@ -5,13 +5,7 @@
 
 import type { APIRoute } from 'astro';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
-import {
-  FoundersProgramClosedError,
-  foundersClosedResponse,
-  processLead,
-  refuseIfFoundersClosed,
-  type LeadData,
-} from '../../lib/server/leadCapture';
+import { processLead, type LeadData } from '../../lib/server/leadCapture';
 import { HUMAN_CHECK_MESSAGE } from '../../lib/humanCheck';
 import { checkHuman } from '../../lib/server/turnstile';
 
@@ -30,7 +24,7 @@ const COUNTRIES = new Set(['US', 'CA', 'OTHER']);
 const START_TIMINGS = new Set(['asap', 'within_month', 'few_months', 'exploring']);
 
 /**
- * The Founders' Program partnership acknowledgment, identified by a version.
+ * The partnership acknowledgment, identified by a version.
  *
  * The page sends the tick and the version of the wording it rendered. The
  * version is recorded only if it is on this allowlist, so a stored version
@@ -63,8 +57,16 @@ const START_TIMINGS = new Set(['asap', 'within_month', 'few_months', 'exploring'
  *   intro call, I'll be asked to run my program on BreederHQ, join the working
  *   sessions and share honest feedback." The same commitment as v2; the call
  *   it follows is now named an intro call.
+ * - charter-members-partnership-v1 (2027-01-01): "I understand the Charter
+ *   Members program is a working partnership. If my application is approved
+ *   after the intro call, I'll be asked to run my program on BreederHQ, join the
+ *   working sessions and share honest feedback."
  */
-const PARTNERSHIP_ACK_VERSIONS = new Set(['founders-partnership-v2', 'founders-partnership-v3']);
+const PARTNERSHIP_ACK_VERSIONS = new Set([
+  'founders-partnership-v2',
+  'founders-partnership-v3',
+  'charter-members-partnership-v1',
+]);
 /** What a tick with no version is recorded as. See above. */
 const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
 
@@ -90,8 +92,8 @@ const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
  *    and one Cloudflare says failed; the sender is asked to try again with
  *    their answers kept, and given an email address. A result Cloudflare could
  *    not judge (outage, wrong secret) is accepted and marked for the team. The
- *    Founders form carries no check, so a caller posting under its source is
- *    neither checked nor marked.
+ *    Charter Members application form carries no check, so a caller posting
+ *    under its source is neither checked nor marked.
  */
 
 /** Below this, a submission is suspiciously fast — but see COMBINED_* below. */
@@ -254,12 +256,6 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
-    // 1b. The Founders' Program has closed. Refused before validation, rate
-    // limiting and processing, so a refused application records nothing, sends
-    // no confirmation and raises no alert. Only launch_waitlist is affected.
-    const closedResponse = refuseIfFoundersClosed(clampString(body.source, 50), new Date());
-    if (closedResponse) return closedResponse;
-
     // Server-side validation (mirrors client + acts as the source of truth)
     const email = clampString(body.email, 254)?.toLowerCase();
     if (!email) return badRequest('Email is required.');
@@ -285,7 +281,7 @@ export const POST: APIRoute = async ({ request }) => {
       phoneE164 = parsed.number;
     }
 
-    // Source-specific required fields. launch_waitlist (the Founders' Program
+    // Source-specific required fields. launch_waitlist (the program
     // application) always requires a phone number and a contact preference:
     // every applicant may need to be reached about their tour, whatever way
     // they prefer (ruling, 2026-10-04). Requiring the number does not require
@@ -318,7 +314,7 @@ export const POST: APIRoute = async ({ request }) => {
       // Strictly boolean true: a string "false" or "yes" is not a ticked box.
       if (body.partnership_ack !== true) {
         return badRequest(
-          "Please confirm you understand the Founders' Program is a working partnership."
+          "Please confirm you understand the Charter Members program is a working partnership."
         );
       }
       if (body.partnership_ack_version === undefined) {
@@ -491,9 +487,6 @@ export const POST: APIRoute = async ({ request }) => {
       }
     );
   } catch (error) {
-    // The cutoff passed between the check above and processLead's own check.
-    if (error instanceof FoundersProgramClosedError) return foundersClosedResponse();
-
     console.error('Error processing contact form:', error);
 
     return new Response(

@@ -10,41 +10,6 @@ import {
   holdUntilDate,
   isHoldDate,
 } from '../foundersIntroCall';
-import {
-  FOUNDERS_CLOSED_CODE,
-  FOUNDERS_CLOSED_MESSAGE,
-  isFoundersApplicationRefused,
-} from '../foundersDeadline';
-
-/**
- * Thrown by processLead for a Founders' Program application that arrives after
- * the program closed. Nothing has been sent or recorded when it is thrown.
- */
-export class FoundersProgramClosedError extends Error {
-  readonly code = FOUNDERS_CLOSED_CODE;
-  constructor() {
-    super(FOUNDERS_CLOSED_MESSAGE);
-    this.name = 'FoundersProgramClosedError';
-  }
-}
-
-/** 410 Gone: the Founders' Program application no longer exists. */
-export function foundersClosedResponse(): Response {
-  return new Response(
-    JSON.stringify({
-      success: false,
-      code: FOUNDERS_CLOSED_CODE,
-      error: FOUNDERS_CLOSED_MESSAGE,
-    }),
-    { status: 410, headers: { 'Content-Type': 'application/json' } }
-  );
-}
-
-/** The refusal for this source at this time, or null when it may proceed. */
-export function refuseIfFoundersClosed(source: string | undefined, now: Date): Response | null {
-  return isFoundersApplicationRefused(source, now) ? foundersClosedResponse() : null;
-}
-
 export interface LeadData {
   email: string;
   name?: string;
@@ -95,7 +60,7 @@ export interface LeadData {
   /** How soon they would start. One of: asap | within_month | few_months | exploring. */
   start_timing?: string;
   /**
-   * The Founders' Program partnership acknowledgment version, set by
+   * The partnership acknowledgment version, set by
    * /api/contact from its own constant when the applicant ticked the box.
    * Never a value the browser supplied.
    */
@@ -1291,7 +1256,7 @@ export const INTEREST_FOLLOWUPS:Record<string, InterestFollowUp> = {
     nextSteps: [
       { label: 'See all workflows', url: 'https://breederhq.com/workflows' },
       { label: 'Pricing', url: 'https://breederhq.com/pricing' },
-      { label: "Apply To The Founders' Program", url: 'https://breederhq.com/pricing#apply' },
+      { label: "Apply To Become A Charter Member", url: 'https://breederhq.com/pricing#apply' },
     ],
   },
   offer_services: {
@@ -1324,7 +1289,7 @@ export const INTEREST_FOLLOWUPS:Record<string, InterestFollowUp> = {
     nextSteps: [
       { label: 'See the breeder workflows', url: 'https://breederhq.com/workflows' },
       { label: 'Pricing', url: 'https://breederhq.com/pricing' },
-      { label: "Apply To The Founders' Program", url: 'https://breederhq.com/pricing#apply' },
+      { label: "Apply To Become A Charter Member", url: 'https://breederhq.com/pricing#apply' },
     ],
   },
   genetic_health: {
@@ -1395,7 +1360,7 @@ function holdDateOf(lead: EnrichedLead): string {
 }
 
 /**
- * The Founders' Program application reply.
+ * The Charter Members application reply.
  *
  * Deliberately personal: no header image, no logo, two real names, one button.
  * A branded layout reads as marketing, which is what lands in a Promotions
@@ -1434,12 +1399,16 @@ function buildWaitlistReply(lead: EnrichedLead): { subject: string; html: string
       text: `Hi ${first || 'there'},`,
     },
     {
-      html: 'Thanks for applying to the BreederHQ Founders&#39; Program. We read every application ourselves.',
-      text: "Thanks for applying to the BreederHQ Founders' Program. We read every application ourselves.",
+      html: 'Thanks for applying to the BreederHQ Charter Members program. We read every application ourselves.',
+      text: "Thanks for applying to the BreederHQ Charter Members program. We read every application ourselves.",
     },
     {
       html: 'The next step is a 60-minute live Zoom intro call with the two of us. If you already picked a time on our website, you are all set.',
       text: 'The next step is a 60-minute live Zoom intro call with the two of us. If you already picked a time on our website, you are all set.',
+    },
+    {
+      html: 'After the call we approve or decline your application, and if approved you get an invitation and a 60-day trial with no card.',
+      text: 'After the call we approve or decline your application, and if approved you get an invitation and a 60-day trial with no card.',
     },
     {
       html: 'If you have not picked a time yet, choose one here:',
@@ -1610,7 +1579,7 @@ export async function postTourFocus(
 }
 
 /**
- * Send the Founders' Program application confirmation, then record it on the
+ * Send the Charter Members application confirmation, then record it on the
  * applicant's timeline when `platform` is given.
  *
  * The timeline line states only what Resend answered: a 2xx is `sent` and a 4xx
@@ -2111,17 +2080,8 @@ export async function processLead(
     ip?: string;
     userAgent?: string;
     referrer?: string;
-  },
-  /** The clock, injectable so tests do not depend on the real date. */
-  now: () => Date = () => new Date()
-): Promise<EnrichedLead> {
-  // First, before anything is enriched, recorded, emailed or alerted: a
-  // Founders' Program application after the cutoff has no side effects at all.
-  // Other sources are never affected.
-  if (isFoundersApplicationRefused(leadData.source, now())) {
-    throw new FoundersProgramClosedError();
   }
-
+): Promise<EnrichedLead> {
   console.log('📥 Processing lead:', leadData.email);
 
   // Prepare enriched lead object

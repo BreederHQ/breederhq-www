@@ -35,18 +35,8 @@ import BedPopup from '../../components/better-every-day/BedPopup.astro';
 import IntroCallBooking from '../../components/founders/IntroCallBooking.astro';
 import IntroCallVideoCover from '../../components/founders/IntroCallVideoCover.astro';
 import FoundersReviews from '../../components/founders/FoundersReviews.astro';
-import FoundersCountdownBar from '../../components/FoundersCountdownBar.astro';
+import CharterMembersBar from '../../components/CharterMembersBar.astro';
 import { demoUrl } from '../../lib/demoLink';
-import {
-  FOUNDERS_CLOSE_LOCAL,
-  isFoundersClosedOnServer,
-} from '../../lib/foundersDeadline';
-
-// Pages built after the server cutoff render the closed state directly. The
-// build clock is used, not the visitor's: before the cutoff the HTML stays the
-// open application and the browser switches at the visitor's own midnight.
-const foundersClosedAtBuild = isFoundersClosedOnServer(Date.now());
-
 // All nine supported species. Cattle is excluded from the public marketplace
 // buyer directory (see marketplaceData.ts SpeciesKey) but is supported and
 // belongs here: this field asks a breeder what they breed, not what a buyer
@@ -67,7 +57,7 @@ const SPECIES = [
 
 // ── Qualification fields ────────────────────────────────────────────────────
 //
-// What is being granted here is a complimentary lifetime subscription plus
+// What is being granted here is a sponsored 60-day start plus
 // founder-led onboarding — a real cost, given to a small number of people. These
 // questions exist to answer one thing: does this breeder justify that grant.
 //
@@ -187,9 +177,9 @@ const START_TIMING = [
 // The booking screen (Reclaim links, embed id) lives in
 // components/founders/IntroCallBooking.astro.
 
-const title = "Apply To The BreederHQ Founders' Program";
+const title = 'Apply To Become A BreederHQ Charter Member';
 const description =
-  "BreederHQ is choosing its founding breeders one at a time. Apply to the Founders' Program and book a live intro call with the founders.";
+  'BreederHQ is choosing its Charter Members one at a time. Apply, book a live intro call with the founders, and join by invitation if approved.';
 const canonical = 'https://breederhq.com/pricing';
 
 // Dark surfaces, matching the rest of the site rather than the cream this page
@@ -224,10 +214,10 @@ const optionClass =
 // in the same change. Sending it is what lets a tab opened before a wording
 // change still record the wording that tab showed.
 // (SMS consent below is a separate statement with its own version.)
-const PARTNERSHIP_ACK_VERSION = 'founders-partnership-v3';
-const PARTNERSHIP_ACK_LEAD = "I understand the Founders' Program is a working partnership.";
+const PARTNERSHIP_ACK_VERSION = 'charter-members-partnership-v1';
+const PARTNERSHIP_ACK_LEAD = 'I understand the Charter Members program is a working partnership.';
 const PARTNERSHIP_ACK_BODY =
-  "If we both decide it's a good fit after the intro call, I'll be asked to run my program on BreederHQ, join the working sessions and share honest feedback.";
+  "If my application is approved after the intro call, I'll be asked to run my program on BreederHQ, join the working sessions and share honest feedback.";
 
 // The SMS consent statement, identified by a VERSION rather than carried as a
 // string the browser submits.
@@ -243,21 +233,21 @@ const PARTNERSHIP_ACK_BODY =
 // will say something different from what a breeder actually read. Change the
 // wording and the ID together, or not at all.
 //
-// Scope is deliberately narrow. It names the Founders program and nothing else,
+// Scope is deliberately narrow. It names the Charter Members program and nothing else,
 // so it cannot be read as authorising general marketing; widening what is sent
 // later means a new version and asking again, not reinterpreting this one.
 //
-// v2 adds the message-frequency and HELP disclosures that carriers require of
-// toll-free SMS opt-in wording. The links to the SMS Terms and SMS Privacy sit
+// The sentence carries the message-frequency and HELP disclosures that carriers
+// require of toll-free SMS opt-in wording. The links to the SMS Terms and SMS Privacy sit
 // beneath the checkbox, outside this sentence, so the sentence stays the exact
 // text the platform records for this version.
-const SMS_CONSENT_VERSION = 'founders-sms-v2';
+const SMS_CONSENT_VERSION = 'charter-members-sms-v1';
 const SMS_CONSENT_TEXT =
-  'I agree to receive text messages from BreederHQ about my Founders program application. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.';
+  'I agree to receive text messages from BreederHQ about my Charter Members application. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.';
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-founders-closed={foundersClosedAtBuild ? '' : undefined}>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -304,30 +294,7 @@ const SMS_CONSENT_TEXT =
       5.17:1 on the same ground.
     */
     .text-edit-required { color: hsl(0 84% 60%); }
-
-    /*
-      The Founders' Program close. The state is one attribute on <html>, set in
-      the markup when the page is built after the cutoff, before first paint by
-      the script below when the visitor's own midnight has passed, and by the
-      page script if the page is still open when it arrives. Everything that
-      differs between the two states is switched here, so nothing is rebuilt
-      and nothing shifts: the closed panel sits inside the same #apply-form card.
-    */
-    #apply-closed { display: none; }
-    html[data-founders-closed] #apply-closed { display: block; }
-    html[data-founders-closed] [data-founders-when="open"] { display: none !important; }
-    html:not([data-founders-closed]) [data-founders-when="closed"] { display: none !important; }
   </style>
-
-  {/* Runs before first paint so a visitor who arrives after their own midnight
-      never sees the form flash. The same comparison as isFoundersClosedLocally
-      in lib/foundersDeadline.ts, which the page script uses for the live
-      switch; this copy is inline only because it must run before paint. */}
-  <script is:inline define:vars={{ closeY: FOUNDERS_CLOSE_LOCAL.year, closeM: FOUNDERS_CLOSE_LOCAL.monthIndex, closeD: FOUNDERS_CLOSE_LOCAL.day }}>
-    if (Date.now() >= new Date(closeY, closeM, closeD, 0, 0, 0).getTime()) {
-      document.documentElement.setAttribute('data-founders-closed', '');
-    }
-  </script>
 
   {/* Ordering is load-bearing and mirrors BaseLayout: the paid-query snapshot
       must run before Analytics, because gtag.js strips gclid from the URL via
@@ -352,14 +319,13 @@ const SMS_CONSENT_TEXT =
   */}
   {/*
     #apply is the whole page, so /pricing#apply lands at scroll position zero with
-    the countdown bar, the headline and the form in view, and the closed panel sits
-    inside it. The form card itself is #apply-form, the target of every in-page
-    "apply" link. The countdown bar carries the page's Apply Now button, so the
+    the invitation bar, the headline and the form in view. The form card itself is #apply-form, the target of every in-page
+    "apply" link. The invitation bar carries the page's Apply Now button, so the
     header keeps only the logo.
   */}
   <div id="apply" class="min-h-screen flex flex-col bg-[#070C16] text-slate-100">
 
-    <FoundersCountdownBar applyHref="#apply-form" />
+    <CharterMembersBar applyHref="#apply-form" />
 
     <header class="mx-auto w-full max-w-6xl flex items-center justify-between gap-4 px-6 py-6 sm:px-8">
       <a href="/" class="text-[19px] font-semibold tracking-tight no-underline">
@@ -389,8 +355,7 @@ const SMS_CONSENT_TEXT =
           <div class="mb-6 flex items-center gap-2.5">
             <span class="h-1.5 w-1.5 rounded-full bg-[hsl(24,95%,53%)] ring-4 ring-[#1B2B4D]"></span>
             <span class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-              <span data-founders-when="open">Founders&rsquo; Program &middot; Applications Close December 31, 2026</span>
-              <span data-founders-when="closed">Founders&rsquo; Program &middot; Applications Closed</span>
+              Charter Members &middot; By Invitation
             </span>
           </div>
 
@@ -402,8 +367,7 @@ const SMS_CONSENT_TEXT =
 
           <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate-200 [text-wrap:pretty]">
             We move your records, build your storefront and set up your program with you, live.
-            Founders keep a rate nobody gets after launch, along with other benefits, for as long
-            as they stay.
+            If approved, you start a 60-day trial, with no card needed.
           </p>
         </section>
 
@@ -422,20 +386,21 @@ const SMS_CONSENT_TEXT =
           </p>
           {/* Phones only: there the form sits below the content. */}
           <a
-            href="#apply-form" data-founders-when="open"
+            href="#apply-form"
             class="mt-[18px] flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[hsl(24,95%,53%)] bg-[hsl(24,95%,53%)] px-6 py-3 text-base font-semibold text-white no-underline transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(24,95%,53%)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070C16] lg:hidden"
-          >Apply For A Founding Spot</a>
+          >Apply For A Charter Spot</a>
         </section>
 
         <FoundersReviews />
 
         <section>
-          <h2 class={sectionHeadingClass}>Only For Breeders Who Join Before Launch</h2>
+          <h2 class={sectionHeadingClass}>What Charter Members Get</h2>
           <ul class="m-0 grid list-none gap-3.5 p-0">
             {[
               ['Your records moved for you.', 'Spreadsheets, another program’s exports, paper. We land them in BreederHQ, so you do not start from a blank screen.'],
               ['Your storefront built with you.', 'Your animals, your litters, your buyers’ first impression.'],
-              ['A Founders rate for as long as you stay.', 'It is not offered again after launch.'],
+              ['Marketplace listing fees waived.', 'For as long as you are a Charter Member.'],
+              ['A 60-day trial.', 'Run your own program on BreederHQ before either of us decides.'],
               ['Aaron and Carie, directly.', 'Live working sessions while we set you up, and after that a direct line to us for support whenever you need it.'],
               ['A say in what we build.', 'Your feedback goes straight to the founders and the developers.'],
               ['No credit cards or payment details at all.', ''],
@@ -445,14 +410,11 @@ const SMS_CONSENT_TEXT =
               </li>
             ))}
           </ul>
-          <p class="mt-[22px] border-t border-white/10 pt-[18px] text-base font-medium leading-relaxed text-slate-100">
-            Founders keep all of this after launch. Breeders who join after launch won&rsquo;t be eligible.
-          </p>
         </section>
 
         <section>
           <p class={kickerClass}>How It Works</p>
-          <h2 class={sectionHeadingClass}>From Application To Founding Member</h2>
+          <h2 class={sectionHeadingClass}>From Application To Charter Member</h2>
           <ol class="m-0 grid list-none grid-cols-1 gap-3.5 p-0 lg:grid-cols-2">
             {[
               {
@@ -463,17 +425,17 @@ const SMS_CONSENT_TEXT =
               {
                 n: 2,
                 title: 'Book Your Intro Call',
-                body: 'Right after you apply, pick a time for a live 60-minute Zoom intro call with Aaron and Carie, the founders of BreederHQ. We hold your application for 14 days, so attend an intro call in that time to secure your place.',
+                body: 'Right after you apply, pick a time for a live 60-minute Zoom intro call with Aaron and Carie, the founders of BreederHQ. We hold your application for 14 days, so attend an intro call in that time to keep your application open.',
               },
               {
                 n: 3,
                 title: 'Join Your Intro Call',
-                body: "We walk through your program with you, show you BreederHQ in action and go over every Founders' Program benefit. Afterward, we both decide whether it is a good fit.",
+                body: "We walk through your program with you, show you BreederHQ in action and go over what Charter Members get and what it costs. Afterward, we approve or decline your application.",
               },
               {
                 n: 4,
-                title: 'Earn Lifetime Founders Status',
-                body: 'We set up your program for you. You run it on BreederHQ for 60 days and share your feedback along the way. Then your Founders status is yours for life.',
+                title: 'Run Your 60-Day Trial',
+                body: 'Approved breeders get an invitation. We set up your program for you. You run it on BreederHQ for 60 days, with no card, and share your feedback along the way. Then we both decide whether to continue.',
               },
             ].map((s) => (
               <li class="flex flex-col gap-2 rounded-[14px] border border-white/10 bg-white/[0.03] p-[18px]">
@@ -486,13 +448,13 @@ const SMS_CONSENT_TEXT =
         </section>
 
         <section>
-          <p class={kickerClass}>A Partnership, Not A Free Trial</p>
+          <p class={kickerClass}>A Working Partnership</p>
           <h2 class={sectionHeadingClass}>What We Ask Of You</h2>
           <p class="mb-5 max-w-[56ch] text-[17px] leading-relaxed text-slate-300">
-            Founding members get a level of help and value we will not offer after launch. It asks something of both of us, and we would rather you know that before you apply.
+            Charter Members get hands-on help setting up. It asks something of both of us, and we would rather you know that before you apply.
           </p>
           <ul class="m-0 grid list-none gap-3 p-0">
-            <li class={`${bulletClass} text-slate-200`}>Run your program on BreederHQ during your founding period, not just look around.</li>
+            <li class={`${bulletClass} text-slate-200`}>Run your program on BreederHQ during your trial, not just look around.</li>
             <li class={`${bulletClass} text-slate-200`}>Join three live working sessions with us in your first 45 days.</li>
             <li class={`${bulletClass} text-slate-200`}>Share honest feedback on what is working for you.</li>
             <li class={`${bulletClass} text-slate-200`}>If BreederHQ earns it, share your experience publicly with other breeders.</li>
@@ -529,7 +491,7 @@ const SMS_CONSENT_TEXT =
                   'You are outside the US or Canada. For now, we are only onboarding breeders there.',
                   'You cannot set aside a few hours over the next 60 days.',
                   'You are interested in breeding but not running a breeding program yet.',
-                  'You would rather wait for general launch. Founders’ Program spots and the founding rate will not be available then.',
+                  'You would rather wait for general launch.',
                 ].map((text) => (
                   <li class={fitItemClass}>
                     <span aria-hidden="true" class={`${fitMarkerClass} bg-[#1B2B4D] text-[#fcd9a8]`}>&ndash;</span>
@@ -546,16 +508,9 @@ const SMS_CONSENT_TEXT =
         id="apply-form"
         class="w-full max-w-md scroll-mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_2px_rgba(2,6,15,0.20),0_12px_32px_-12px_rgba(2,6,15,0.35)] sm:p-8 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:justify-self-end lg:overflow-y-auto"
       >
-        {/* Shown in place of the application once the program has closed. It
-            lives inside the #apply page anchor. */}
-        <div id="apply-closed" role="status">
-          <h2 class="text-lg font-semibold tracking-tight text-white">The Founders&rsquo; Program Is Now Closed</h2>
-          <p class="mt-2 text-base leading-relaxed text-slate-300">Thank you to every breeder who applied. Launch pricing is coming soon.</p>
-        </div>
-
-        <div data-founders-when="open">
+        <div>
         <BedRow />
-        <h2 class="text-lg font-semibold tracking-tight text-white">Apply For A Founding Spot</h2>
+        <h2 class="text-lg font-semibold tracking-tight text-white">Apply For A Charter Spot</h2>
         <p class="mt-1 text-sm leading-relaxed text-slate-400">Aaron or Carie reads every application.</p>
 
         <form id="waitlist-form" novalidate class="mt-6 flex flex-col gap-[18px]">
@@ -983,15 +938,10 @@ const SMS_CONSENT_TEXT =
           >Apply And Pick A Time</button>
           </div>
 
-          <p class="text-center text-[13.5px] font-medium leading-relaxed text-slate-200">
-            <span data-founders-when="open">The Founders&rsquo; Program closes December 31, 2026.</span>
-            <span data-founders-when="closed">The Founders&rsquo; Program is now closed.</span>
-          </p>
-
           <p id="waitlist-error"class="hidden text-[13.5px] leading-relaxed text-red-400" role="alert"></p>
 
           <p class="mt-0.5 text-xs leading-relaxed text-slate-400">
-            We use your details only to contact you about the Founders&rsquo; Program. No newsletter, no sharing.
+            We use your details only to contact you about the Charter Members program. No newsletter, no sharing.
           </p>
         </form>
         </div>
@@ -1050,7 +1000,6 @@ const SMS_CONSENT_TEXT =
       saveDraft,
     } from '../../lib/applicationDraft';
     import { holdUntilDate } from '../../lib/foundersIntroCall';
-    import { watchFoundersDeadline } from '../../lib/foundersDeadline';
     import { initIntroCallBooking } from '../../components/founders/introCallBooking';
     import { AsYouType, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 
@@ -1062,12 +1011,6 @@ const SMS_CONSENT_TEXT =
     // therefore forgeable, which is fine: it is one cheap layer beside the
     // honeypot and the rate limit, not a gate on its own.
     const RENDERED_AT = Date.now();
-
-    // A page left open past the visitor's own midnight switches to the closed
-    // panel when it arrives. Markup and styles already carry both states.
-    watchFoundersDeadline(() => {
-      document.documentElement.setAttribute('data-founders-closed', '');
-    });
 
     const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
     if (form) {
@@ -1211,7 +1154,7 @@ const SMS_CONSENT_TEXT =
           const ack = fs.querySelector<HTMLInputElement>('input[name="partnership_ack"]');
           if (!ack?.checked) {
             ack?.focus();
-            return "Please confirm you understand the Founders' Program is a working partnership.";
+            return "Please confirm you understand the Charter Members program is a working partnership.";
           }
         }
         return null;
@@ -1439,7 +1382,7 @@ const SMS_CONSENT_TEXT =
       };
 
       const bookingRoot = document.querySelector<HTMLElement>('[data-intro-call-booking]');
-      const foundersBar = document.querySelector<HTMLElement>('[data-founders-banner]');
+      const programBar = document.querySelector<HTMLElement>('[data-program-banner]');
 
       /**
        * Swap the application for the booking screen. The hold date is today
@@ -1449,7 +1392,7 @@ const SMS_CONSENT_TEXT =
       function showBookingStep(key: string, referredByBreeder: boolean) {
         screenEl.hidden = true;
         doneEl.hidden = false;
-        if (foundersBar) foundersBar.hidden = true;
+        if (programBar) programBar.hidden = true;
         if (bookingRoot) {
           initIntroCallBooking({
             root: bookingRoot,
@@ -1690,7 +1633,7 @@ const SMS_CONSENT_TEXT =
         // on its allowlist.
         if (!partnershipAck) {
           form.querySelector<HTMLInputElement>('input[name="partnership_ack"]')?.focus();
-          return showError("Please confirm you understand the Founders' Program is a working partnership.");
+          return showError("Please confirm you understand the Charter Members program is a working partnership.");
         }
         payload.partnership_ack = true;
         // Never omitted: the server reads a missing version as the older

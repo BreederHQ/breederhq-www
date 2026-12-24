@@ -436,8 +436,9 @@ describe('the confirmation email: the approved intro-call wording', () => {
       mail.text,
       [
         'Hi Jo,',
-        "Thanks for applying to the BreederHQ Founders' Program. We read every application ourselves.",
+        "Thanks for applying to the BreederHQ Charter Members program. We read every application ourselves.",
         'The next step is a 60-minute live Zoom intro call with the two of us. If you already picked a time on our website, you are all set.',
+        'After the call we approve or decline your application, and if approved you get an invitation and a 60-day trial with no card.',
         'If you have not picked a time yet, choose one here:',
         `Pick My Intro Call Time:\n${PAGE}`,
         HOLD,
