@@ -10,6 +10,8 @@ import TrackingInit from '../components/TrackingInit.astro';
 interface Props {
   title: string;
   description: string;
+  /** Leaves the page out of the site search index; its address and robots meta are unchanged. */
+  excludeFromSearch?: boolean;
   breadcrumbs?: Array<{ name: string; url: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   howTo?: {
@@ -104,7 +106,7 @@ interface Props {
   omitFeatureList?: boolean;
 }
 
-const { title, description, breadcrumbs, faqs, howTo, article, service, product, noindex, hideLogo, ogImage: ogImageProp, canonicalOverride, omitFeatureList = false } = Astro.props;
+const { title, description, breadcrumbs, faqs, howTo, article, service, product, noindex, hideLogo, ogImage: ogImageProp, canonicalOverride, omitFeatureList = false, excludeFromSearch = false } = Astro.props;
 // Astro is configured with `trailingSlash: 'never'`, so every page's canonical
 // URL must be slash-free - including the homepage. Without this normalization
 // the homepage canonical was `https://breederhq.com/` (with slash) while every
@@ -523,9 +525,10 @@ if (article) {
       ONLY content inside data-pagefind-body when at least one page declares
       it, which scopes search to real page content and excludes nav, footer,
       analytics, and other boilerplate. The /search page is excluded via
-      data-pagefind-ignore on its own root.
+      data-pagefind-ignore on its own root. A page passing excludeFromSearch
+      declares no body, so Pagefind leaves it out of the index altogether.
     -->
-    <div data-pagefind-body>
+    <div data-pagefind-body={excludeFromSearch ? undefined : ''}>
       <slot />
     </div>
     <Footer />

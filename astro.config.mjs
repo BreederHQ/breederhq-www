@@ -15,9 +15,8 @@ const excludedPages = [
   // no page renders there, and they stay listed so a future page cannot slip into the sitemap.
   'https://breederhq.com/demo',
   'https://breederhq.com/demo/login',
-  'https://breederhq.com/legal/privacy-1-2', // Superseded archive of Privacy Policy 1.2; unlisted and noindex
-  // Upcoming 2.2 legal package pages (scripts/sync-legal-documents.mjs, UPCOMING_DOCUMENTS): noindex
-  // and out of the sitemap until the effective date, when each moves to its stable URL.
+  // Legal pages from scripts/sync-legal-documents.mjs that stay out of the sitemap.
+  // Versioned addresses: the product links to them; canonical points at the main page.
   'https://breederhq.com/legal/terms-2-2',
   'https://breederhq.com/legal/seller-agreement-2-2',
   'https://breederhq.com/legal/buyer-terms-2-2',
@@ -26,7 +25,16 @@ const excludedPages = [
   'https://breederhq.com/legal/acceptable-use-1-2',
   'https://breederhq.com/legal/legal-definitions-1-1',
   'https://breederhq.com/legal/privacy-1-3',
-  'https://breederhq.com/legal/electronic-signing-information',
+  // Previous versions: noindex.
+  'https://breederhq.com/legal/terms-2-1',
+  'https://breederhq.com/legal/privacy-1-2-1',
+  'https://breederhq.com/legal/privacy-1-2',
+  'https://breederhq.com/legal/acceptable-use-1-1',
+  'https://breederhq.com/legal/buyer-terms-2-1',
+  'https://breederhq.com/legal/seller-agreement-2-1',
+  'https://breederhq.com/legal/service-provider-agreement-1-1',
+  'https://breederhq.com/legal/transaction-terms-1-2',
+  'https://breederhq.com/legal/legal-definitions-1-0',
   'https://breederhq.com/get-app', // QR redirect target — noindex
   'https://breederhq.com/founders/intro-call', // Founders applicant's return page (links carry her key) — noindex
   'https://breederhq.com/founders/intro-call/answer', // Founders check-in answer page — noindex

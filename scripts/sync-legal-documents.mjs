@@ -47,184 +47,176 @@ const OUT_DIR = resolve(repoRoot, 'src/pages/legal');
 const DOCUMENTS = [
   {
     slug: 'terms',
-    file: 'terms-of-service-2.1.md',
+    file: 'terms-of-service-2.2.md',
+    stripDraftHeader: true,
     title: 'Terms of Service',
     description:
       'The terms governing use of BreederHQ, covering the platform, the marketplace and the client portal.',
   },
   {
     slug: 'privacy',
-    file: 'privacy-policy-1.2.1.md',
+    file: 'privacy-policy-1.3.md',
+    stripDraftHeader: true,
     title: 'Privacy Policy',
     description:
       'How BreederHQ collects, uses, shares and protects your data across the platform and mobile apps.',
   },
   {
-    slug: 'privacy-1-2',
-    file: 'privacy-policy-1.2.md',
-    title: 'Privacy Policy (Version 1.2)',
-    description:
-      'Version 1.2 of the BreederHQ Privacy Policy, in effect until December 21, 2026.',
-    unlisted: true,
-    notice:
-      'This is version 1.2 of the Privacy Policy, which was in effect through December 20, 2026 and has been superseded: <a href="/legal/privacy" class="text-[hsl(24,95%,45%)] underline">read the current Privacy Policy</a>.',
-  },
-  {
     slug: 'acceptable-use',
-    file: 'acceptable-use-policy-1.1.md',
+    file: 'acceptable-use-policy-1.2.md',
+    stripDraftHeader: true,
     title: 'Acceptable Use Policy',
     description:
       'What is and is not permitted on BreederHQ, and how BreederHQ responds to violations.',
   },
   {
     slug: 'buyer-terms',
-    file: 'buyer-terms-2.1.md',
+    file: 'buyer-terms-2.2.md',
+    stripDraftHeader: true,
     title: 'Buyer Terms',
     description:
       'The terms that apply when browsing listings, joining waitlists, and buying animals or services on the BreederHQ Marketplace.',
   },
   {
     slug: 'seller-agreement',
-    file: 'breeder-seller-agreement-2.1.md',
+    file: 'breeder-seller-agreement-2.2.md',
+    stripDraftHeader: true,
     title: 'Breeder/Seller Agreement',
     description:
       'The agreement breeders accept when listing animals on the BreederHQ Marketplace.',
   },
   {
     slug: 'service-provider-agreement',
-    file: 'service-provider-agreement-1.1.md',
+    file: 'service-provider-agreement-1.2.md',
+    stripDraftHeader: true,
     title: 'Service Provider Agreement',
     description:
       'The agreement farriers, trainers, veterinarians, groomers, transporters and other animal-care professionals accept when offering services on BreederHQ.',
   },
   {
     slug: 'transaction-terms',
-    file: 'marketplace-transaction-terms-1.2.md',
+    file: 'marketplace-transaction-terms-1.3.md',
+    stripDraftHeader: true,
     title: 'Marketplace Transaction Terms',
     description:
       'The terms governing transactions on the BreederHQ Marketplace, including payments, refunds, chargebacks and taxes.',
   },
   {
     slug: 'legal-definitions',
-    file: 'legal-definitions-1.0.md',
+    file: 'legal-definitions-1.1.md',
+    stripDraftHeader: true,
     title: 'Legal Definitions Schedule',
     description:
       'The defined terms used across BreederHQ’s user agreements, incorporated by reference into every one of them.',
   },
+  {
+    slug: 'electronic-signing-information',
+    file: 'electronic-signing-information-1.0.md',
+    stripDraftHeader: true,
+    title: 'Electronic Signing Information',
+    description:
+      'What signing a document electronically on BreederHQ means, what to do if you do not want to sign electronically, and why to keep your records.',
+  },
 ];
 
-/**
- * The date the 2.2 legal package takes effect, shown in every upcoming page's
- * notice box. TBD until the advance notice is sent: the notice-copy task sets
- * it from the frozen effective instant (a calendar date, such as "January 5,
- * 2027") BEFORE the notice email goes out, then re-runs this script.
- */
+/** The date the 2.2 legal package took effect. */
 const PACKAGE_EFFECTIVE_DATE = 'January 1, 2027';
 
 /**
- * The 2.2 package, published ahead of its effective date so the advance
- * notice can link to it. Each page sits at a stable versioned URL, is noindex
- * and is excluded from the sitemap (astro.config.mjs) until it takes effect;
- * the version in force keeps its own page in DOCUMENTS. `current` names the
- * page that stays in effect until then. The source files still carry a
- * draft status line and an unassigned proposed date, which are dropped from
- * the public page: the notice box carries the date instead.
+ * The versioned addresses of the 2.2 package. The product links to them
+ * (PENDING_DOCUMENT_PATHS in the breederhq repository), so they stay: each
+ * renders the same source document as its main page and declares that page as
+ * its canonical. They are left out of the index, the sitemap
+ * (astro.config.mjs) and site search.
  */
-const UPCOMING_DOCUMENTS = [
-  {
-    slug: 'terms-2-2',
-    file: 'terms-of-service-2.2.md',
-    title: 'Terms of Service (Version 2.2)',
-    version: '2.2',
-    kind: 'Terms of Service',
-    current: { label: 'version 2.1', href: '/legal/terms' },
-    description: 'Version 2.2 of the BreederHQ Terms of Service, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'seller-agreement-2-2',
-    file: 'breeder-seller-agreement-2.2.md',
-    title: 'Breeder/Seller Agreement (Version 2.2)',
-    version: '2.2',
-    kind: 'Breeder/Seller Agreement',
-    current: { label: 'version 2.1', href: '/legal/seller-agreement' },
-    description: 'Version 2.2 of the BreederHQ Breeder/Seller Agreement, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'buyer-terms-2-2',
-    file: 'buyer-terms-2.2.md',
-    title: 'Buyer Terms (Version 2.2)',
-    version: '2.2',
-    kind: 'Buyer Terms',
-    current: { label: 'version 2.1', href: '/legal/buyer-terms' },
-    description: 'Version 2.2 of the BreederHQ Buyer Terms, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'service-provider-agreement-1-2',
-    file: 'service-provider-agreement-1.2.md',
-    title: 'Service Provider Agreement (Version 1.2)',
-    version: '1.2',
-    kind: 'Service Provider Agreement',
-    current: { label: 'version 1.1', href: '/legal/service-provider-agreement' },
-    description: 'Version 1.2 of the BreederHQ Service Provider Agreement, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'transaction-terms-1-3',
-    file: 'marketplace-transaction-terms-1.3.md',
-    title: 'Marketplace Transaction Terms (Version 1.3)',
-    version: '1.3',
-    kind: 'Marketplace Transaction Terms',
-    current: { label: 'version 1.2', href: '/legal/transaction-terms' },
-    description: 'Version 1.3 of the BreederHQ Marketplace Transaction Terms, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'acceptable-use-1-2',
-    file: 'acceptable-use-policy-1.2.md',
-    title: 'Acceptable Use Policy (Version 1.2)',
-    version: '1.2',
-    kind: 'Acceptable Use Policy',
-    current: { label: 'version 1.1', href: '/legal/acceptable-use' },
-    description: 'Version 1.2 of the BreederHQ Acceptable Use Policy, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'legal-definitions-1-1',
-    file: 'legal-definitions-1.1.md',
-    title: 'Legal Definitions Schedule (Version 1.1)',
-    version: '1.1',
-    kind: 'Legal Definitions Schedule',
-    current: { label: 'version 1.0', href: '/legal/legal-definitions' },
-    description: 'Version 1.1 of the BreederHQ Legal Definitions Schedule, which takes effect on the date shown on the page.',
-  },
-  {
-    slug: 'privacy-1-3',
-    file: 'privacy-policy-1.3.md',
-    title: 'Privacy Policy (Version 1.3)',
-    version: '1.3',
-    kind: 'Privacy Policy',
-    current: { label: 'the current Privacy Policy', href: '/legal/privacy' },
-    description: 'Version 1.3 of the BreederHQ Privacy Policy, which takes effect on the date shown on the page.',
-  },
-  {
-    // No earlier version exists: the page is new with the package and is the
-    // first-party signing page the signing flow links to. It keeps one stable
-    // URL; the notice box and the noindex come off when it takes effect.
-    slug: 'electronic-signing-information',
-    file: 'electronic-signing-information-1.0.md',
-    title: 'Electronic Signing Information',
-    version: '1.0',
-    kind: 'Electronic Signing Information',
-    current: null,
-    description: 'What signing a document electronically on BreederHQ means, what to do if you do not want to sign electronically, and why to keep your records.',
-  },
-].map((d) => ({
-  ...d,
-  unlisted: true,
-  stripDraftHeader: true,
-  notice:
-    `<strong>Takes effect ${PACKAGE_EFFECTIVE_DATE}.</strong> This is version ${d.version} of the ${d.kind}.` +
-    (d.current
-      ? ` Until then, ${d.current.label} remains in effect: <a href="${d.current.href}" class="text-[hsl(24,95%,45%)] underline">read ${d.current.label}</a>.`
-      : ''),
-}));
+const VERSIONED_DOCUMENTS = [
+  { slug: 'terms-2-2', of: 'terms', version: '2.2' },
+  { slug: 'seller-agreement-2-2', of: 'seller-agreement', version: '2.2' },
+  { slug: 'buyer-terms-2-2', of: 'buyer-terms', version: '2.2' },
+  { slug: 'service-provider-agreement-1-2', of: 'service-provider-agreement', version: '1.2' },
+  { slug: 'transaction-terms-1-3', of: 'transaction-terms', version: '1.3' },
+  { slug: 'acceptable-use-1-2', of: 'acceptable-use', version: '1.2' },
+  { slug: 'legal-definitions-1-1', of: 'legal-definitions', version: '1.1' },
+  { slug: 'privacy-1-3', of: 'privacy', version: '1.3' },
+].map(({ slug, of, version }) => {
+  const main = DOCUMENTS.find((d) => d.slug === of);
+  return {
+    ...main,
+    slug,
+    version,
+    title: `${main.title} (Version ${version})`,
+    description: `Version ${version} of the BreederHQ ${main.title}, effective ${PACKAGE_EFFECTIVE_DATE}.`,
+    canonical: `https://breederhq.com/legal/${of}`,
+  };
+});
+
+/** A link from a previous version's notice to the current document. */
+function legalLink(text, slug) {
+  return `<a href="/legal/${slug}" class="text-[hsl(24,95%,45%)] underline">${text}</a>`;
+}
+
+/**
+ * Where each acceptance-based document states when a new version applies to a
+ * user and which version applies until then. A notice points there and makes
+ * no statement of its own about who an earlier version applies to or when it
+ * stopped.
+ */
+const APPLICABILITY_SECTION = {
+  terms: 'Section 12',
+  'buyer-terms': 'Section 12',
+  'transaction-terms': 'Section 12',
+  'acceptable-use': 'Section 11',
+  'seller-agreement': 'Section 11',
+  'service-provider-agreement': 'Section 11',
+  'legal-definitions': 'The Purpose and Scope section',
+};
+
+/**
+ * Previous versions, each at its own address: noindex, out of the sitemap and
+ * site search, and listed on the index under Previous Versions. Every notice
+ * names the current version and its effective date.
+ */
+const ARCHIVED_DOCUMENTS = [
+  { slug: 'terms-2-1', of: 'terms', version: '2.1', file: 'terms-of-service-2.1.md' },
+  { slug: 'privacy-1-2-1', of: 'privacy', version: '1.2.1', file: 'privacy-policy-1.2.1.md' },
+  // Replaced by a version that was itself replaced, so its notice names both.
+  { slug: 'privacy-1-2', of: 'privacy', version: '1.2', file: 'privacy-policy-1.2.md', supersededBy: { version: '1.2.1', date: 'December 21, 2026' } },
+  { slug: 'acceptable-use-1-1', of: 'acceptable-use', version: '1.1', file: 'acceptable-use-policy-1.1.md' },
+  { slug: 'buyer-terms-2-1', of: 'buyer-terms', version: '2.1', file: 'buyer-terms-2.1.md' },
+  { slug: 'seller-agreement-2-1', of: 'seller-agreement', version: '2.1', file: 'breeder-seller-agreement-2.1.md' },
+  { slug: 'service-provider-agreement-1-1', of: 'service-provider-agreement', version: '1.1', file: 'service-provider-agreement-1.1.md' },
+  { slug: 'transaction-terms-1-2', of: 'transaction-terms', version: '1.2', file: 'marketplace-transaction-terms-1.2.md' },
+  { slug: 'legal-definitions-1-0', of: 'legal-definitions', version: '1.0', file: 'legal-definitions-1.0.md' },
+].map(({ slug, of, version, file, supersededBy }) => {
+  const main = DOCUMENTS.find((d) => d.slug === of);
+  const newer = VERSIONED_DOCUMENTS.find((d) => d.slug.startsWith(`${of}-`)).version;
+  const opening = `This is an earlier version (${version}) of the ${main.title}.`;
+  const current = `The current version is ${newer}, effective ${PACKAGE_EFFECTIVE_DATE}`;
+  const summary = `An earlier version (${version}) of the BreederHQ ${main.title}`;
+  let notice;
+  let description;
+  // The Privacy Policy changes for everyone by date; the others by acceptance.
+  if (of !== 'privacy') {
+    notice = `${opening} ${current}. ${APPLICABILITY_SECTION[of]} of the ${legalLink(`current ${main.title}`, of)} explains when version ${newer} applies to you and which version applies until then.`;
+    description = `${summary}. ${current}.`;
+  } else if (supersededBy) {
+    const replaced = `superseded by version ${supersededBy.version}, effective ${supersededBy.date}`;
+    notice = `${opening} It was ${replaced}. ${current}: ${legalLink(`read the current ${main.title}`, of)}.`;
+    description = `${summary}, ${replaced}. The current version is ${newer}.`;
+  } else {
+    const replaced = `superseded by version ${newer}, effective ${PACKAGE_EFFECTIVE_DATE}`;
+    notice = `${opening} It was ${replaced}: ${legalLink(`read the current ${main.title}`, of)}.`;
+    description = `${summary}, ${replaced}.`;
+  }
+  return {
+    slug,
+    file,
+    title: `${main.title} (Version ${version})`,
+    description,
+    unlisted: true,
+    notice,
+  };
+});
 
 /**
  * Pages under /legal that are written by hand because they have no canonical
@@ -248,9 +240,8 @@ const STANDALONE_PAGES = [
 
 /**
  * Drops the draft status line, the unassigned proposed date and the proposed
- * publication line from an upcoming document. Each would publish a statement
- * ("not published or in effect") that contradicts the page it sits on; the
- * notice box above the document carries the effective date instead.
+ * publication line from a source document. Each would publish a statement
+ * ("not published or in effect") that contradicts the page it sits on.
  */
 function stripDraftHeader(md) {
   return md
@@ -423,7 +414,7 @@ const breadcrumbs = [
 <BaseLayout
   title=${jsString(doc.title + ' - BreederHQ')}
   description=${jsString(doc.description)}
-  breadcrumbs={breadcrumbs}${doc.unlisted ? '\n  noindex' : ''}
+  breadcrumbs={breadcrumbs}${doc.unlisted || doc.canonical ? '\n  excludeFromSearch' : ''}${doc.unlisted ? '\n  noindex' : ''}${doc.canonical ? '\n  canonicalOverride=' + jsString(doc.canonical) : ''}
 >
   <main>
     <section class="py-16 bg-white">
@@ -447,7 +438,7 @@ const breadcrumbs = [
 }
 
 /** The index page listing every document. */
-function renderIndex(docs, upcoming = []) {
+function renderIndex(docs, previous = []) {
   const renderItems = (list) =>
     list
       .map(
@@ -458,15 +449,15 @@ function renderIndex(docs, upcoming = []) {
       )
       .join('\n');
   const items = renderItems(docs);
-  const upcomingSection = upcoming.length
+  const previousSection = previous.length
     ? `
-        <h2 class="text-2xl font-semibold text-gray-900 mt-12 mb-3">Upcoming Changes, Effective ${PACKAGE_EFFECTIVE_DATE}</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 mt-12 mb-3">Previous Versions</h2>
         <p class="text-gray-700 mb-4">
-          These versions take effect on ${PACKAGE_EFFECTIVE_DATE}. Until then,
-          the documents listed above remain in effect.
+          The current version of each document is listed above. Each previous
+          version opens with a notice that names the current version and links to it.
         </p>
         <ul class="list-none p-0">
-${renderItems(upcoming)}
+${renderItems(previous)}
         </ul>`
     : '';
 
@@ -495,7 +486,7 @@ const breadcrumbs = [
         </p>
         <ul class="list-none p-0">
 ${items}
-        </ul>${upcomingSection}
+        </ul>${previousSection}
         <div class="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600">
           <p>
             Questions can go to
@@ -539,7 +530,7 @@ async function main() {
   const generated = [];
   let stale = [];
 
-  for (const doc of [...DOCUMENTS, ...UPCOMING_DOCUMENTS]) {
+  for (const doc of [...DOCUMENTS, ...VERSIONED_DOCUMENTS, ...ARCHIVED_DOCUMENTS]) {
     const srcPath = resolve(LEGAL_SRC, doc.file);
     if (!existsSync(srcPath)) {
       console.error(`[sync-legal] Missing source document: ${srcPath}`);
@@ -570,7 +561,7 @@ async function main() {
 
   const indexPage = renderIndex(
     [...DOCUMENTS.filter((d) => !d.unlisted), ...STANDALONE_PAGES],
-    UPCOMING_DOCUMENTS,
+    ARCHIVED_DOCUMENTS,
   );
   const indexPath = resolve(OUT_DIR, 'index.astro');
   const existingIndex = existsSync(indexPath) ? await readFile(indexPath, 'utf8') : null;
@@ -596,17 +587,12 @@ async function main() {
       process.exit(1);
     }
     console.log(
-      `[sync-legal] up to date (${DOCUMENTS.length} documents, ${UPCOMING_DOCUMENTS.length} upcoming)`,
+      `[sync-legal] up to date (${DOCUMENTS.length} documents, ${VERSIONED_DOCUMENTS.length} versioned, ${ARCHIVED_DOCUMENTS.length} archived)`,
     );
     return;
   }
 
   console.log(`[sync-legal] ${generated.length} documents synced`);
-  if (PACKAGE_EFFECTIVE_DATE === 'TBD') {
-    console.warn(
-      '[sync-legal] PACKAGE_EFFECTIVE_DATE is still TBD: set it before the advance notice is sent.',
-    );
-  }
 }
 
 main().catch((err) => {
