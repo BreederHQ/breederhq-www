@@ -239,6 +239,19 @@ const STANDALONE_PAGES = [
 ];
 
 /**
+ * Previous versions of hand-written pages. Listed with the other previous
+ * versions on the index; like STANDALONE_PAGES, never written or checked.
+ */
+const STANDALONE_ARCHIVED_PAGES = [
+  {
+    slug: 'site-terms-1-1',
+    title: 'Site, Demo and Marketplace Terms (Version 1.1)',
+    description:
+      'An earlier version (1.1) of the BreederHQ Site, Demo and Marketplace Terms. The current version is 1.2, effective January 1, 2027.',
+  },
+];
+
+/**
  * Drops the draft status line, the unassigned proposed date and the proposed
  * publication line from a source document. Each would publish a statement
  * ("not published or in effect") that contradicts the page it sits on.
@@ -561,7 +574,7 @@ async function main() {
 
   const indexPage = renderIndex(
     [...DOCUMENTS.filter((d) => !d.unlisted), ...STANDALONE_PAGES],
-    ARCHIVED_DOCUMENTS,
+    [...ARCHIVED_DOCUMENTS, ...STANDALONE_ARCHIVED_PAGES],
   );
   const indexPath = resolve(OUT_DIR, 'index.astro');
   const existingIndex = existsSync(indexPath) ? await readFile(indexPath, 'utf8') : null;

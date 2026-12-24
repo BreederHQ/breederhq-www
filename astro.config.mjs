@@ -35,6 +35,7 @@ const excludedPages = [
   'https://breederhq.com/legal/service-provider-agreement-1-1',
   'https://breederhq.com/legal/transaction-terms-1-2',
   'https://breederhq.com/legal/legal-definitions-1-0',
+  'https://breederhq.com/legal/site-terms-1-1', // Hand-written page, not from the script
   'https://breederhq.com/get-app', // QR redirect target — noindex
   'https://breederhq.com/founders/intro-call', // Founders applicant's return page (links carry her key) — noindex
   'https://breederhq.com/founders/intro-call/answer', // Founders check-in answer page — noindex
