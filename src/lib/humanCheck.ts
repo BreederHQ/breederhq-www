@@ -2,16 +2,24 @@
  * Browser side of the contact form's "are you a person" check (Cloudflare
  * Turnstile). One instance per form.
  *
- * Nothing here may stop a person from sending: a blocked or broken script, a
- * slow check or a failed one all end with the form sending without a result,
- * which the server accepts and marks. The one exception is a check that is
- * waiting for the visitor to act, which the form says out loud.
+ * The server refuses a message with no result, so the form does not send one.
+ * A blocked or broken script, a failed check or one still running after the
+ * wait leaves everything typed in place with HUMAN_CHECK_MESSAGE, and the next
+ * press of Send tries the check again, restarting a widget that never answered. A check waiting for the visitor to act
+ * has its own note on the form.
  */
+
+/** Shown by the form, and returned by /api/contact when it refuses on the check. */
+export const HUMAN_CHECK_MESSAGE =
+  "The check that keeps out spam didn't finish, so your message has not been sent. Please try again, or turn off your ad blocker for this page. You can also email support@breederhq.com.";
 
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-/** How long a press of Send waits for a check that is still running. */
-export const SOLVE_WAIT_MS = 4_000;
+/**
+ * How long a press of Send waits for a check that is still running. Long enough
+ * for a slow phone connection, because a press that gives up sends nothing.
+ */
+export const SOLVE_WAIT_MS = 15_000;
 
 interface TurnstileApi {
   render: (container: HTMLElement, options: Record<string, unknown>) => string;
@@ -28,6 +36,8 @@ function loadApi(): Promise<TurnstileApi | null> {
   loading = new Promise<TurnstileApi | null>((resolve) => {
     const script = document.createElement('script');
     const done = () => {
+      clearTimeout(expiry);
+      script.onload = script.onerror = null;
       if (!w.turnstile) {
         // A later attempt may try again.
         loading = null;
@@ -39,6 +49,8 @@ function loadApi(): Promise<TurnstileApi | null> {
     script.async = true;
     script.onload = done;
     script.onerror = done;
+    // A request that stalls fires neither event; give up so a press can retry.
+    const expiry = setTimeout(done, SOLVE_WAIT_MS);
     document.head.appendChild(script);
   });
   return loading;
@@ -73,10 +85,14 @@ export function createHumanCheck(
   let starting = false;
   let token = '';
   let failed = false;
+  /** A press waited the whole time and the rendered widget said nothing. */
+  let stalled = false;
   let interacting = false;
   let wake: (() => void) | null = null;
 
   function changed() {
+    // Any answer, however late, means the widget is alive.
+    stalled = false;
     if (token || failed) note?.classList.add('hidden');
     wake?.();
   }
@@ -139,6 +155,17 @@ export function createHumanCheck(
       });
   }
 
+  function restart() {
+    token = '';
+    failed = false;
+    stalled = false;
+    try {
+      if (api && widgetId !== null) api.reset(widgetId);
+    } catch {
+      /* the next press reports that the check did not finish */
+    }
+  }
+
   // Fetched only once the visitor touches the form.
   form.addEventListener('focusin', start, { once: true });
   form.addEventListener('pointerdown', start, { once: true });
@@ -146,6 +173,9 @@ export function createHumanCheck(
   return {
     async forSubmit() {
       note?.classList.add('hidden');
+      // A rendered widget that failed or never answered is restarted; start()
+      // covers the rest. A result that arrived since the last press is kept.
+      if ((failed || stalled) && widgetId !== null) restart();
       start();
       if (!token && !failed && !interacting) {
         await new Promise<void>((resolve) => {
@@ -160,18 +190,11 @@ export function createHumanCheck(
           };
         });
       }
+      stalled = !token && !failed && !interacting && widgetId !== null;
       const needsVisitor = !token && interacting;
       if (needsVisitor) note?.classList.remove('hidden');
       return { token, needsVisitor };
     },
-    reset() {
-      token = '';
-      failed = false;
-      try {
-        if (api && widgetId !== null) api.reset(widgetId);
-      } catch {
-        /* the next send goes without a result */
-      }
-    },
+    reset: restart,
   };
 }

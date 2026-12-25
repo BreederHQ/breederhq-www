@@ -388,7 +388,8 @@ function rememberSlackPost(key: string, now: number): void {
 
 /**
  * Anything that suggests the sender is one of our own audience. Its presence
- * always wins: a message that mentions any of these is never labeled.
+ * wins: a message that mentions any of these is never labeled. An investor's
+ * description of our product (PRODUCT_DESCRIPTION) is the one thing not counted.
  */
 const BREEDER_TERMS =
   /\b(breed(?:er|ers|ing|s)?|litters?|pupp(?:y|ies)|kittens?|foals?|kennels?|catter(?:y|ies)|rabbitr(?:y|ies)|dams?|sires?|studs?|whelp(?:ing|s)?|waitlists?|wait list|pedigrees?|dogs?|cats?|horses?|goats?|sheep|alpacas?|rabbits?|animals?|deposits?)\b/i;
@@ -430,12 +431,6 @@ const SOLICITATION_PAIRS: [RegExp, RegExp][] = [
     /\bnot (?:interested|for you|relevant)\b/i,
     /\b(?:i|we) (?:won't|will not) (?:write|e-?mail|contact|message|reach out)(?: to)?(?: you)? again\b/i,
   ],
-  // An investor looking for a company. A club looking for a software partner is
-  // a real lead, so the search counts only when the writer says they invest.
-  [
-    /\b(?:looking for|seeking) (?:one|an?) (?:software|saas|tech|technology) company to (?:partner with|back|acquire|invest in)\b/i,
-    /\b(?:family office|private equity|investment (?:firm|fund|group)|investors?)\b/i,
-  ],
   // A freelancer or contractor asking for technical work. A service provider who
   // wants to work with breeders is a real lead, hence the technical role.
   [
@@ -456,8 +451,6 @@ const SOLICITATION_PAIRS: [RegExp, RegExp][] = [
 
 /** Phrases that are a pitch by themselves, and are specific to the sender's offer. */
 const SOLICITATION_APPROACH: RegExp[] = [
-  // Buying into software companies.
-  /\b(?:back|backing(?: of)?|invest(?:ing|ment)? in|acquire|acquiring) (?:(?:early[- ]stage|small|niche|vertical|b2b|founder[- ]led) )?(?:software|saas|tech|technology) (?:companies|businesses|startups)\b/i,
   // A job application.
   /\bmy (?:cv|resume|r\u00e9sum\u00e9) is (?:available|attached)\b/i,
   // Selling videos to software companies.
@@ -469,11 +462,91 @@ const SOLICITATION_APPROACH: RegExp[] = [
 ];
 
 /**
+ * Words for what we make. Someone offering to buy or back the company names the
+ * product, so these do not count as a breeder speaking in that one test.
+ */
+const PRODUCT_DESCRIPTION =
+  /\b(?:(?:(?:dog|animal|livestock) )?breed(?:er|ing)(?:[- ](?:management|record[- ]keeping))? (?:software|saas|platform|technology|app)|(?:software|saas|platform|app) for (?:(?:dog|animal|livestock) )?breeders)\b/gi;
+
+/*
+ * The company has to end its clause. A word after it usually continues an
+ * ordinary purchase ("buy BreederHQ to ...", "your business or enterprise tier").
+ */
+const COMPANY_END = String.raw`(?=\s*(?:$|[.?!,;:)])|\s+outright\b)`;
+const US = String.raw`(?:breederhq|your (?:company|business))` + COMPANY_END;
+const YOUR_COMPANY = String.raw`your (?:company|business)` + COMPANY_END;
+
+/**
+ * Asking to buy or invest in us, which needs no second signal. Plain buy never
+ * pairs with the brand name, because that is also the product's name.
+ */
+const INVESTOR_APPROACH: RegExp[] = [
+  new RegExp(String.raw`\b(?:acquir(?:e|ing)|acquisition of|buy(?:ing)? out|invest(?:ing|ment)? in) ` + US, 'i'),
+  new RegExp(String.raw`\b(?:buy|buying|purchas(?:e|ing)) ` + YOUR_COMPANY, 'i'),
+  new RegExp(String.raw`\b(?:are|would) you (?:be )?(?:open to|consider(?:ing)?|interested in) selling ` + US, 'i'),
+  /\b(?:are|would) you (?:be )?open to (?:an? )?(?:acquisition|buyout|outside investment)\b/i,
+];
+
+/** Buying into software companies as a class. */
+const INVESTOR_CLASS =
+  /\b(?:back|backing(?: of)?|invest(?:ing|ment)? in|acquire|acquiring) (?:(?:early[- ]stage|small|niche|vertical|b2b|founder[- ]led) )?(?:software|saas|tech|technology) (?:companies|businesses|startups)\b/i;
+
+/*
+ * Otherwise two things are needed: that the sender's side backs or buys
+ * companies or software, and separate words that turn this on us. An employer's
+ * name and praise for the product are what a customer writes too.
+ */
+const COMPANY_KIND = String.raw`(?:(?:early[- ]stage|small|niche|vertical|b2b|founder[- ]led|profitable|bootstrapped|great),? (?:and )?){0,3}`;
+const INVESTS = new RegExp(
+  String.raw`\b(?:(?:back(?:s|ing(?: of)?)?|buy(?:s|ing)?|invest(?:s|ing|ment)? in|acquir(?:e|es|ing))(?: and (?:operate|grow|run)s?)? ` +
+    String.raw`(?:(?:one|an?) ${COMPANY_KIND}(?:software|saas|tech|technology) (?:company|business)|${COMPANY_KIND}(?:(?:software|saas|tech|technology) )?(?:companies|businesses|startups))` +
+    String.raw`|(?:backs|invests? in|acquires) (?:software|saas)(?! for\b))\b`,
+  'i'
+);
+/** Removed before the aimed-at-us test, so one clause cannot supply both halves. */
+const INVESTS_ALL = new RegExp(INVESTS.source, 'gi');
+const AIMED_AT_US: RegExp[] = [
+  new RegExp(
+    String.raw`\b(?:would (?:like|love) to|wants? to|hop(?:e|es|ing) to|looking to|keen (?:on|to)|interested in|seeking to) (?:back(?:ing)?|buy(?:ing)?|acquir(?:e|ing)|invest(?:ing)? in) ` + US,
+    'i'
+  ),
+  /\b(?:a (?:(?:great|good|strong|natural|potential) )?fit for (?:our (?:fund|firm|family office|portfolio|thesis|group))|fits? our (?:thesis|criteria|mandate|portfolio))/i,
+  /\b(?:breederhq|your (?:company|business|software|platform)) (?:looks|seems|appears) (?:like )?(?:it (?:could|may|might) be )?(?:an? )?(?:(?:great|good|strong|natural|potential|interesting) )?fit\b(?! for (?:my|me|our)\b)/i,
+  /\b(?:breederhq|your (?:company|business))\b[^.?!]{0,40}\bcaught (?:our|my) (?:eye|attention)\b/i,
+  /\bwould you be open to (?:an? )?(?:(?:quick|short|brief) )?(?:call|chat|conversation|intro)\b/i,
+  /\bwho (?:should|can|do) (?:i|we) (?:ask|talk to|speak (?:to|with)|contact)\s*\?/i,
+];
+
+/** A search for one company is both at once, but only from a kind of investor. */
+const INVESTOR_KIND =
+  /\b(?:family office|private equity|search fund|venture (?:capital|fund|firm)|investment (?:firm|fund|group)|holding company|holdco|investors?)\b/i;
+const ONE_COMPANY = String.raw`(?:one|an?) ${COMPANY_KIND}(?:software|saas|tech|technology) (?:company|business)`;
+const INVESTOR_SEARCH = new RegExp(
+  String.raw`\b(?:(?:looking for|seeking) ${ONE_COMPANY} to (?:partner with|back|buy|acquire|invest in)` +
+    String.raw`|(?:looking|hop(?:e|es|ing)|seeking|aim(?:s|ing)?|wants?) to (?:back|buy|acquire|invest in)(?: and (?:operate|grow|run))? ${ONE_COMPANY})\b`,
+  'i'
+);
+
+/** Someone asking about using the product is a customer, whoever employs them. */
+const CUSTOMER_WORDS =
+  /\b(?:import(?:ing)?|(?:our|my) (?:own )?(?:records|farm|ranch|herd|flock|data|account|office)|sign(?:ing)? up|free trial|pricing|subscri(?:be|ption))\b/i;
+
+function isInvestorApproach(text: string): boolean {
+  if (CUSTOMER_WORDS.test(text)) return false;
+  if (INVESTOR_APPROACH.some((re) => re.test(text))) return true;
+  if (INVESTOR_CLASS.test(text)) return true;
+  if (INVESTOR_KIND.test(text) && INVESTOR_SEARCH.test(text)) return true;
+  if (!INVESTS.test(text)) return false;
+  const rest = text.replace(INVESTS_ALL, ' ');
+  return AIMED_AT_US.some((re) => re.test(rest));
+}
+
+/**
  * True only for a clear approach to sell to, invest in or work for us: a
- * conclusive phrase, a service category together with an offer of it, one of
- * the pairs above, or the opener together with a call ask, and nothing
- * breeder-related anywhere in the message. Everything else is false, so a real
- * breeder is never labeled.
+ * conclusive phrase, an investor or acquirer approach, a service category
+ * together with an offer of it, one of the pairs above, or the opener together
+ * with a call ask, and nothing breeder-related anywhere in the message.
+ * Everything else is false, so a real breeder is not labeled.
  */
 export function isLikelySolicitation(message?: string): boolean {
   const text = (message || '')
@@ -481,6 +554,9 @@ export function isLikelySolicitation(message?: string): boolean {
     .replace(/\s+/g, ' ')
     .trim();
   if (!text) return false;
+  // "Your breeding software" reads as "your software", so the rest still parses.
+  const withoutProduct = text.replace(PRODUCT_DESCRIPTION, 'software');
+  if (!BREEDER_TERMS.test(withoutProduct) && isInvestorApproach(withoutProduct)) return true;
   if (BREEDER_TERMS.test(text)) return false;
   if (SOLICITATION_STRONG.some((re) => re.test(text))) return true;
   if (SOLICITATION_APPROACH.some((re) => re.test(text))) return true;
@@ -733,11 +809,13 @@ export async function sendToSlack(
   }
 
   // A company domain that already sent a labeled pitch stays quiet, unless the
-  // message mentions breeder terms: that is posted under the usual rules. Like
+  // message is from a breeder (breeder terms and no label): that is posted under
+  // the usual rules. Like
   // a repeat skip, this is not a delivery and returns false; the submission is
   // saved and answered exactly as before.
   const domain = companyDomain(lead.email);
-  if (!domain || BREEDER_TERMS.test(lead.message || '')) {
+  const fromBreeder = BREEDER_TERMS.test(lead.message || '') && !isLikelySolicitation(lead.message);
+  if (!domain || fromBreeder) {
     return deliverToSlack(lead, webhookUrl, now);
   }
 

@@ -53,8 +53,9 @@ const inputBaseClass =
 const errorTextClass = 'mt-1 text-xs text-red-400 hidden';
 
 // Present only when both keys are set; the secret itself stays on the server.
-const humanCheckKey = import.meta.env.TURNSTILE_SECRET_KEY
-  ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+// Trimmed as the server trims them, so both agree on whether the check is on.
+const humanCheckKey = import.meta.env.TURNSTILE_SECRET_KEY?.trim()
+  ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim()
   : undefined;
 
 const interestInputType = interestMulti ? 'checkbox' : 'radio';
@@ -283,7 +284,7 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
   // would stop this whole script and leave the form without handlers.
   import { trackFormStart, trackFormSubmit, getUTMParams } from '../lib/optionalTracking';
   import { createSubmissionKeyHolder } from '../lib/submissionKey';
-  import { createHumanCheck } from '../lib/humanCheck';
+  import { createHumanCheck, HUMAN_CHECK_MESSAGE } from '../lib/humanCheck';
   import {
     AsYouType,
     parsePhoneNumberFromString,
@@ -292,6 +293,12 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
   } from 'libphonenumber-js';
 
   const DEFAULT_COUNTRY: CountryCode = 'US';
+
+  // Generous: the server posts to other services before it answers.
+  const SEND_WAIT_MS = 30_000;
+  // The request may have arrived, so this never says that it failed.
+  const NO_ANSWER_MESSAGE =
+    "We didn't get an answer in time, so we can't tell whether your message reached us. What you typed is still here. Please try again, or email support@breederhq.com.";
 
   // -- Formatters --------------------------------------------------------------
 
@@ -492,9 +499,11 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
     // Outside the handler so it survives a retry of the same attempt.
     const submissionKeyHolder = createSubmissionKeyHolder();
     const humanCheck = createHumanCheck(form);
+    let sending = false;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
 
       fieldTouched.name = true;
       fieldTouched.email = true;
@@ -568,14 +577,40 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
         errorText.textContent = errorText.dataset.defaultText;
       }
 
+      // What is sent was read above, so hold the fields until the answer: a
+      // correction typed during the wait would be cleared without being sent.
+      const held = Array.from(
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
+      );
+      const hold = (on: boolean) =>
+        held.forEach((el) => {
+          if (el.type === 'radio' || el.type === 'checkbox') el.disabled = on;
+          else (el as HTMLInputElement).readOnly = on;
+        });
+      hold(true);
+      sending = true;
+      const request = new AbortController();
+      let deadline: number | undefined;
+
       try {
         if (humanCheck) {
           const check = await humanCheck.forSubmit();
           if (check.needsVisitor) return;
-          if (check.token) data.human_check = check.token;
+          if (!check.token) {
+            // Nothing is sent and nothing typed is cleared.
+            if (errorText) errorText.textContent = HUMAN_CHECK_MESSAGE;
+            statusContainer?.classList.remove('hidden');
+            errorMessage?.classList.remove('hidden');
+            return;
+          }
+          data.human_check = check.token;
         }
 
+        // Covers the answer's body too, so the fields are never held for good.
+        deadline = window.setTimeout(() => request.abort(), SEND_WAIT_MS);
+
         const response = await fetch('/api/contact', {
+          signal: request.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
@@ -612,11 +647,15 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
       } catch (error) {
         console.error('Form submission error:', error);
         humanCheck?.reset();
+        if (request.signal.aborted && errorText) errorText.textContent = NO_ANSWER_MESSAGE;
         if (statusContainer && errorMessage) {
           statusContainer.classList.remove('hidden');
           errorMessage.classList.remove('hidden');
         }
       } finally {
+        window.clearTimeout(deadline);
+        sending = false;
+        hold(false);
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.textContent = submitButton.getAttribute('data-original-text') || 'Submit';

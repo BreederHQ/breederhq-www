@@ -1,10 +1,11 @@
 /**
  * Server side of the Cloudflare Turnstile check on the contact form.
  *
- * The check must never lose a real person's message, so only a definite "no"
- * from Cloudflare about this visitor refuses a submission. A missing answer
- * (blocked widget, Cloudflare down or slow, a misconfigured key) is `unchecked`:
- * the submission is accepted and marked for the team.
+ * Where the check is on, a submission needs a result from the widget: one with
+ * no result is refused, because a sender that never runs the widget would
+ * otherwise skip the check altogether. A result that was sent but that
+ * Cloudflare could not judge (down or slow, a misconfigured key) is `unchecked`:
+ * accepted and marked for the team, so an outage while verifying loses no lead.
  *
  * The token is never logged.
  */
@@ -48,7 +49,7 @@ export async function checkHuman(
   if (!config.siteKey?.trim() || !secret || EXEMPT_SOURCES.has(input.source)) return 'skipped';
 
   const { token } = input;
-  if (typeof token !== 'string' || token === '') return 'unchecked';
+  if (typeof token !== 'string' || token.trim() === '') return 'rejected';
   if (token.length > TOKEN_MAX_LENGTH) return 'rejected';
 
   const form = new URLSearchParams({ secret, response: token });

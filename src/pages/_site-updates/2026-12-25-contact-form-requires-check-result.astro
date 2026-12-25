@@ -1,0 +1,18 @@
+---
+export const updateMeta = {
+  date: '2026-12-25',
+  title: 'The contact form sends nothing without a human check result',
+  tags: ['contact', 'spam'],
+};
+---
+<article class="border-l-4 border-[hsl(24,95%,53%)] pl-6">
+  <h2 class="text-2xl font-bold text-gray-900 mb-1">December 25, 2026</h2>
+  <p class="text-sm text-gray-500 mb-4">The contact form on the Contact, Support and Let's Connect pages now needs a result from the human check before a message is accepted, because a sender that never ran the check could skip it. When the check is blocked, fails or is still running after 15 seconds, everything typed stays in the form, Send tries the check again, restarting one that never answered, and the form gives support@breederhq.com as another way to reach us. If the message is sent and no answer comes back within 30 seconds, the fields unlock with what was typed still in them, and the form says it cannot tell whether the message arrived. A message whose result Cloudflare cannot verify, for example during an outage, is still accepted and marked Human Check Not Completed. Approaches to invest in or acquire the business are now marked Possible Solicitation for the team and are still received; an employer in investing plus praise for the software is not marked, and neither is someone asking to buy BreederHQ or asking about pricing or importing records. The Founders and breed club forms have no check.</p>
+
+  <h3 class="text-lg font-semibold text-gray-900 mt-4 mb-2">Files</h3>
+  <ul class="list-disc pl-5 text-gray-700 space-y-1">
+    <li><code>src/components/ContactForm.astro</code> and <code>src/lib/humanCheck.ts</code>: the message, the longer wait and the retry.</li>
+    <li><code>src/pages/api/contact.ts</code> and <code>src/lib/server/turnstile.ts</code>: a message with no result is refused.</li>
+    <li><code>src/lib/server/leadCapture.ts</code>: the investor and acquisition rule.</li>
+  </ul>
+</article>

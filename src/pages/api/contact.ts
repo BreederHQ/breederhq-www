@@ -12,6 +12,7 @@ import {
   refuseIfFoundersClosed,
   type LeadData,
 } from '../../lib/server/leadCapture';
+import { HUMAN_CHECK_MESSAGE } from '../../lib/humanCheck';
 import { checkHuman } from '../../lib/server/turnstile';
 
 export const prerender = false; // This endpoint requires SSR
@@ -72,7 +73,7 @@ const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
  *
  * The governing constraint: this endpoint backs the waitlist, which is the only
  * way a breeder can reach us. Losing one real applicant costs more than letting
- * several spam submissions through, so every layer here is tuned to fail OPEN.
+ * several spam submissions through, so layers 1 to 3 are tuned to fail OPEN.
  * A check only rejects when it is confident, and anything ambiguous is allowed.
  *
  * 1. Honeypot. A field no human can see, tab to, or have autofilled. This is the
@@ -85,11 +86,12 @@ const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
  *    discarding, so a person behind a shared corporate or mobile IP is told to
  *    try again instead of believing they applied when they did not.
  * 4. Cloudflare Turnstile, on the contact form only, and only when both keys
- *    are set (lib/server/turnstile.ts). It refuses when Cloudflare says the
- *    check failed, and the sender is asked to try again with their answers
- *    kept. A submission with no result (blocker, outage) is accepted and marked
- *    for the team. The Founders and breed club forms carry no check, so a caller
- *    posting under their sources is not marked; the mark is informational.
+ *    are set (lib/server/turnstile.ts). It refuses a submission with no result
+ *    and one Cloudflare says failed; the sender is asked to try again with
+ *    their answers kept, and given an email address. A result Cloudflare could
+ *    not judge (outage, wrong secret) is accepted and marked for the team. The
+ *    Founders and breed club forms carry no check, so a caller posting under
+ *    their sources is neither checked nor marked.
  */
 
 /** Below this, a submission is suspiciously fast — but see COMBINED_* below. */
@@ -381,8 +383,7 @@ export const POST: APIRoute = async ({ request }) => {
         JSON.stringify({
           success: false,
           code: 'human_check',
-          error:
-            'We could not confirm that this message came from a person. Your answers are still here, so please send it again.',
+          error: HUMAN_CHECK_MESSAGE,
         }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );

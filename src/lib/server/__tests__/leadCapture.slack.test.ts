@@ -427,6 +427,131 @@ describe('wider pitch labeling', () => {
   });
 });
 
+describe('investor and acquisition labeling', () => {
+  // Invented senders and wording.
+  it('labels investors and acquirers, including one that names our product', () => {
+    for (const m of [
+      'I am with Larkspur Holdings, a family office that backs and buys software businesses. BreederHQ looks like a strong fit.',
+      'We are a private equity firm that backs software, and your breeding software looks like a fit.',
+      'Our search fund hopes to acquire and operate one software company, and yours could be a good fit for us.',
+      'Tallgrass is an investment group. We invest in profitable, founder-led SaaS companies. Would you be open to a call?',
+      'Would you be open to an acquisition?',
+      'Are you interested in selling your company?',
+      'We would like to invest in BreederHQ. Who handles that?',
+      'I am interested in acquiring your business.',
+      'Our fund buys vertical software companies, and software for dog breeders fits our thesis.',
+    ]) {
+      assert.equal(isLikelySolicitation(m), true, m);
+    }
+  });
+
+  it('does not label ordinary enquiries that share a word with one', () => {
+    for (const m of [
+      'I run a family business and want to know if BreederHQ is a good fit.',
+      'We invest in health testing and want it on record.',
+      'I\u2019m looking to buy a puppy.',
+      'Is the software a good fit for my kennel?',
+      'I acquired a new stud last month.',
+      'Is the software a good fit for us? We are a small family business.',
+      'Do you have investors, or is BreederHQ self-funded?',
+      'I work in private equity and wonder whether BreederHQ looks like a good fit for my hobby.',
+      'I would like to buy your Business plan.',
+      'I want to buy your business management software. Can I import my records?',
+      'I am looking to buy BreederHQ software for our office.',
+      'I want to buy your company\u2019s software for our farm.',
+      'Can I invest in your software for our records?',
+      'My breeding software lost my records and I am open to an investment of time to move.',
+      'Are you interested in selling your software to clubs?',
+      'Our family office manager wants to know about your breeding software for her dogs.',
+      'I am a breeder and investor, and your platform caught my eye.',
+    ]) {
+      assert.equal(isLikelySolicitation(m), false, m);
+    }
+  });
+
+  it('does not label a customer who works at an investment firm and likes the product', () => {
+    for (const m of [
+      'Our family office manages our farm. Your breeding software caught our attention. Can we import our records?',
+      'I work at a private equity firm and love your software.',
+      'We are a family office and BreederHQ caught our eye. Could it work for us?',
+      'I am with a venture fund. Your platform looks like a great fit for our farm.',
+      'My employer invests in software companies. Your software caught my attention for the ranch.',
+      'Our holding company buys businesses. Who can I talk to about importing our records?',
+      'Our firm invests in SaaS companies, but I am writing about pricing for my farm.',
+      'I am an investor. Would you be open to a call about setting up my account?',
+    ]) {
+      assert.equal(isLikelySolicitation(m), false, m);
+    }
+  });
+});
+
+describe('purchase enquiries beside the investor rules', () => {
+  // Invented wording.
+  it('does not label someone asking to buy the product', () => {
+    for (const m of [
+      'I want to buy BreederHQ to manage my records.',
+      'I want to buy BreederHQ.',
+      'I would like to buy BreederHQ. Can I pay yearly?',
+      'I am looking to buy a software company. Do you offer annual billing?',
+      'I am looking to buy a software company. Can I pay yearly?',
+      'I would like to buy your business or enterprise tier.',
+      'I want to buy your business and add two seats.',
+      'We are looking to acquire your company to see whether the software suits us.',
+      'Can I invest in BreederHQ? I want to import my records.',
+    ]) {
+      assert.equal(isLikelySolicitation(m), false, m);
+    }
+  });
+
+  it('labels a direct ask for the company', () => {
+    for (const m of [
+      'We acquire and grow vertical software companies. We would love to buy BreederHQ.',
+      'I would like to buy your company.',
+      'Are you open to selling BreederHQ?',
+    ]) {
+      assert.equal(isLikelySolicitation(m), true, m);
+    }
+  });
+
+  it('alerts the channel for a purchase enquiry and leaves the domain loud', async () => {
+    const { bodies } = captureSlack();
+    const first = await sendToSlack(lead({ email: 'a@buyer.example', message: 'I want to buy BreederHQ.' }), URL, T0);
+    assert.equal(first, true);
+    assert.ok(bodies[0].text.startsWith('<!here>'));
+    const second = await sendToSlack(lead({ email: 'b@buyer.example', message: 'Is this live yet?' }), URL, T0 + 1000);
+    assert.equal(second, true);
+    assert.equal(bodies.length, 2);
+  });
+});
+
+describe('domain quieting of a pitch that names our product', () => {
+  it('holds a second pitch from the domain while the first is in flight', async () => {
+    const pitch = 'We are a private equity firm that backs software, and your breeding software looks like a fit.';
+    const realFetch = globalThis.fetch;
+    let posts = 0;
+    let answer!: (r: Response) => void;
+    globalThis.fetch = (async () => {
+      posts += 1;
+      return new Promise<Response>((resolve) => (answer = resolve));
+    }) as typeof fetch;
+    try {
+      const at = Date.parse('2026-12-25T12:00:00Z');
+      const first = sendToSlack(lead({ email: 'a@inflight.example', message: pitch }), URL, at);
+      const second = sendToSlack(
+        lead({ email: 'b@inflight.example', message: 'Would you be open to an acquisition?' }),
+        URL,
+        at
+      );
+      answer(new Response('ok'));
+      assert.equal(await first, true);
+      assert.equal(await second, false);
+      assert.equal(posts, 1);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+});
+
 describe('automated submissions', () => {
   const HEADLESS =
     'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36';

@@ -39,10 +39,10 @@ describe('checkHuman', () => {
     assert.equal(sent.length, 0);
   });
 
-  it('accepts and marks a missing result without calling Cloudflare', async () => {
+  it('refuses a missing, empty or non-string result without calling Cloudflare', async () => {
     const { sent, config } = answering(pass);
-    for (const token of [undefined, '', 42]) {
-      assert.equal(await checkHuman({ source: 'support_page', token }, config), 'unchecked');
+    for (const token of [undefined, null, '', '   ', 42, ['result']]) {
+      assert.equal(await checkHuman({ source: 'support_page', token }, config), 'rejected', String(token));
     }
     assert.equal(sent.length, 0);
   });
