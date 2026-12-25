@@ -20,6 +20,8 @@
       --brand-orange: 24 95% 53%;
       --brand-orange-soft: hsl(24 95% 96%);  /* tinted background for orange accents */
       --amber: #C2410C;
+      /* Orange used as text: the brand orange is too pale to read on light. */
+      --orange-text: hsl(17 90% 38%);
 
       /* Availability band — saturated teal/emerald that reads as a data
          overlay, not pastel mint. Pumped opacity so it's visible on white
@@ -62,6 +64,10 @@
     .fbp-root, .fbp-root * { box-sizing: border-box; }
     .fbp-root { background: var(--bg); color: var(--foreground); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 
+    /* The related links block is drawn for dark pages; its heading sits on the
+       planner's light page here. */
+    .fbp-root .related-wf-heading { color: var(--foreground) !important; }
+
     /* HEADER */
     header.site {
       padding: 14px 24px;
@@ -88,7 +94,7 @@
       font-weight: 800;
       line-height: 1.05;
     }
-    .fbp-root h1 .accent { color: hsl(var(--brand-orange)); }
+    .fbp-root h1 .accent { color: var(--orange-text); }
     .subhead {
       color: var(--muted);
       margin: 0 0 4px;
@@ -166,7 +172,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 18px;
       background: hsl(var(--brand-orange) / 0.16);
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       flex-shrink: 0;
       box-shadow: inset 0 0 0 1px hsl(var(--brand-orange) / 0.18);
     }
@@ -179,7 +185,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       margin-bottom: 2px;
     }
     /* Editable header name. Looks like plain bold text at rest; cursor + a
@@ -305,7 +311,7 @@
       line-height: 1.45;
     }
     .breed-note a {
-      color: hsl(24 95% 53%);
+      color: var(--orange-text);
       text-decoration: none;
       font-weight: 600;
     }
@@ -411,7 +417,7 @@
       width: 100%;
       background: hsl(var(--brand-orange) / 0.04);
       border: 2px dashed hsl(var(--brand-orange) / 0.5);
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       padding: 16px;
       border-radius: 14px;
       cursor: pointer;
@@ -529,7 +535,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       background: hsl(var(--brand-orange) / 0.10);
       padding: 4px 10px;
       border-radius: 999px;
@@ -595,7 +601,7 @@
       transition: all 0.12s;
     }
     button.reorder-btn:not(:disabled):hover {
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       border-color: hsl(var(--brand-orange));
       background: hsl(var(--brand-orange) / 0.08);
     }
@@ -647,7 +653,7 @@
     .picker-row-hint {
       margin-left: auto;
       font-size: 10px;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       font-weight: 600;
       letter-spacing: 0.02em;
       flex-shrink: 0;
@@ -990,7 +996,7 @@
       gap: 3px;
       font-size: 9px;
       font-weight: 700;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       background: white;
       padding: 2px 6px;
       border-radius: 999px;
@@ -1175,7 +1181,7 @@
       width: 44px; height: 44px;
       border-radius: 12px;
       background: hsl(var(--brand-orange) / 0.16);
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       display: flex; align-items: center; justify-content: center;
       font-size: 22px;
       box-shadow: inset 0 0 0 1px hsl(var(--brand-orange) / 0.22);
@@ -1186,7 +1192,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       margin-bottom: 3px;
     }
     .sb-title {
@@ -1206,7 +1212,7 @@
       width: 36px; height: 36px;
       border-radius: 999px;
       background: hsl(var(--brand-orange) / 0.12);
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       display: flex; align-items: center; justify-content: center;
       font-size: 16px;
       font-weight: 700;
@@ -1288,7 +1294,7 @@
     }
     .sb-pathway-title::after {
       content: ' →';
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
       opacity: 0;
       transition: opacity 0.15s ease;
     }
@@ -1334,7 +1340,7 @@
       transition: all 0.15s ease;
       border: 1.5px solid hsl(var(--brand-orange) / 0.40);
       background: white;
-      color: hsl(var(--brand-orange));
+      color: var(--orange-text);
     }
     a.sb-pathway-btn:hover {
       border-color: hsl(var(--brand-orange));
