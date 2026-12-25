@@ -1012,7 +1012,10 @@ const howToSchema = {
       margin-bottom: 1.5rem;
     }
 
-    .coi-common-empty {
+    /* The script writes everything inside .coi-common-list, so those nodes never
+       get Astro's scoping attribute: style them through :global(), anchored on
+       the list, or the rules match nothing. */
+    .coi-common-list :global(.coi-common-empty) {
       font-size: 0.95rem;
       color: #4b5563;
       background: #f9fafb;
@@ -1022,7 +1025,7 @@ const howToSchema = {
       line-height: 1.6;
     }
 
-    .coi-common-ul {
+    .coi-common-list :global(.coi-common-ul) {
       list-style: none;
       padding: 0;
       margin: 0;
@@ -1030,26 +1033,27 @@ const howToSchema = {
       gap: 0.625rem;
     }
 
-    .coi-common-item {
+    .coi-common-list :global(.coi-common-item) {
       background: #f9fafb;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
       padding: 0.75rem 1rem;
     }
 
-    .coi-common-name {
+    .coi-common-list :global(.coi-common-name) {
       font-weight: 700;
       color: #111827;
       margin-bottom: 0.2rem;
+      overflow-wrap: anywhere;
     }
 
-    .coi-common-meta {
+    .coi-common-list :global(.coi-common-meta) {
       font-size: 0.875rem;
       color: #6b7280;
       margin-bottom: 0.25rem;
     }
 
-    .coi-common-contrib {
+    .coi-common-list :global(.coi-common-contrib) {
       font-size: 0.95rem;
       color: #374151;
     }
@@ -1246,22 +1250,22 @@ const howToSchema = {
     :global(body.bhq-dark-shell) .coi-section-title {
       color: #EAF1FC;
     }
-    :global(body.bhq-dark-shell) .coi-common-empty {
+    :global(body.bhq-dark-shell) .coi-common-list :global(.coi-common-empty) {
       color: #A9BAD4;
       background: #111D2E;
       border-color: rgba(255,255,255,0.08);
     }
-    :global(body.bhq-dark-shell) .coi-common-item {
+    :global(body.bhq-dark-shell) .coi-common-list :global(.coi-common-item) {
       background: #111D2E;
       border-color: rgba(255,255,255,0.08);
     }
-    :global(body.bhq-dark-shell) .coi-common-name {
+    :global(body.bhq-dark-shell) .coi-common-list :global(.coi-common-name) {
       color: #EAF1FC;
     }
-    :global(body.bhq-dark-shell) .coi-common-meta {
+    :global(body.bhq-dark-shell) .coi-common-list :global(.coi-common-meta) {
       color: #A9BAD4;
     }
-    :global(body.bhq-dark-shell) .coi-common-contrib {
+    :global(body.bhq-dark-shell) .coi-common-list :global(.coi-common-contrib) {
       color: #C8D8EE;
     }
     :global(body.bhq-dark-shell) .coi-disclaimer {
