@@ -1,5 +1,5 @@
 /**
- * The contact form's human check, and the mark it leaves for the team.
+ * The forms' human check, and the mark it leaves for the team.
  *
  * Run: node --import tsx --test src/lib/server/__tests__/turnstile.test.ts
  */
@@ -47,6 +47,12 @@ describe('checkHuman', () => {
     assert.equal(sent.length, 0);
   });
 
+  it('checks the breed club form', async () => {
+    const { config } = answering(pass);
+    assert.equal(await checkHuman({ source: 'breed_club_landing', token: undefined }, config), 'rejected');
+    assert.equal(await check(config, 'result', 'breed_club_landing'), 'passed');
+  });
+
   it('accepts and marks when Cloudflare or our configuration is at fault', async () => {
     const faults = [
       answering({ success: false, 'error-codes': ['invalid-input-secret'] }),
@@ -82,10 +88,8 @@ describe('checkHuman', () => {
     for (const off of [{ siteKey: '' }, { secretKey: '' }, { siteKey: undefined }, { secretKey: undefined }]) {
       assert.equal(await check({ ...config, ...off }), 'skipped');
     }
-    for (const source of ['launch_waitlist', 'breed_club_landing']) {
-      assert.equal(await checkHuman({ source, token: undefined }, config), 'skipped');
-      assert.equal(await check(config, 'result', source), 'skipped');
-    }
+    assert.equal(await checkHuman({ source: 'launch_waitlist', token: undefined }, config), 'skipped');
+    assert.equal(await check(config, 'result', 'launch_waitlist'), 'skipped');
     assert.equal(sent.length, 0);
   });
 });

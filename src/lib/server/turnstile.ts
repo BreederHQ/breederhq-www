@@ -1,5 +1,6 @@
 /**
- * Server side of the Cloudflare Turnstile check on the contact form.
+ * Server side of the Cloudflare Turnstile check on the contact form and the
+ * breed club form.
  *
  * Where the check is on, a submission needs a result from the widget: one with
  * no result is refused, because a sender that never runs the widget would
@@ -28,7 +29,7 @@ const ALLOWED_HOSTNAMES: ReadonlySet<string> = new Set(['breederhq.com', 'www.br
 const TOKEN_FAULTS: ReadonlySet<string> = new Set(['invalid-input-response', 'timeout-or-duplicate']);
 
 /** Forms that carry no widget, so they are neither checked nor marked. */
-const EXEMPT_SOURCES: ReadonlySet<string> = new Set(['launch_waitlist', 'breed_club_landing']);
+const EXEMPT_SOURCES: ReadonlySet<string> = new Set(['launch_waitlist']);
 
 export interface TurnstileConfig {
   siteKey?: string;

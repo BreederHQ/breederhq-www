@@ -85,13 +85,13 @@ const PARTNERSHIP_ACK_UNVERSIONED = 'founders-partnership-v1';
  * 3. Rate limit. Deliberately loose, and it BLOCKS rather than silently
  *    discarding, so a person behind a shared corporate or mobile IP is told to
  *    try again instead of believing they applied when they did not.
- * 4. Cloudflare Turnstile, on the contact form only, and only when both keys
- *    are set (lib/server/turnstile.ts). It refuses a submission with no result
+ * 4. Cloudflare Turnstile, on the contact and breed club forms, and only when
+ *    both keys are set (lib/server/turnstile.ts). It refuses a submission with no result
  *    and one Cloudflare says failed; the sender is asked to try again with
  *    their answers kept, and given an email address. A result Cloudflare could
  *    not judge (outage, wrong secret) is accepted and marked for the team. The
- *    Founders and breed club forms carry no check, so a caller posting under
- *    their sources is neither checked nor marked.
+ *    Founders form carries no check, so a caller posting under its source is
+ *    neither checked nor marked.
  */
 
 /** Below this, a submission is suspiciously fast — but see COMBINED_* below. */

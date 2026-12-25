@@ -6,6 +6,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // Reclaim webhook records only the Founders' Program tour link.
 const BREED_CLUB_BOOKING_URL = 'https://app.reclaim.ai/m/breederhq/breed-club-introduction';
 
+// Present only when both keys are set; the secret itself stays on the server.
+// Trimmed as the server trims them, so both agree on whether the check is on.
+const humanCheckKey = import.meta.env.TURNSTILE_SECRET_KEY?.trim()
+  ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim()
+  : undefined;
+
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'For Breed Clubs', url: '/for-breed-clubs' }
@@ -827,8 +833,11 @@ const faqs = [
              are tagged in the #leads Slack channel. The /contact page is
              still linked from the hero CTA above; this section gives
              clubs a direct, in-context capture point. -->
+        {/* onsubmit: the script below loads after the page is read, so a press
+             before then must not reload with the details in the address. */}
         <form
           id="breed-club-form"
+          onsubmit="return false"
           class="bg-white/95 backdrop-blur rounded-xl p-6 sm:p-8 text-left shadow-2xl"
         >
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -962,6 +971,16 @@ const faqs = [
             role="alert"
           ></div>
 
+          {humanCheckKey && (
+            <>
+              <div data-human-check data-sitekey={humanCheckKey} data-theme="light"></div>
+              <p data-human-note class="hidden mb-3 p-3 rounded-md bg-red-50 border border-red-200 text-sm text-red-800" role="status">
+                Please finish the quick check above, then send your message again. If it will not work, email
+                support@breederhq.com.
+              </p>
+            </>
+          )}
+
           <div class="flex flex-col sm:flex-row items-center gap-4">
             <button
               type="submit"
@@ -1024,42 +1043,48 @@ const faqs = [
         </div>
       </div>
 
-      <script is:inline>
-        (function () {
-          var form = document.getElementById('breed-club-form');
-          if (!form) return;
-          var errorBox = document.getElementById('bcf-error');
-          var successBox = document.getElementById('bcf-success');
-          var submitBtn = document.getElementById('bcf-submit');
+      <script>
+        import {
+          createHumanCheck,
+          HUMAN_CHECK_MESSAGE,
+          NO_ANSWER_MESSAGE,
+          SEND_WAIT_MS,
+        } from '../lib/humanCheck';
+        import { createSubmissionKeyHolder } from '../lib/submissionKey';
 
-          // Idempotency key for the platform's durable record, held OUTSIDE the
-          // handler so a retry after a lost response replays the same value and
-          // is recorded once rather than as a second enquiry. Cleared only on
-          // confirmed success, so a genuinely new request gets its own row.
-          // Mirrors src/lib/submissionKey.ts, inlined because this is an
-          // is:inline script and cannot import.
-          var submissionKey = null;
-          function currentSubmissionKey() {
-            if (!submissionKey) {
-              submissionKey =
-                typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-                  ? crypto.randomUUID()
-                  : 'k-' + Date.now() + '-' + Math.random().toString(36).slice(2, 11);
-            }
-            return submissionKey;
-          }
+        const SEND_FAILED_MESSAGE =
+          'Sorry — something went wrong. Please try again, or email clubs@breederhq.com.';
 
-          form.addEventListener('submit', async function (e) {
+        const form = document.getElementById('breed-club-form') as HTMLFormElement | null;
+        if (form) {
+          const errorBox = document.getElementById('bcf-error')!;
+          const successBox = document.getElementById('bcf-success')!;
+          const submitBtn = document.getElementById('bcf-submit') as HTMLButtonElement;
+
+          // Held outside the handler so a retry after a lost response replays
+          // the same key and is recorded once. Cleared only on confirmed
+          // success, so a genuinely new request gets its own row.
+          const submissionKeyHolder = createSubmissionKeyHolder();
+          const humanCheck = createHumanCheck(form);
+          let sending = false;
+
+          const showError = (message: string) => {
+            errorBox.textContent = message;
+            errorBox.classList.remove('hidden');
+          };
+
+          form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (sending) return;
             errorBox.classList.add('hidden');
             errorBox.textContent = '';
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending…';
 
-            var fd = new FormData(form);
-            var honeypot = (fd.get('bhq_c9x') || '').toString().trim();
+            const fd = new FormData(form);
+            const field = (name: string) => (fd.get(name) || '').toString().trim();
             // Bot trap — pretend to succeed and silently drop. Don't tip off the bot.
-            if (honeypot) {
+            if (field('bhq_c9x')) {
               form.classList.add('hidden');
               successBox.classList.remove('hidden');
               return;
@@ -1071,25 +1096,25 @@ const faqs = [
             //   surfaces "company" prominently in the Slack lead message)
             // - message holds role + member count + free-text notes
             //   so support sees everything in one place
-            var clubName = (fd.get('club') || '').toString().trim();
-            var role = (fd.get('role') || '').toString().trim();
-            var members = (fd.get('members') || '').toString().trim();
-            var notes = (fd.get('notes') || '').toString().trim();
-            var messageParts = [];
+            const clubName = field('club');
+            const role = field('role');
+            const members = field('members');
+            const notes = field('notes');
+            const messageParts: string[] = [];
             if (role) messageParts.push('Role: ' + role);
             if (members) messageParts.push('Club size: ' + members);
             if (notes) messageParts.push('Notes: ' + notes);
 
             // Pull UTM params off the current URL so attribution rides through.
-            var qs = new URLSearchParams(window.location.search);
+            const qs = new URLSearchParams(window.location.search);
 
-            var payload = {
-              name: (fd.get('name') || '').toString().trim(),
-              email: (fd.get('email') || '').toString().trim(),
+            const payload: Record<string, string | undefined> = {
+              name: field('name'),
+              email: field('email'),
               company: clubName,
               message: messageParts.join('\n'),
               source: 'breed_club_landing',
-              submission_key: currentSubmissionKey(),
+              submission_key: submissionKeyHolder.get(),
               utm_source: qs.get('utm_source') || undefined,
               utm_medium: qs.get('utm_medium') || undefined,
               utm_campaign: qs.get('utm_campaign') || undefined,
@@ -1097,41 +1122,80 @@ const faqs = [
               utm_content: qs.get('utm_content') || undefined,
             };
 
+            // What is sent was read above, so hold the fields until the answer:
+            // a correction typed during the wait would not be sent.
+            const held = Array.from(
+              form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+                'input, textarea, select'
+              )
+            );
+            const hold = (on: boolean) =>
+              held.forEach((el) => {
+                // A select has no read-only state.
+                if (el instanceof HTMLSelectElement) el.disabled = on;
+                else el.readOnly = on;
+              });
+            hold(true);
+            sending = true;
+            const request = new AbortController();
+            let deadline: number | undefined;
+            let failure = SEND_FAILED_MESSAGE;
+
             try {
-              var res = await fetch('/api/contact', {
+              if (humanCheck) {
+                const check = await humanCheck.forSubmit();
+                if (check.needsVisitor) return;
+                if (!check.token) {
+                  // Nothing is sent and nothing typed is cleared.
+                  showError(HUMAN_CHECK_MESSAGE);
+                  return;
+                }
+                payload.human_check = check.token;
+              }
+
+              // Covers the answer's body too, so the fields are never held for good.
+              deadline = window.setTimeout(() => request.abort(), SEND_WAIT_MS);
+
+              const res = await fetch('/api/contact', {
+                signal: request.signal,
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
               });
               if (!res.ok) {
-                var body = await res.json().catch(function () { return {}; });
+                const body = await res.json().catch(() => ({}));
+                if (body.code === 'human_check') failure = HUMAN_CHECK_MESSAGE;
                 throw new Error(body.error || 'Submit failed');
               }
               // Recorded. A later request from this page is genuinely new.
-              submissionKey = null;
+              submissionKeyHolder.clear();
+              humanCheck?.reset();
 
               form.classList.add('hidden');
-              var bookDirect = document.getElementById('bcf-book-direct');
-              if (bookDirect) bookDirect.classList.add('hidden');
+              document.getElementById('bcf-book-direct')?.classList.add('hidden');
               successBox.classList.remove('hidden');
               successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
               // Fire a GA4 event if gtag is present so we can measure
               // breed-club lead conversion separately from generic /contact.
-              if (typeof window.gtag === 'function') {
-                window.gtag('event', 'breed_club_lead_submitted', {
+              const gtag = (window as any).gtag;
+              if (typeof gtag === 'function') {
+                gtag('event', 'breed_club_lead_submitted', {
                   event_category: 'lead',
                   event_label: clubName || 'unspecified_club',
                 });
               }
-            } catch (err) {
-              errorBox.textContent =
-                'Sorry — something went wrong. Please try again, or email clubs@breederhq.com.';
-              errorBox.classList.remove('hidden');
+            } catch {
+              humanCheck?.reset();
+              showError(request.signal.aborted ? NO_ANSWER_MESSAGE : failure);
+            } finally {
+              window.clearTimeout(deadline);
+              sending = false;
+              hold(false);
               submitBtn.disabled = false;
               submitBtn.textContent = 'Request a 30-minute call';
             }
           });
-        })();
+        }
       </script>
     </section>
 

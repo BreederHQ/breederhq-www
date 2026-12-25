@@ -1,6 +1,6 @@
 /**
- * Browser side of the contact form's "are you a person" check (Cloudflare
- * Turnstile). One instance per form.
+ * Browser side of the "are you a person" check (Cloudflare Turnstile) on the
+ * contact form and the breed club form. One instance per form.
  *
  * The server refuses a message with no result, so the form does not send one.
  * A blocked or broken script, a failed check or one still running after the
@@ -12,6 +12,12 @@
 /** Shown by the form, and returned by /api/contact when it refuses on the check. */
 export const HUMAN_CHECK_MESSAGE =
   "The check that keeps out spam didn't finish, so your message has not been sent. Please try again, or turn off your ad blocker for this page. You can also email support@breederhq.com.";
+
+// Generous: the server posts to other services before it answers.
+export const SEND_WAIT_MS = 30_000;
+/** For a send with no answer. The request may have arrived, so it never says it failed. */
+export const NO_ANSWER_MESSAGE =
+  "We didn't get an answer in time, so we can't tell whether your message reached us. What you typed is still here. Please try again, or email support@breederhq.com.";
 
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
@@ -115,7 +121,7 @@ export function createHumanCheck(
         api = loaded;
         widgetId = loaded.render(host!, {
           sitekey: siteKey,
-          theme: 'dark',
+          theme: host!.dataset.theme || 'dark',
           size: 'flexible',
           appearance: 'interaction-only',
           'response-field': false,

@@ -1,5 +1,5 @@
 /**
- * No human check result, no message: the endpoint, and the form's own script
+ * No human check result, no message: the endpoint, and each form's own script
  * run against a page where the Cloudflare script is blocked and then loads.
  */
 import { test } from 'node:test';
@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
-import { HUMAN_CHECK_MESSAGE, SOLVE_WAIT_MS } from '../src/lib/humanCheck.ts';
+import { HUMAN_CHECK_MESSAGE, NO_ANSWER_MESSAGE, SEND_WAIT_MS, SOLVE_WAIT_MS } from '../src/lib/humanCheck.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -37,14 +37,22 @@ async function endpoint(env: Record<string, string>) {
 const KEYS = { PUBLIC_TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'secret' };
 const SLACK = 'https://hooks.example/slack';
 
-async function send(env: Record<string, string>, fields: Record<string, unknown>) {
+/** Cloudflare is unreachable unless a case supplies its answer. */
+const unreachable = async (): Promise<Response> => {
+  throw new TypeError('fetch failed');
+};
+
+async function send(
+  env: Record<string, string>,
+  fields: Record<string, unknown>,
+  cloudflare: () => Promise<Response> = unreachable,
+) {
   const POST = await endpoint({ SLACK_WEBHOOK_URL: SLACK, ...env });
   const calls: { url: string; body: string }[] = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = (async (url: unknown, init: any) => {
     calls.push({ url: String(url), body: String(init?.body) });
-    // Cloudflare is unreachable in every case here.
-    if (String(url).includes('challenges.cloudflare.com')) throw new TypeError('fetch failed');
+    if (String(url).includes('challenges.cloudflare.com')) return cloudflare();
     return new Response('ok');
   }) as typeof fetch;
   try {
@@ -77,9 +85,28 @@ test('a result Cloudflare cannot judge is accepted and labeled', async () => {
   assert.match(r.calls.find((c) => c.url === SLACK)!.body, /Human Check Not Completed/);
 });
 
-test('exempt forms, and a site without both keys, need no result', async () => {
+test('the breed club source needs a result, and an outage still accepts it', async () => {
+  const refused = await send(KEYS, { source: 'breed_club_landing' });
+  assert.equal(refused.status, 400);
+  assert.equal(refused.body.code, 'human_check');
+  assert.deepEqual(refused.calls, []);
+
+  const outage = await send(KEYS, { source: 'breed_club_landing', human_check: 'result' });
+  assert.equal(outage.status, 200);
+  assert.match(outage.calls.find((c) => c.url === SLACK)!.body, /Human Check Not Completed/);
+});
+
+test('a result Cloudflare accepts is not marked', async () => {
+  const r = await send(KEYS, { source: 'breed_club_landing', human_check: 'result' }, async () =>
+    Response.json({ success: true, hostname: 'www.breederhq.com' }),
+  );
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(r.calls.find((c) => c.url === SLACK)!.body, /Human Check/);
+});
+
+test('a site without both keys needs no result', async () => {
   for (const [env, source] of [
-    [KEYS, 'breed_club_landing'],
+    [{ PUBLIC_TURNSTILE_SITE_KEY: 'site' }, 'breed_club_landing'],
     [{ PUBLIC_TURNSTILE_SITE_KEY: 'site' }, 'contact_page'],
     [{ TURNSTILE_SECRET_KEY: 'secret' }, 'contact_page'],
   ] as const) {
@@ -296,4 +323,141 @@ test('the form keeps what was typed when the check is blocked, and Send retries 
   assert.equal(posts[0].human_check, 'result');
   assert.equal(posts[0].message, 'Hello there.');
   dom.window.close();
+});
+
+/** The breed club page's own script, on the fields it reads. */
+async function clubPage(answer: (init: any) => Promise<unknown>) {
+  const source = readFileSync(join(ROOT, 'src/pages/for-breed-clubs.astro'), 'utf8');
+  const script = /<script>\r?\n([\s\S]*?)<\/script>/.exec(source)![1];
+  const bundle = await build({
+    stdin: { contents: script, resolveDir: join(ROOT, 'src/pages'), loader: 'ts' },
+    bundle: true,
+    format: 'iife',
+    write: false,
+    logLevel: 'silent',
+  });
+
+  const dom = new JSDOM(
+    `<!doctype html><body>
+      <form id="breed-club-form">
+        <input name="name"><input name="email"><input name="club">
+        <select name="role"><option value="Registrar" selected></option></select>
+        <textarea name="notes"></textarea>
+        <input name="bhq_c9x">
+        <div id="bcf-error" class="hidden"></div>
+        <div data-human-check data-sitekey="site" data-theme="light"></div>
+        <p data-human-note class="hidden"></p>
+        <button type="submit" id="bcf-submit">Request a 30-minute call</button>
+      </form>
+      <p id="bcf-book-direct"></p>
+      <div id="bcf-success" class="hidden"></div>
+    </body>`,
+    { url: 'https://www.breederhq.com/for-breed-clubs?utm_source=ads', runScripts: 'outside-only' },
+  );
+  const window = dom.window as any;
+  const posts: any[] = [];
+  const events: unknown[][] = [];
+  window.fetch = async (_url: string, init: any) => {
+    posts.push(JSON.parse(init.body));
+    return answer(init);
+  };
+  window.gtag = (...args: unknown[]) => events.push(args);
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  window.eval(bundle.outputFiles[0].text);
+
+  const doc = window.document as Document;
+  const form = doc.querySelector('form')!;
+  const field = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
+  field('name').value = 'Pat Example';
+  field('email').value = 'pat@example.com';
+  field('club').value = 'Example Club';
+  field('notes').value = 'Hello there.';
+  const button = form.querySelector('button')!;
+  const error = doc.getElementById('bcf-error')!;
+  const success = doc.getElementById('bcf-success')!;
+  const press = () => form.dispatchEvent(new window.Event('submit', { cancelable: true }));
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+  return { dom, window, posts, events, form, field, button, error, success, press, settle };
+}
+
+test('the breed club form retries a failed check and a refused send, then succeeds once', async () => {
+  const answers = [
+    { ok: false, json: async () => ({ code: 'human_check', error: HUMAN_CHECK_MESSAGE }) },
+    { ok: false, json: async () => ({ error: 'Server detail.' }) },
+    { ok: true },
+  ];
+  const page = await clubPage(async () => answers.shift());
+  const { window, posts, events, form, field, button, error, success, press, settle } = page;
+  const widget = fakeWidget(window);
+
+  press();
+  assert.equal(field('notes').readOnly, true);
+  assert.equal(field('role').disabled, true);
+  await settle();
+  widget.options['error-callback']();
+  await settle();
+  assert.equal(widget.options.theme, 'light');
+  assert.equal(posts.length, 0);
+  assert.equal(error.textContent, HUMAN_CHECK_MESSAGE);
+  assert.equal(error.classList.contains('hidden'), false);
+  assert.equal(field('notes').value, 'Hello there.');
+  assert.equal(field('notes').readOnly, false);
+  assert.equal(field('role').disabled, false);
+  assert.equal(button.disabled, false);
+
+  for (const [token, message] of [
+    ['first', HUMAN_CHECK_MESSAGE],
+    ['second', 'Sorry — something went wrong. Please try again, or email clubs@breederhq.com.'],
+  ]) {
+    press();
+    await settle();
+    widget.options.callback(token);
+    await settle();
+    assert.equal(error.textContent, message);
+    assert.equal(button.textContent, 'Request a 30-minute call');
+  }
+
+  press();
+  await settle();
+  widget.options.callback('third');
+  await settle();
+  assert.deepEqual(posts.map((p) => p.human_check), ['first', 'second', 'third']);
+  assert.equal(new Set(posts.map((p) => p.submission_key)).size, 1);
+  assert.equal(posts[2].source, 'breed_club_landing');
+  assert.equal(posts[2].company, 'Example Club');
+  assert.equal(posts[2].message, 'Role: Registrar\nNotes: Hello there.');
+  assert.equal(posts[2].utm_source, 'ads');
+  assert.equal(form.classList.contains('hidden'), true);
+  assert.equal(success.classList.contains('hidden'), false);
+  assert.equal(events.length, 1);
+  page.dom.window.close();
+});
+
+test('the breed club form gives up on a send with no answer and ignores a second press', async () => {
+  const page = await clubPage(
+    (init) => new Promise((_resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted')))),
+  );
+  const { window, posts, field, button, error, press, settle } = page;
+  const widget = fakeWidget(window);
+  let giveUp!: () => void;
+  const realSetTimeout = window.setTimeout;
+  window.setTimeout = (fn: () => void, delay: number) => {
+    if (delay !== SEND_WAIT_MS) return realSetTimeout.call(window, fn, delay);
+    giveUp = fn;
+    return 0;
+  };
+
+  press();
+  await settle();
+  widget.options.callback('result');
+  await settle();
+  press();
+  await settle();
+  assert.equal(posts.length, 1);
+  giveUp();
+  await settle();
+  assert.equal(error.textContent, NO_ANSWER_MESSAGE);
+  assert.equal(field('notes').readOnly, false);
+  assert.equal(button.disabled, false);
+  page.dom.window.close();
 });

@@ -284,7 +284,12 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
   // would stop this whole script and leave the form without handlers.
   import { trackFormStart, trackFormSubmit, getUTMParams } from '../lib/optionalTracking';
   import { createSubmissionKeyHolder } from '../lib/submissionKey';
-  import { createHumanCheck, HUMAN_CHECK_MESSAGE } from '../lib/humanCheck';
+  import {
+    createHumanCheck,
+    HUMAN_CHECK_MESSAGE,
+    NO_ANSWER_MESSAGE,
+    SEND_WAIT_MS,
+  } from '../lib/humanCheck';
   import {
     AsYouType,
     parsePhoneNumberFromString,
@@ -293,12 +298,6 @@ const interestHelperHint = interestMulti ? 'Pick all that apply.' : null;
   } from 'libphonenumber-js';
 
   const DEFAULT_COUNTRY: CountryCode = 'US';
-
-  // Generous: the server posts to other services before it answers.
-  const SEND_WAIT_MS = 30_000;
-  // The request may have arrived, so this never says that it failed.
-  const NO_ANSWER_MESSAGE =
-    "We didn't get an answer in time, so we can't tell whether your message reached us. What you typed is still here. Please try again, or email support@breederhq.com.";
 
   // -- Formatters --------------------------------------------------------------
 
