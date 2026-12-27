@@ -55,11 +55,7 @@ const consentConfigJson = JSON.stringify(consentConfig).replace(/</g, '\\u003c')
           script.src = 'https://browser.sentry-cdn.com/7.x/bundle.min.js';
           script.crossOrigin = 'anonymous';
           script.onload = function() {
-            Sentry.init({
-              dsn: sentryDsn,
-              integrations: [new Sentry.BrowserTracing()],
-              tracesSampleRate: 0.1,
-            });
+            Sentry.init({ dsn: sentryDsn });
           };
           document.head.appendChild(script);
         })();
