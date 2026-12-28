@@ -11,38 +11,279 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    question: 'At what point should I switch from spreadsheets to breeding software?',
-    answer: 'Most breeders hit the breaking point between 5-15 animals, or when they have overlapping litters and growing waitlists. If you\'re spending 5+ hours per month on breeding administration or have forgotten something important more than once, it\'s time to consider software.'
+    question: 'Is a spreadsheet good enough for a small breeding program?',
+    answer: 'Often, yes. If you keep one to five animals, plan a breeding or two a year, have a short waitlist, and are the only person who touches the records, a tidy spreadsheet can do the job. The best system is the one you will actually keep up to date. The case for software starts when records need to connect to each other, or when somebody other than you needs to rely on them.'
   },
   {
-    question: 'Can I keep using spreadsheets if they\'re working for me?',
-    answer: 'Absolutely. If a spreadsheet is working for you, keep using it. Software isn\'t always the answer. The best system is the one you\'ll actually use.'
+    question: 'When should I switch from a spreadsheet to breeding software?',
+    answer: 'Switch when the spreadsheet starts depending on your memory. Common signs are overlapping breedings, a waitlist you can no longer hold in your head, more than one version of the same file, health certificates stored somewhere other than the record they belong to, and a second person who needs access. If three or more of those describe your program, you have probably outgrown the file.'
   },
   {
-    question: 'What features does BreederHQ have that spreadsheets don\'t?',
-    answer: 'BreederHQ connects all your records automatically, provides predictive cycle tracking, calculates dates automatically, includes integrated client communication and buyer portals, and sends automatic reminders. Spreadsheets require manual entry and updates for everything.'
+    question: 'Can I import my Excel or Google Sheets records into BreederHQ?',
+    answer: 'Yes. Scout reads CSV, TSV, and XLSX files and turns the rows into animals and contacts. Your own column names and date formats are fine, and one file can hold both animals and contacts. You review what Scout found and nothing is saved until you approve the import. From Google Sheets, download the sheet as an Excel or CSV file first. An older .xls file needs to be saved as .xlsx or .csv.'
   },
   {
-    question: 'How much time can breeding software save me?',
-    answer: 'If you spend 5+ hours per month on breeding administration, BreederHQ typically saves 2-4 hours per month by automating calculations, connecting records, and reducing duplicate data entry. The time saved increases as your operation grows.'
+    question: 'Can Excel or Google Sheets calculate the coefficient of inbreeding?',
+    answer: 'It is possible, but it is hard to do correctly. COI depends on finding every path between the sire and the dam through each ancestor they share, and that work changes shape with every pedigree. A formula built for one pairing usually does not carry over to the next. BreederHQ calculates COI from the pedigrees you have recorded and shows the common ancestors behind the number. In both cases the result is only as complete as the pedigree you entered.'
   },
   {
-    question: 'What\'s the risk of making mistakes with spreadsheets?',
-    answer: 'Common mistakes include missed breeding windows, forgotten health test renewals, buyers receiving wrong information, and unrecorded deposits. These happen when you\'re the single point of failure managing everything manually.'
+    question: 'Why does Excel change my microchip and registration numbers?',
+    answer: 'Excel treats a long string of digits as a number unless you tell it otherwise. A 15-digit microchip number can display in scientific notation, and leading zeros are dropped from any value stored as a number. Format those columns as Text before you type or paste. If a leading zero is already gone, reformatting the column does not bring it back, so correct those values from the original paperwork.'
   },
   {
-    question: 'Can I import my spreadsheet data into BreederHQ?',
-    answer: 'Yes. You can enter your existing data into BreederHQ. While there isn\'t automatic spreadsheet import, the structured entry process helps you organize your data properly from the start.'
+    question: 'Can more than one person use BreederHQ at the same time?',
+    answer: 'Yes. You invite people by email and give each one a role, such as Manager, Breeding Staff, Barn Staff, Finance, or Viewer. Some roles see only the animals and breeding plans you assign to them. That is different from sharing a spreadsheet, where a person who can open the file can usually see all of it.'
+  },
+  {
+    question: 'Does BreederHQ keep a history of changes?',
+    answer: 'Yes. Owners and admins can open an Activity feed that shows who created, updated, or deleted records and when. A more detailed Audit view shows the field that changed, with its old and new values. Audit access depends on your plan. Google Sheets and Excel files stored in the cloud also keep version history, but it describes changes to cells in a file rather than changes to an animal or a buyer.'
+  },
+  {
+    question: 'Can I get my data back out as a spreadsheet?',
+    answer: 'Yes. Many lists, including animals, contacts, breeding plans, invoices, and expenses, can be downloaded as CSV files that open in Excel or Google Sheets. There is no single button that exports the whole account. For a copy of everything, including photos and documents, you email privacy@breederhq.com with the subject "Export my data" and we send it to you.'
+  },
+  {
+    question: 'Does BreederHQ work without an internet connection?',
+    answer: 'Partly. The mobile app queues supported entries, such as weights, when the signal drops and sends them when the connection returns. Lookups and syncing need a connection. If you work somewhere with no signal for days at a time, a spreadsheet file saved on your laptop still has an advantage.'
+  },
+  {
+    question: 'Do I have to stop using spreadsheets completely?',
+    answer: 'No. Many breeders keep a spreadsheet for one-off analysis, budgeting scenarios, or a personal list. The useful rule is that each fact has one home. Let BreederHQ hold the records, download a list when you want to work with the numbers, and avoid maintaining the same information in two places.'
+  },
+  {
+    question: 'Which animals does BreederHQ support?',
+    answer: 'Nine species in one account: dogs, cats, horses, goats, rabbits, sheep, alpacas, llamas, and cattle. Cycle patterns, gestation lengths, and birth terms follow the species, so a mare is not tracked on a dog calendar.'
   }
+];
+
+const howTo = {
+  name: 'How to Move a Breeding Spreadsheet Into BreederHQ',
+  description: 'Clean up an Excel or Google Sheets breeding file, import it with Scout, review the result, and retire the old file.',
+  steps: [
+    { name: 'Freeze one master file', text: 'Choose the newest copy, rename it with today\'s date, and ask everyone to stop editing the others. Keep an untouched backup.' },
+    { name: 'Protect the long numbers', text: 'Format microchip and registration columns as Text, then check a few values against the original certificates.' },
+    { name: 'Put one animal on each row', text: 'Split rows that hold several animals, remove merged cells, and give sire and dam their own columns.' },
+    { name: 'Import animals and contacts', text: 'Upload the CSV, TSV, or XLSX file from the Animals page or the Contacts page and answer the questions Scout asks about duplicates, units, and parents.' },
+    { name: 'Add past litters and finance history', text: 'Import litter records from each breeding plan. Import income and expenses from Finance.' },
+    { name: 'Check a sample, then retire the file', text: 'Compare ten animals with the paperwork, confirm active buyers and deposits, and mark the old spreadsheet as read-only.' }
+  ]
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BreederHQ vs. Spreadsheets: When to Switch and How to Move Your Records",
+  "description": "A practical comparison of BreederHQ with Excel and Google Sheets for pedigrees, COI, breeding cycles, health testing, contracts, waitlists, team access, and record history.",
+  "author": { "@id": "https://breederhq.com/#organization" },
+  "publisher": { "@id": "https://breederhq.com/#organization" },
+  "image": "https://breederhq.com/og-image.jpg",
+  "dateModified": "2026-12-28",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://breederhq.com/compare/breederhq-vs-spreadsheets"
+  }
+};
+
+const sections = [
+  { id: 'side-by-side', label: 'Side-by-side table' },
+  { id: 'spreadsheets-win', label: 'Where spreadsheets win' },
+  { id: 'pedigrees', label: 'Pedigrees and COI' },
+  { id: 'cycles', label: 'Cycles and due dates' },
+  { id: 'health', label: 'Health testing' },
+  { id: 'contracts', label: 'Contracts and deposits' },
+  { id: 'waitlist', label: 'Waitlists and buyers' },
+  { id: 'team', label: 'Team and mobile access' },
+  { id: 'history', label: 'Change history and backups' },
+  { id: 'data-traps', label: 'Spreadsheet data traps' },
+  { id: 'migration', label: 'Moving your records' },
+  { id: 'faq', label: 'Common questions' }
+];
+
+// One group per area of the program. Spreadsheet cells describe what a breeder
+// can build in Excel or Google Sheets, not what an untouched blank file does.
+const comparisonGroups = [
+  {
+    name: 'Animals and breeding',
+    rows: [
+      { label: 'Animal records', sheet: 'Any columns you want, typed and maintained by hand', bhq: 'A structured record per animal, linked to its parents, offspring, health, and plans' },
+      { label: 'Pedigrees', sheet: 'Text in cells, or a chart you draw yourself', bhq: 'Multi-generation pedigree built from linked sires and dams' },
+      { label: 'COI on a planned breeding', sheet: 'Custom formulas or a separate calculator', bhq: 'Calculated from recorded pedigrees, with common ancestors shown' },
+      { label: 'Cycle tracking', sheet: 'Date math based on an average you choose', bhq: 'Projected from species defaults, then from her own recorded pattern' },
+      { label: 'Due dates and milestones', sheet: 'One formula per species, copied to every row', bhq: 'Species-aware dates on the breeding plan and calendar' },
+      { label: 'Genetics', sheet: 'A column per marker, with no warning on a risky pair', bhq: 'Results by locus, with warnings when recorded results match a known risk' }
+    ]
+  },
+  {
+    name: 'Health and offspring',
+    rows: [
+      { label: 'Test results and certificates', sheet: 'The result in a cell, the document in a folder', bhq: 'The result and the document on the same animal record' },
+      { label: 'Renewals and boosters', sheet: 'Conditional formatting you have to open and look at', bhq: 'Tracked dates with reminders' },
+      { label: 'Newborn weights', sheet: 'A grid and a chart you build for each group', bhq: 'Weights per newborn, with flags on concerning patterns' },
+      { label: 'Sharing with a vet', sheet: 'Send a file, or a link to the whole sheet', bhq: 'A read-only Vet View behind a link and PIN that expires' }
+    ]
+  },
+  {
+    name: 'Buyers and business',
+    rows: [
+      { label: 'Applications', sheet: 'A form that drops answers into another tab', bhq: 'Application Links that bring applicants into your prospects' },
+      { label: 'Waitlist', sheet: 'Row order, notes, and color coding', bhq: 'Positions, preferences, deposits, and messages on one record' },
+      { label: 'Contracts', sheet: 'A separate document and a separate signing tool', bhq: 'Your own PDF, signed in the client portal, with the signed copy saved' },
+      { label: 'Deposits and invoices', sheet: 'A column you update after checking your bank', bhq: 'Invoices tied to the buyer, paid online or recorded by hand' },
+      { label: 'Buyer portal', sheet: 'Not available', bhq: 'Records, photos, contracts, invoices, and messages in one login' }
+    ]
+  },
+  {
+    name: 'Running the operation',
+    rows: [
+      { label: 'Several people working', sheet: 'Shared file, usually all or nothing', bhq: 'Roles, with some limited to assigned animals and plans' },
+      { label: 'Change history', sheet: 'Version history of the file, when it is stored in the cloud', bhq: 'Activity feed by record, plus a field-level Audit view on eligible plans' },
+      { label: 'Phone use', sheet: 'Possible, but small cells are hard to edit', bhq: 'iOS and Android apps built for quick capture' },
+      { label: 'Backups', sheet: 'Depends on where the file lives and who set it up', bhq: 'Hourly backups, kept far from where BreederHQ runs' },
+      { label: 'One-off analysis', sheet: 'Excellent. This is what spreadsheets are for', bhq: 'Built-in reports, plus CSV downloads from many lists' },
+      { label: 'Setup', sheet: 'Start typing now, then keep building it', bhq: 'Import what you have, then review it' }
+    ]
+  }
+];
+
+const spreadsheetWins = [
+  {
+    title: 'Total freedom over the layout',
+    text: 'You can add a column for anything, rename it tomorrow, and delete it next week. No software lets you change its structure that freely. If your program tracks something unusual, a blank sheet will never tell you no.'
+  },
+  {
+    title: 'Fast, one-off math',
+    text: 'Average litter size by sire. Feed cost under three scenarios. Birth weights against weaning weights. When you want to ask a question once and move on, a spreadsheet is hard to beat.'
+  },
+  {
+    title: 'You already know how to use it',
+    text: 'There is nothing to learn, nobody to train, and no account to set up. For a new breeder with two animals, that matters more than features do.'
+  },
+  {
+    title: 'It works with no connection at all',
+    text: 'A file saved on your laptop opens anywhere, for as long as you like. The BreederHQ mobile app queues supported entries through a weak signal, but looking things up and syncing both need a connection.'
+  },
+  {
+    title: 'The file is entirely yours',
+    text: 'You can copy it, print it, and open it in ten years. Any software you move to should let you take your records back out. Ask that question of every vendor, including us.'
+  }
+];
+
+const gestation = [
+  { species: 'Dogs', birth: 'Whelping', days: 'About 63 days', wrinkle: 'Counting from the breeding date can miss by days. Progesterone timing narrows it.' },
+  { species: 'Cats', birth: 'Queening', days: 'About 65 days', wrinkle: 'Queens ovulate in response to breeding, so a fixed cycle length does not fit.' },
+  { species: 'Rabbits', birth: 'Kindling', days: 'About 31 days', wrinkle: 'Little room for error. A nest box that goes in late is a problem.' },
+  { species: 'Goats', birth: 'Kidding', days: 'About 150 days', wrinkle: 'Many does cycle seasonally, so a missed window can cost a season.' },
+  { species: 'Sheep', birth: 'Lambing', days: 'About 147 days', wrinkle: 'Group breeding gives a range of due dates, not one date.' },
+  { species: 'Cattle', birth: 'Calving', days: 'About 283 days', wrinkle: 'Bull exposure dates and AI dates need different handling.' },
+  { species: 'Horses', birth: 'Foaling', days: 'About 340 days', wrinkle: 'Healthy mares vary by weeks, and follicle exams matter more than calendar math.' },
+  { species: 'Alpacas and llamas', birth: 'Birthing', days: 'About 11 to 12 months', wrinkle: 'Induced ovulators with a long, variable pregnancy.' }
+];
+
+const walkthrough = [
+  {
+    moment: 'She comes into season',
+    sheet: 'Find her row, type the date, check that the formula filled down, and add a calendar entry by hand.',
+    bhq: 'Log the heat on her record. Her projected dates and history update with it.'
+  },
+  {
+    moment: 'You choose the sire',
+    sheet: 'Open the pedigree tab, the health tab, and the COI calculator. Compare them side by side.',
+    bhq: 'Review pedigree, COI, common ancestors, and recorded genetic results while planning the breeding.'
+  },
+  {
+    moment: 'The pregnancy is confirmed',
+    sheet: 'Update the status column, then message the people who asked about this pairing.',
+    bhq: 'Record it on the breeding plan, where the due date and interested buyers already sit.'
+  },
+  {
+    moment: 'The offspring arrive',
+    sheet: 'Make a new tab, copy the headings from last time, and enter weights from a notepad.',
+    bhq: 'Add each newborn to the plan and enter weights from your phone.'
+  },
+  {
+    moment: 'Buyers choose',
+    sheet: 'Work down the waitlist by hand while checking who paid a deposit and who changed their mind.',
+    bhq: 'Match buyers to animals with their preferences and deposits in view.'
+  },
+  {
+    moment: 'Go-home day',
+    sheet: 'Collect the contract, vaccination record, pedigree, and receipt from four places.',
+    bhq: 'Share the documents through the buyer portal, attached to the animal they belong to.'
+  },
+  {
+    moment: 'A question two years later',
+    sheet: 'Search old files and email for the right version.',
+    bhq: 'Open the animal. Its parents, health records, contract, and buyer are linked.'
+  }
+];
+
+const dataTraps = [
+  {
+    title: 'Long numbers get rewritten',
+    text: 'Excel treats a string of digits as a number. A 15-digit microchip can show up in scientific notation, and a registration number that begins with zero loses the zero. Format identification columns as Text before anything goes into them.'
+  },
+  {
+    title: 'Text turns into dates',
+    text: 'Spreadsheets try to be helpful with anything that looks like a date. An ear tag such as 3-12 can become March 12. The original value is gone, and the change is easy to miss.'
+  },
+  {
+    title: 'A partial sort scrambles animals',
+    text: 'Sort one column without the ones beside it and every birth date now belongs to a different animal. Nothing looks broken. The mistake often surfaces months later, when a certificate does not match.'
+  },
+  {
+    title: 'Names are not identities',
+    text: 'Two dogs called Bella, or one stallion spelled three ways, and a lookup returns the first match it finds. A spreadsheet matches text. It has no idea which animal you meant.'
+  },
+  {
+    title: 'Formulas stop halfway down',
+    text: 'A new row that sits below the last copied formula has no due date and no warning. An empty cell looks the same as a cell with nothing to report.'
+  },
+  {
+    title: 'Color becomes data',
+    text: 'Yellow means deposit paid. Or it means call back. Color coding works until someone else opens the file, and it does not survive a CSV export.'
+  }
+];
+
+const importRoutes = [
+  {
+    title: 'Animals and contacts',
+    text: 'Upload a CSV, TSV, or XLSX file from the Animals page or the Contacts page. Scout sorts each row into an animal, a person, or an organization. If a row looks like a record you already have, you decide whether to use the existing one, import a new one, or skip it.'
+  },
+  {
+    title: 'Pedigree ancestors',
+    text: 'An ancestor your file only names is written into the pedigree as a recorded ancestor. It joins your own animals only if you tick Add to My Herd, so your animal count stays honest.'
+  },
+  {
+    title: 'Past litters',
+    text: 'From a breeding plan, choose Import Litter Record. Scout reads birth details, microchips, buyers, sold dates, and health entries. It sends nothing to those buyers.'
+  },
+  {
+    title: 'Income and expenses',
+    text: 'From Finance, import a spreadsheet of up to 5,000 rows. You match each group of rows to a breeding plan, an animal, or business overhead. A finished import can be undone, unless something else has since come to depend on it.'
+  }
+];
+
+const switchSigns = [
+  'You have two or more females whose cycles or due dates overlap.',
+  'You have opened the wrong version of the file at least once this year.',
+  'You have missed, or nearly missed, a breeding window, a booster, or a test renewal.',
+  'A buyer asked where they stand and it took you more than a minute to answer.',
+  'A partner, family member, or helper needs to see or enter records.',
+  'Your health certificates live somewhere other than the record they belong to.',
+  'You calculate COI in a different tool from the one that holds your pedigrees.',
+  'You are the only person who understands how the file works.'
 ];
 ---
 
 <BaseLayout
-  title="BreederHQ vs. Spreadsheets | BreederHQ"
-  description="When to switch from spreadsheets to breeding software. Honest comparison of what works, what doesn't, and when it matters."
+  title="BreederHQ vs. Spreadsheets: When to Switch, How to Move"
+  description="Spreadsheets work for a few animals and one user. They break on pedigrees, COI, overlapping cycles, and waitlists. Compare both and see how to move over."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  howTo={howTo}
 >
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
   <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:shadow-lg focus:rounded">
     Skip to content
   </a>
@@ -61,277 +302,519 @@ const faqs = [
   <!-- Opening -->
   <section class="py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-5xl font-bold mb-6">BreederHQ vs. Spreadsheets: When to Switch</h1>
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">BreederHQ vs. Spreadsheets: When to Switch</h1>
 
-      <aside class="tldr-box bg-gray-100 border-l-4 border-[hsl(24,95%,53%)] p-6 my-8 rounded" role="complementary" aria-label="Page summary">
-        <h2 class="text-xl font-bold mb-3">Quick Summary</h2>
-        <p class="text-gray-700 leading-relaxed">
-          Spreadsheets work for small operations (1-5 animals, occasional litters). They break around 5-15 animals or when you have overlapping litters and growing waitlists. BreederHQ connects records, automates calculations, and prevents mistakes-worth it when your time and accuracy matter more than a monthly subscription.
-        </p>
-      </aside>
+      <p class="text-sm text-gray-500 mb-6">Last updated: December 28, 2026</p>
+
       <p class="text-xl text-gray-700 leading-relaxed mb-4">
-        Spreadsheets work. For a while.
-      </p>
-      <p class="text-xl text-gray-700 leading-relaxed mb-4">
-        They break at predictable points.
+        A spreadsheet is enough when you have a few animals, an occasional breeding, and nobody else relying on the file. It stops being enough when records need to connect: a pedigree to a planned pairing, a heat to a due date, a deposit to a buyer, a certificate to the animal it describes.
       </p>
       <p class="text-xl text-gray-700 leading-relaxed">
-        This page helps you know when you've hit that point.
+        This page compares BreederHQ with Excel and Google Sheets, area by area. It covers what spreadsheets still do better, where they tend to fail, and how to move your records if you decide to.
       </p>
+    </div>
+  </section>
 
-      <div class="mt-12">
-        <Screenshot
-          id="animals-list"
-          alt="BreederHQ animals view showing connected breed, status, sex, and tags for every animal"
-        />
-        <p class="text-sm text-gray-500 mt-3 text-center italic">
-          Every animal connected to its pedigree, health records, breeding plans, and offspring, not scattered across tabs in a spreadsheet.
+  <!-- Quick summary -->
+  <section class="py-12 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <aside class="tldr-box bg-white border-l-4 border-[hsl(24,95%,53%)] p-6 rounded shadow-sm" role="complementary" aria-label="Page summary">
+        <h2 class="text-2xl font-bold mb-4">Quick Summary</h2>
+        <p class="text-lg text-gray-700 leading-relaxed mb-4">
+          <strong>Stay with a spreadsheet if</strong> you keep one to five animals, plan one or two breedings a year, have a short waitlist, and are the only person who needs the records. Format it well, back it up, and spend your time with your animals.
         </p>
-      </div>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          <strong>Move to BreederHQ if</strong> you have overlapping breedings, a growing waitlist, buyers who expect documents and updates, or a second person entering records. Most programs reach that point somewhere between 5 and 15 animals, though a busy waitlist can get you there sooner.
+        </p>
+      </aside>
+
+      <nav class="mt-10" aria-label="On this page">
+        <h2 class="text-lg font-bold mb-4">On this page</h2>
+        <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 text-base">
+          {sections.map((section) => (
+            <li><a href={`#${section.id}`} class="text-[hsl(24,95%,53%)] hover:underline">{section.label}</a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <!-- When Spreadsheets Work -->
-  <section class="py-20 px-4 bg-gray-50">
+  <!-- Screenshot -->
+  <section class="py-16 px-4">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">When spreadsheets are fine</h2>
-
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        Spreadsheets are a reasonable choice when:
-      </p>
-
-      <ul class="space-y-3 text-lg text-gray-700 mb-8">
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You have 1-5 animals</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You produce occasional litters (1-2 per year)</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You enjoy building and maintaining systems</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You don't have a waitlist (or a very short one)</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You're the only one who needs access</span>
-        </li>
-        <li class="flex items-start">
-          <span class="mr-3">•</span>
-          <span>You don't mind being the database</span>
-        </li>
-      </ul>
-
-      <p class="text-lg text-gray-700 leading-relaxed font-semibold">
-        Seriously: if a spreadsheet is working for you, keep using it. Software isn't always the answer. The best system is the one you'll actually use.
+      <Screenshot
+        id="animals-list"
+        alt="BreederHQ animals view showing connected breed, status, sex, and tags for every animal"
+      />
+      <p class="text-sm text-gray-500 mt-3 text-center italic">
+        It looks like a list because a list is useful. The difference is that each row opens a record connected to a pedigree, health history, breeding plans, and offspring.
       </p>
     </div>
   </section>
 
-  <!-- When Spreadsheets Break -->
-  <section class="py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">When spreadsheets stop working</h2>
-
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        Spreadsheets typically fail when:
+  <!-- Comparison table -->
+  <section id="side-by-side" class="py-16 px-4 bg-gray-50">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Side-by-side: BreederHQ vs. Excel and Google Sheets</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        The spreadsheet column assumes a careful breeder who has put real time into the file. A skilled person can build a lot in Excel. The question is how much of it you want to build, and then maintain.
       </p>
 
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-xl font-bold mb-2">Multiple breeding females with overlapping cycles</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            You can't see the conflict until it's a problem.
-          </p>
+      {comparisonGroups.map((group) => (
+        <div class="mb-10">
+          <h3 class="text-xl font-bold mb-3">{group.name}</h3>
+          <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-100 text-left">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-semibold w-1/4">Capability</th>
+                  <th scope="col" class="px-4 py-3 font-semibold">Spreadsheet</th>
+                  <th scope="col" class="px-4 py-3 font-semibold">BreederHQ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                {group.rows.map((row) => (
+                  <tr>
+                    <th scope="row" class="px-4 py-3 font-semibold text-left align-top">{row.label}</th>
+                    <td class="px-4 py-3 text-gray-700 align-top">{row.sheet}</td>
+                    <td class="px-4 py-3 text-gray-700 align-top">{row.bhq}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
+      ))}
+    </div>
+  </section>
 
-        <div>
-          <h3 class="text-xl font-bold mb-2">Waitlist longer than you can track mentally</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            Position, preferences, deposits, communication-too much for cells.
-          </p>
-        </div>
+  <!-- Where spreadsheets win -->
+  <section id="spreadsheets-win" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Where spreadsheets still win</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        Spreadsheets are popular with breeders for good reasons. If these are the things you care about most, you may not need anything else yet.
+      </p>
 
-        <div>
-          <h3 class="text-xl font-bold mb-2">Buyers expecting regular updates and communication</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            Copy-pasting from a spreadsheet into texts isn't scalable.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-2">Health testing records scattered across multiple files</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            The spreadsheet knows the test exists. It doesn't have the document.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-2">Invoicing disconnected from animal records</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            Separate systems that don't talk to each other.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-2">A partner, assistant, or family member needs access</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            "Let me send you the latest version" is a recipe for disaster.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-2">You're spending more time on admin than animals</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            Data entry isn't why you started breeding.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-2">You've forgotten something important more than once</h3>
-          <p class="text-lg text-gray-700 leading-relaxed">
-            The spreadsheet doesn't remind you. You have to remember to check it.
-          </p>
-        </div>
+      <div class="space-y-8">
+        {spreadsheetWins.map((item) => (
+          <div>
+            <h3 class="text-xl font-bold mb-2">{item.title}</h3>
+            <p class="text-lg text-gray-700 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
       </div>
 
       <p class="text-lg text-gray-700 leading-relaxed mt-8 font-semibold">
-        If three or more of these apply, you've probably outgrown spreadsheets.
+        If a spreadsheet is working for you, keep using it. The best system is the one you will keep up to date.
       </p>
     </div>
   </section>
 
-  <!-- Comparison Table -->
-  <section class="py-20 px-4 bg-gray-50">
+  <!-- Pedigrees and COI -->
+  <section id="pedigrees" class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">Direct comparison</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Pedigrees and COI: rows cannot hold a family tree</h2>
 
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse">
-          <thead>
-            <tr class="border-b-2 border-gray-300">
-              <th class="text-left py-4 px-4 font-bold text-lg">Capability</th>
-              <th class="text-left py-4 px-4 font-bold text-lg">Spreadsheet</th>
-              <th class="text-left py-4 px-4 font-bold text-lg">BreederHQ</th>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        A spreadsheet is a grid. A pedigree is a tree in which the same ancestor can appear in several places. You can force one into the other, and most breeders have tried. The usual result is one tab per animal, with names typed into boxes.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        That tab is a picture of a pedigree. It is not connected to anything. Correct a grandsire's registered name and you have to find every other tab where he appears. Keep a daughter for breeding and you build her pedigree again from the beginning.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">Why COI formulas are so fragile</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        The coefficient of inbreeding estimates how likely it is that offspring inherit two copies of the same gene from one shared ancestor. To work it out by hand, you find each ancestor on both sides of the pedigree, count the steps along each path, and add up the contributions. If a shared ancestor was inbred too, that has to be included.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        The layout of that calculation changes with every pairing. A formula written for one sire and dam does not know that the next pair shares a great-grandsire on a different branch. A misspelled name breaks it silently, because the sheet sees two animals where there is one. The answer comes back lower than it should be, which is the wrong direction for a mistake like this.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">What changes in BreederHQ</h3>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>Each animal links to its sire and dam, so a pedigree builds itself from records you already entered. A correction shows up wherever that animal appears.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>COI is calculated when you plan a breeding, with high results flagged and the common ancestors listed so you can see where the number comes from.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>There is no limit on generations. The number improves as you add ancestors.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>You can export a pedigree as a PDF or share it with a buyer through a PIN-protected link.</span></li>
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        One limit applies to every tool, ours included: COI only sees the pedigree you have recorded. If three generations are blank, a low number means very little.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Want to check one pairing by hand? Use our <a href="/tools/coefficient-of-inbreeding-calculator" class="text-[hsl(24,95%,53%)] hover:underline">COI calculator</a>. For the full picture, see <a href="/workflows/pedigrees" class="text-[hsl(24,95%,53%)] hover:underline">how pedigrees work in BreederHQ</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Cycles -->
+  <section id="cycles" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Heat cycles, due dates, and birth timelines</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        This is where spreadsheets look strongest. Adding 63 to a breeding date takes one formula. For a single female with a regular cycle, that formula may be all you need.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        The trouble comes from what the formula leaves out. It uses an average, not her history. It does not know she skipped a season, or that two other females are due the same week you planned to be away. It will not tell you anything unless you open the file and look.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">Every species needs different math</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        If you raise more than one species, you need more than one formula, and each has its own exceptions. These are typical lengths for planning. Your veterinarian's guidance and her own history come first.
+      </p>
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm mb-8">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-100 text-left">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-semibold">Species</th>
+              <th scope="col" class="px-4 py-3 font-semibold">Birth</th>
+              <th scope="col" class="px-4 py-3 font-semibold">Typical gestation</th>
+              <th scope="col" class="px-4 py-3 font-semibold">What a simple formula misses</th>
             </tr>
           </thead>
-          <tbody class="text-lg">
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Animal records</td>
-              <td class="py-3 px-4 text-gray-700">✓ (manual entry)</td>
-              <td class="py-3 px-4 text-gray-700">✓ (structured)</td>
+          <tbody class="divide-y divide-gray-200">
+            {gestation.map((row) => (
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-left align-top">{row.species}</th>
+                <td class="px-4 py-3 text-gray-700 align-top">{row.birth}</td>
+                <td class="px-4 py-3 text-gray-700 align-top">{row.days}</td>
+                <td class="px-4 py-3 text-gray-700 align-top">{row.wrinkle}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">What changes in BreederHQ</h3>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>Projections begin with species defaults and shift toward her own pattern as you record more cycles. Split and silent heats can be recorded as exceptions.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Progesterone results are logged with the heat and drawn as a trend, so timing is based on more than one reading.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Expected heats, planned breedings, and due dates share one calendar, which makes a conflict visible before it happens.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Mares have their own tools, built around follicle exams, ovulation, breedings, pregnancy checks, and foaling checks.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>After the birth, weights are recorded for each newborn, and concerning patterns are flagged for you to check.</span></li>
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Read more about <a href="/workflows/heat-tracking" class="text-[hsl(24,95%,53%)] hover:underline">heat cycle tracking</a>, <a href="/workflows/breeding-plans" class="text-[hsl(24,95%,53%)] hover:underline">breeding plans</a>, <a href="/workflows/foaling-management" class="text-[hsl(24,95%,53%)] hover:underline">foaling management</a>, and <a href="/workflows/offspring-care" class="text-[hsl(24,95%,53%)] hover:underline">offspring care</a>. If you only need a date, the <a href="/tools/heat-cycle-calculator" class="text-[hsl(24,95%,53%)] hover:underline">heat cycle calculator</a> and <a href="/tools/whelping-date-calculator" class="text-[hsl(24,95%,53%)] hover:underline">whelping date calculator</a> work in your browser.
+      </p>
+    </div>
+  </section>
+
+  <!-- Health testing -->
+  <section id="health" class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Health testing: the cell says "clear," the proof is somewhere else</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        A spreadsheet can record that a test happened. It rarely holds the evidence. The certificate is in an email, the lab report is in a downloads folder, and the photo of the vaccination card is on a phone you replaced last spring.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        That gap shows when a buyer asks for proof, when a registry wants a document, or when you are deciding on a pairing and cannot remember whether "clear" meant a lab result or an assumption based on the parents.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">What changes in BreederHQ</h3>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>Certificates, lab reports, and exam results attach to the animal and the test they belong to.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Scout can read a genetics report from labs it recognizes and show you each result with a confidence score to review. A report from any other lab is saved as printed, with no result stated.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Tests and vaccinations that need renewing are tracked, with reminders before they lapse.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Pairings are checked against a curated list of known genetic risks, using the results recorded for both parents. No warning does not mean a pairing is clear.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>You choose which results a buyer can see.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Vet View gives your veterinarian a read-only health report through a link and PIN. The link expires after 72 hours, and your vet does not need an account.</span></li>
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        See <a href="/workflows/genetics-and-health-testing" class="text-[hsl(24,95%,53%)] hover:underline">genetics and health testing</a> and <a href="/workflows/vet-view" class="text-[hsl(24,95%,53%)] hover:underline">Vet View</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contracts and deposits -->
+  <section id="contracts" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Contracts, deposits, and invoices</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Many breeding spreadsheets have a column called Contract and another called Deposit. Both hold a yes or a date. Neither can tell you which version was signed, what the deposit covers, or whether the buyer agreed to your refund terms before paying.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Those details matter most when something goes wrong. A buyer changes their mind, a breeding does not take, or two people each believe they were promised first choice. At that point, a "Y" in column H is not much help.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">What changes in BreederHQ</h3>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>Upload your own contract PDF, place the fields, and send it for signature in the client portal. The text of your PDF is never changed.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>The signed PDF is saved once, and every later download is the same file.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>You can require a signed agreement before a deposit invoice goes out.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Deposits and invoices belong to a buyer and can be tied to a breeding plan. A paid deposit that is not attached to a plan is held as a credit on the buyer's contact.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Card payments go to a Stripe account in your name. Checks, cash, and transfers are recorded by hand on the same invoice.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Expenses can be recorded against a plan or an animal, so you can see what a litter or a foal actually returned.</span></li>
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        BreederHQ does not give legal advice, and the wording of your contract stays yours. See <a href="/workflows/contracts-and-e-signatures" class="text-[hsl(24,95%,53%)] hover:underline">contracts and e-signatures</a>, <a href="/workflows/payments-and-deposits" class="text-[hsl(24,95%,53%)] hover:underline">payments and deposits</a>, and our guide to <a href="/articles/puppy-deposit-refund-rules-by-state" class="text-[hsl(24,95%,53%)] hover:underline">puppy deposit refund rules by state</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Waitlist and buyers -->
+  <section id="waitlist" class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Waitlists and buyer communication</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        A waitlist looks like a list, so it goes into a spreadsheet. In practice, it is a set of conversations. One family wants a female and can wait until fall. Another will take either sex but not that color. A third paid a deposit last year and moved to the next breeding.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        The sheet holds the names. The conversations live in texts, email, and social media messages. When offspring arrive, you put the story back together from memory, at the moment you have the least time to do it.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">What changes in BreederHQ</h3>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>An Application Link collects applications from your website, a QR code, or a post. Applicants do not need an account, and they arrive in your prospects.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>You can import the application form you already use as a draft and review it before saving.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Position, preferences, deposit, and conversation history sit together, and you match buyers to animals from there.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Each approved buyer gets a private portal for records, photos, contracts, invoices, and messages. You control what they see.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>One buyer never sees another buyer's details. With a shared spreadsheet, that protection depends on nobody sending the wrong link.</span></li>
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        See <a href="/workflows/waitlists-and-placement" class="text-[hsl(24,95%,53%)] hover:underline">waitlists and placement</a>, <a href="/workflows/applications-and-screening" class="text-[hsl(24,95%,53%)] hover:underline">applications and screening</a>, and the <a href="/workflows/client-portal" class="text-[hsl(24,95%,53%)] hover:underline">client portal</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Team and mobile -->
+  <section id="team" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Team access and working from your phone</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Google Sheets handles several people typing at once very well. An Excel file stored in OneDrive or SharePoint can too. An Excel file sent by email cannot, and "let me send you the latest version" is how two sets of records begin.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Even with a well-shared file, access is blunt. You can protect a range of cells or limit someone to viewing. What you cannot easily do is let a weekend helper record health observations for the six animals in their care without also showing them your buyers and finances.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">Roles instead of file sharing</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        In BreederHQ, you invite each person by email and choose a role. Managers work across the program. Breeding Staff, Barn Staff, Finance, and Viewer roles see only the animals and plans you assign to them. If someone leaves, you suspend or remove them, and their access ends right away.
+      </p>
+
+      <h3 class="text-2xl font-bold mb-3 mt-10">Built for one hand and a flashlight</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Editing cells on a phone at two in the morning is how a 14 becomes a 41. The BreederHQ app for iOS and Android is made for short tasks: enter a weight, log a treatment, photograph a receipt, look up a pedigree at a show, or answer a buyer. Supported entries wait in a queue when the signal drops and send when it returns.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        The app is a partner to the web version, not a replacement for it. Bigger jobs, such as setting up a breeding plan or a contract template, belong on a full screen. See <a href="/mobile" class="text-[hsl(24,95%,53%)] hover:underline">what the mobile app does</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- History and backups -->
+  <section id="history" class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Audit trails, version history, and backups</h2>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Sooner or later, a record will look wrong and you will want to know who changed it. Google Sheets and cloud-stored Excel files keep version history, which is a real strength. It answers the question "what did this file look like last Tuesday?"
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        It is less helpful with the question breeders usually ask: "what happened to this animal's record?" Rows move when you sort, so following one animal through old versions of a file takes patience. A file kept only on your laptop may have no history at all.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Activity feed</h3>
+          <p class="text-gray-700 leading-relaxed">Owners and admins see who created, updated, or deleted records and when. Filter by record type, team member, or date.</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Audit view</h3>
+          <p class="text-gray-700 leading-relaxed">A closer look at a change: the field, the old value, the new value, the time, and the person responsible. Availability depends on your plan.</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Backups you do not have to remember</h3>
+          <p class="text-gray-700 leading-relaxed">Records are backed up every hour and stored far from where BreederHQ runs, with a daily copy at a second storage company. Restores are tested twice a week.</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-xl font-bold mb-3">A way out</h3>
+          <p class="text-gray-700 leading-relaxed">Download many lists as CSV files whenever you like, and email us for a copy of everything, including photos and documents.</p>
+        </div>
+      </div>
+
+      <p class="text-lg text-gray-700 leading-relaxed">
+        The details, including how long each backup is kept, are on our <a href="/trust#your-data" class="text-[hsl(24,95%,53%)] hover:underline">trust page</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Walkthrough -->
+  <section class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">One breeding, start to finish</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        Feature lists can hide the real difference, which is how often you enter the same fact. Here is one breeding followed through both systems.
+      </p>
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-100 text-left">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-semibold w-1/5">Moment</th>
+              <th scope="col" class="px-4 py-3 font-semibold">In a spreadsheet</th>
+              <th scope="col" class="px-4 py-3 font-semibold">In BreederHQ</th>
             </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Pedigree visualization</td>
-              <td class="py-3 px-4 text-gray-700">Manual or none</td>
-              <td class="py-3 px-4 text-gray-700">Automatic</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Cycle tracking</td>
-              <td class="py-3 px-4 text-gray-700">✓ (manual)</td>
-              <td class="py-3 px-4 text-gray-700">Predictive</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Breeding calendar</td>
-              <td class="py-3 px-4 text-gray-700">Build your own</td>
-              <td class="py-3 px-4 text-gray-700">Built in</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Date calculations</td>
-              <td class="py-3 px-4 text-gray-700">Formulas</td>
-              <td class="py-3 px-4 text-gray-700">Automatic</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Genetics tracking</td>
-              <td class="py-3 px-4 text-gray-700">✓ (manual)</td>
-              <td class="py-3 px-4 text-gray-700">Structured</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Waitlist management</td>
-              <td class="py-3 px-4 text-gray-700">✓ (manual)</td>
-              <td class="py-3 px-4 text-gray-700">Integrated</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Client communication</td>
-              <td class="py-3 px-4 text-gray-700">Separate</td>
-              <td class="py-3 px-4 text-gray-700">Integrated</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Buyer portal</td>
-              <td class="py-3 px-4 text-gray-700">Not possible</td>
-              <td class="py-3 px-4 text-gray-700">Included</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Invoicing</td>
-              <td class="py-3 px-4 text-gray-700">Separate</td>
-              <td class="py-3 px-4 text-gray-700">Connected</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Document storage</td>
-              <td class="py-3 px-4 text-gray-700">Separate</td>
-              <td class="py-3 px-4 text-gray-700">Attached</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Mobile access</td>
-              <td class="py-3 px-4 text-gray-700">Varies</td>
-              <td class="py-3 px-4 text-gray-700">Yes</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Multi-user access</td>
-              <td class="py-3 px-4 text-gray-700">Complicated</td>
-              <td class="py-3 px-4 text-gray-700">Simple</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Reminders</td>
-              <td class="py-3 px-4 text-gray-700">Manual</td>
-              <td class="py-3 px-4 text-gray-700">Automatic</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4 font-bold">Cost</td>
-              <td class="py-3 px-4 text-gray-700">Free</td>
-              <td class="py-3 px-4 text-gray-700">Monthly subscription</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Setup time</td>
-              <td class="py-3 px-4 text-gray-700">Hours to days</td>
-              <td class="py-3 px-4 text-gray-700">Minutes</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4">Ongoing maintenance</td>
-              <td class="py-3 px-4 text-gray-700">Constant</td>
-              <td class="py-3 px-4 text-gray-700">Minimal</td>
-            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            {walkthrough.map((step) => (
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-left align-top">{step.moment}</th>
+                <td class="px-4 py-3 text-gray-700 align-top">{step.sheet}</td>
+                <td class="px-4 py-3 text-gray-700 align-top">{step.bhq}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- The Real Question -->
-  <section class="py-20 px-4">
+  <!-- Data traps -->
+  <section id="data-traps" class="py-20 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-4xl font-bold mb-8">What is your time worth?</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Six spreadsheet traps that damage breeding records</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        These are worth knowing even if you never switch. Each one changes your data without an error message.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {dataTraps.map((trap) => (
+          <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+            <h3 class="text-xl font-bold mb-3">{trap.title}</h3>
+            <p class="text-gray-700 leading-relaxed">{trap.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        If you spend 5+ hours per month on breeding administration-entering data, cross-referencing sheets, answering buyer questions, tracking payments, setting reminders, finding documents-then a monthly subscription pays for itself if it saves you even two hours.
+  <!-- Migration -->
+  <section id="migration" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">How to move your spreadsheet into BreederHQ</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        You do not have to retype years of records, and you do not have to move everything at once. A little cleanup first makes the import go more smoothly.
       </p>
 
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        More importantly: what's the cost of a mistake?
-      </p>
+      <ol class="space-y-6 mb-12">
+        {howTo.steps.map((step, index) => (
+          <li class="flex items-start">
+            <span class="mr-4 flex-shrink-0 w-9 h-9 rounded-full bg-[hsl(24,95%,53%)] text-white font-bold flex items-center justify-center">{index + 1}</span>
+            <div>
+              <h3 class="text-xl font-bold mb-1">{step.name}</h3>
+              <p class="text-lg text-gray-700 leading-relaxed">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
 
+      <h3 class="text-2xl font-bold mb-6">What each import handles</h3>
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        {importRoutes.map((route) => (
+          <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+            <h4 class="text-lg font-bold mb-2">{route.title}</h4>
+            <p class="text-gray-700 leading-relaxed">{route.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="text-2xl font-bold mb-3">What will not come across</h3>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        Better to know this before you start:
+      </p>
+      <ul class="space-y-3 text-lg text-gray-700 mb-6">
+        <li class="flex items-start"><span class="mr-3">•</span><span>Formulas, charts, and conditional formatting stay behind. The values are what matter.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>Color coding has to become a real column first, such as Deposit Paid: Yes.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>The litter import ignores prices. Bring money in through the finance import instead.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>A value Scout cannot read is not guessed. Rows that are left out are listed with the reason.</span></li>
+        <li class="flex items-start"><span class="mr-3">•</span><span>A very large sheet is best split into smaller batches.</span></li>
+      </ul>
       <p class="text-lg text-gray-700 leading-relaxed">
-        A missed breeding window. A forgotten health test renewal. A buyer who got the wrong information. A deposit you forgot to record. These aren't hypothetical. They happen when you're the single point of failure.
+        The full process, including duplicate handling and registration number checks, is on <a href="/workflows/record-import" class="text-[hsl(24,95%,53%)] hover:underline">Import Records With Scout</a>.
       </p>
+    </div>
+  </section>
 
-      <p class="text-lg text-gray-700 leading-relaxed mt-6 font-semibold">
-        The real cost of spreadsheets isn't the software. It's your time. And the mistakes that happen when you're overloaded.
+  <!-- Readiness checklist -->
+  <section class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Have you outgrown your spreadsheet?</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">Count how many of these are true today:</p>
+      <ul class="space-y-3 text-lg text-gray-700 mb-8">
+        {switchSigns.map((sign) => (
+          <li class="flex items-start"><span class="mr-3" aria-hidden="true">☐</span><span>{sign}</span></li>
+        ))}
+      </ul>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        <strong>None or one:</strong> stay where you are. Fix the data traps above and set up a backup.
       </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        <strong>Two:</strong> you are close. Clean the file now, while it is still small enough to clean in an afternoon.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        <strong>Three or more:</strong> the file is probably costing you more attention than it saves. Compare your options with the <a href="/breeder-software-checklist" class="text-[hsl(24,95%,53%)] hover:underline">breeder software checklist</a>, whichever tool you end up choosing.
+      </p>
+    </div>
+  </section>
+
+  <!-- Who each is for -->
+  <section class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">Who each one is for</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-2xl font-bold mb-4">A spreadsheet fits you if</h3>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start"><span class="mr-3">•</span><span>You keep one to five animals and breed occasionally.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>You are the only person who enters or reads the records.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>You enjoy building and maintaining your own system.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>Your waitlist is short, or you do not keep one.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>You already keep certificates and contracts in good order elsewhere.</span></li>
+          </ul>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+          <h3 class="text-2xl font-bold mb-4">BreederHQ fits you if</h3>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start"><span class="mr-3">•</span><span>You plan pairings around pedigrees, COI, and health results.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>You have overlapping cycles, pregnancies, or birth dates.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>Buyers apply, pay deposits, sign contracts, and expect updates.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>A partner, family member, or helper shares the work.</span></li>
+            <li class="flex items-start"><span class="mr-3">•</span><span>You raise more than one species and want them in one account.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What this page is not -->
+  <section class="py-20 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">What this page is not</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6">
+        We make BreederHQ, so this is not a neutral review. We have tried to describe spreadsheets as a careful breeder would use them, and to say plainly where they are the better choice. Excel and Google Sheets change over time, so check their current features if one of them decides the question for you.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        If you already know you want dedicated software, compare BreederHQ with <a href="/compare/breederhq-vs-breedercloudpro" class="text-[hsl(24,95%,53%)] hover:underline">Breeder Cloud Pro</a>, <a href="/compare/breederhq-vs-easykeeper" class="text-[hsl(24,95%,53%)] hover:underline">EasyKeeper</a>, <a href="/compare/breederhq-vs-everbreed" class="text-[hsl(24,95%,53%)] hover:underline">Everbreed</a>, or <a href="/compare/breederhq-vs-gooddog" class="text-[hsl(24,95%,53%)] hover:underline">Good Dog</a>, or see <a href="/compare" class="text-[hsl(24,95%,53%)] hover:underline">every comparison</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-6">
+        {faqs.map((faq) => (
+          <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            <h3 class="text-xl font-bold mb-3">{faq.question}</h3>
+            <p class="text-lg text-gray-700 leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -345,20 +828,19 @@ const faqs = [
       </p>
 
       <p class="text-xl leading-relaxed mb-6">
-        Most breeders hit the breaking point somewhere between 5 and 15 animals, or when they start having overlapping litters, or when their waitlist grows beyond a handful of people.
+        If yours is calm, current, and understood by everyone who needs it, keep it. Bookmark this page and come back when that changes.
       </p>
 
       <p class="text-xl leading-relaxed mb-8">
-        If you're there-if the spreadsheet is causing stress instead of reducing it-BreederHQ removes the chaos.
-      </p>
-
-      <p class="text-xl leading-relaxed mb-8">
-        If you're not there yet, keep the spreadsheet. Bookmark this page. Come back when you need us.
+        If the file has become one more thing to look after, bring it with you. Your records are the valuable part, and they deserve a system that connects them.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4">
         <a href="/pricing#apply" class="inline-block bg-white text-[hsl(24,95%,53%)] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition text-center" style="min-height: 44px;">
           Apply Now →
+        </a>
+        <a href="/contact" class="inline-block bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-[hsl(24,95%,53%)] transition text-center" style="min-height: 44px;">
+          Ask Us a Question
         </a>
       </div>
     </div>
@@ -382,6 +864,11 @@ const faqs = [
         <div>
           <a href="/compare/best-breeding-software" class="text-[hsl(24,95%,53%)] hover:underline">
             → Best Breeding Software
+          </a>
+        </div>
+        <div>
+          <a href="/articles/breeder-software-has-a-data-problem" class="text-[hsl(24,95%,53%)] hover:underline">
+            → Why Breeder Software Has a Data Problem
           </a>
         </div>
       </div>

@@ -991,8 +991,8 @@ function renderRoomongoCard(window) {
         </p>
         <div class="destinations">
           ${ROOMONGO_DEMO_DESTINATIONS.map(d => `
-            <a class="destination" href="${escapeAttr(url)}" target="_blank" rel="noopener">
-              <div class="dest-image" style="background-image: url('${escapeAttr(d.image)}')"></div>
+            <a class="destination" ${hrefAttr(url)} target="_blank" rel="noopener">
+              <div class="dest-image" ${backgroundImageAttr(d.image)}></div>
               <div class="dest-body">
                 <div class="dest-name">${escapeHtml(d.name)}</div>
                 <div class="dest-region">${escapeHtml(d.region)}</div>
@@ -1003,7 +1003,7 @@ function renderRoomongoCard(window) {
         </div>
         <div class="roomongo-cta-row">
           <div class="cta-meta">Curated by Roomongo for BreederHQ breeders.</div>
-          <a class="roomongo-cta-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener">
+          <a class="roomongo-cta-btn" ${hrefAttr(url)} target="_blank" rel="noopener">
             See all stays for these dates →
           </a>
         </div>
@@ -1015,6 +1015,18 @@ function renderRoomongoCard(window) {
       </div>
     </div>
   `;
+}
+
+// This script is inlined into the page, and crawlers scan its raw text for links.
+// An href or CSS url() written directly in a template literal gets crawled as a
+// literal, broken URL, so these helpers assemble the whole attribute instead.
+function hrefAttr(url) {
+  return ['href', '"' + escapeAttr(url) + '"'].join('=');
+}
+
+function backgroundImageAttr(url) {
+  const value = ['url', "('" + escapeAttr(url) + "')"].join('');
+  return ['style', '"background-image: ' + value + '"'].join('=');
 }
 
 function escapeAttr(s) {

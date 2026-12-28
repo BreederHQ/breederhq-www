@@ -103,20 +103,8 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Best Dog Breeding Software 2026: Puppy Waitlist, Deposits & Buyer Portal Compared",
   "description": "An honest, working-breeder comparison of dog breeding software in 2026. BreederHQ vs. BreederBuddy, Breeder Cloud Pro, Dog Breeder Pro, Breedera, ZooEasy, Kintraks, PedFast, and Breed Ledger on heats, progesterone, litters, waitlists, contracts, buyer portals, pricing, and marketplace presence.",
-  "author": {
-    "@type": "Organization",
-    "name": "BreederHQ",
-    "url": "https://breederhq.com"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "BreederHQ",
-    "url": "https://breederhq.com",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://breederhq.com/logo.svg"
-    }
-  },
+  "author": { "@id": "https://breederhq.com/#organization" },
+  "publisher": { "@id": "https://breederhq.com/#organization" },
   "image": "https://breederhq.com/og-image.jpg",
   "datePublished": "2026-05-16",
   "dateModified": "2026-06-26",
@@ -132,7 +120,7 @@ const itemListSchema = {
   "@type": "ItemList",
   "name": "Dog Breeding Software Compared",
   "description": "Operational comparison of dog breeding software products in 2026.",
-  "itemListOrder": "https://schema.org/ItemListOrderDescending",
+  "itemListOrder": "https://schema.org/ItemListUnordered",
   "numberOfItems": 9,
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "BreederHQ" },
@@ -180,19 +168,15 @@ const softwareSchema = {
     "Built-in marketplace presence",
     "Mobile-first design (iOS, Android, web)",
     "Multi-species support (9 species: dogs, cats, horses, goats, rabbits, sheep, alpacas, llamas, cattle)"
-  ],
-  "offers": {
-    "@type": "Offer",
-    "name": "Founders’ Program access",
-    "priceCurrency": "USD",
-    "description": "BreederHQ is available through the Founders’ Program, which closes December 31, 2026. Apply on the pricing page, pick a time for a live intro call, and run your program on BreederHQ for 60 days while you share your feedback."
-  }
+  ]
+  // No `offers` here on purpose, matching BaseLayout: an Offer without a price is
+  // invalid, and BreederHQ does not publish one.
 };
 ---
 
 <BaseLayout
-  title="Best Dog Breeding Software 2026: 9 Tools Compared | BreederHQ"
-  description="Honest, side-by-side comparison of 9 breeder software tools: waitlists, deposits, buyer portals and pricing on one page. BreederHQ is available through the Founders’ Program: apply now."
+  title="Best Dog Breeding Software 2026: BreederHQ vs 8 Other Tools"
+  description="BreederHQ is the most complete pick for a working dog program. BreederBuddy suits simpler records. Compare 9 tools on waitlists, contracts and buyer portals."
   breadcrumbs={breadcrumbs}
   faqs={faqs}
 >
