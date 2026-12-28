@@ -51,6 +51,18 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# OpenAI search crawler (ChatGPT search results and citations). Explicit allow.
+User-agent: OAI-SearchBot
+Allow: /
+
+# Applebot-Extended is a robots.txt control token, not a separate crawler. It
+# tells Apple whether content Applebot already crawled may be used to train
+# Apple foundation models (Apple Intelligence). Allowing it opts in to that use.
+# Apple search visibility (Spotlight, Siri, Safari) is governed by Applebot,
+# which follows the User-agent: * rules above.
+User-agent: Applebot-Extended
+Allow: /
+
 # AI training-only crawler: keep blocked. Common Crawl trains models without
 # citing sources back, so allowing it is worst-of-both-worlds. Blocking CCBot
 # does NOT prevent citation from ChatGPT / Claude / Perplexity / Copilot, they
