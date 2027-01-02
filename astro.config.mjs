@@ -10,7 +10,6 @@ const excludedPages = [
   'https://breederhq.com/404',
   'https://breederhq.com/share',
   // Pricing page is now live (activated April 9, 2026)
-  'https://breederhq.com/site-updates', // Internal update log for marketing manager — not for public indexing
   // /demo and /demo/login are vercel.json redirects into the live demo (src/lib/demoLink.ts);
   // no page renders there, and they stay listed so a future page cannot slip into the sitemap.
   'https://breederhq.com/demo',
@@ -40,7 +39,6 @@ const excludedPages = [
   'https://breederhq.com/founders/intro-call', // Founders applicant's return page (links carry her key) — noindex
   'https://breederhq.com/founders/intro-call/answer', // Founders check-in answer page — noindex
   'https://breederhq.com/founders/year-one', // Unlisted thank-you page for Founders (direct link only) — noindex
-  'https://breederhq.com/founders/year-one/all', // Full list of Year One updates (linked only from the page above) — noindex
   'https://breederhq.com/search', // Client-side search UI — no content to index
   'https://breederhq.com/provider/stripe-connect/return', // Mobile deep-link bridge page — noindex
   'https://breederhq.com/provider/stripe-connect/refresh', // Mobile deep-link bridge page — noindex

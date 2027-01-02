@@ -8,7 +8,8 @@
  *
  *   - the SEO frame: the title (byte for byte), the meta description, canonical, robots, one H1
  *     that contains "Breeding Software Features" and "Better Every Day";
- *   - all 472 update titles, as exactly 472 <li> in the What Shipped <ol>;
+ *   - in section#all, one line for each of the ten areas, and no dated or per-improvement
+ *     list anywhere; the dated data file and its pages stay absent; the JSON has counts only;
  *   - all 137 planFeatures names and all 35 notes;
  *   - all 570 feature-lists.json titles, in order, in each area's See All list;
  *   - the 13 legacy `cat-*` ids, as attributes on elements that are not inside a <dialog>
@@ -20,11 +21,11 @@
  * Usage:  node scripts/check-features-crawlable.mjs [--file <path to built html>]
  * Exit:   0 when everything is present, 1 on any miss, 2 on a usage or read error.
  *
- * The expected data is read from the committed sources (year-one-updates.json,
+ * The expected data is read from the committed sources (improvement-counts.json,
  * feature-lists.json, planFeatures.ts), so the checker cannot drift from them. planFeatures.ts
  * is TypeScript; Node 24 strips its types on import. Older Node: run through `npx tsx`.
  */
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
@@ -44,6 +45,20 @@ const LEGACY_IDS = [
   'cat-dashboard', 'cat-bloodlines-pedigrees', 'cat-scout-ai-help', 'cat-admin-settings',
 ];
 
+// Written out literally so a change to the published wording is a deliberate one.
+const AREA_LINES = [
+  ['On Your Phone', 'More of your daily record keeping works from your phone, wherever you are.'],
+  ['Litters and Daily Care', 'Logging litters, weights, and care takes fewer taps and less typing.'],
+  ['Health, Genetics, and Pedigrees', 'Health, genetics, and pedigree records are easier to bring in and easier to read.'],
+  ['Scout', 'Scout takes more busywork off your plate, so you spend more time with your animals.'],
+  ['Your Storefront and Listings', 'Your storefront and listings do more of the work of showing buyers your program.'],
+  ['Buyers and Paperwork', 'Working with buyers, from the first message to signed paperwork, takes less back and forth.'],
+  ['Showing Where Records Come From', 'Buyers can see more clearly where the records on your listings come from.'],
+  ['More Places, More Breeders', 'BreederHQ works for more breeders in more countries and languages.'],
+  ['All Nine Species', 'Better support for dogs, cats, horses, goats, sheep, cattle, rabbits, alpacas, and llamas.'],
+  ['Speed and Polish', 'Faster pages, steadier syncing, and fewer rough edges across the app.'],
+];
+
 const failures = [];
 const fail = (msg) => failures.push(msg);
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
@@ -60,7 +75,6 @@ try {
 }
 
 const readJson = (rel) => JSON.parse(readFileSync(resolve(root, rel), 'utf8'));
-const updates = readJson('src/data/year-one-updates.json');
 const featureLists = readJson('src/data/feature-lists.json');
 let planCategories;
 try {
@@ -112,23 +126,35 @@ if (h1s.length !== 1) {
   if (h1s[0].querySelector('.sr-only') || h1s[0].closest('[aria-hidden="true"]')) fail('<h1> keyword text is hidden from view');
 }
 
-// ---- All 472 update titles, as exactly 472 <li> in the What Shipped <ol> ----
-const ol = doc.querySelector('section#all ol');
-if (!ol) {
-  fail('the What Shipped <ol> (section#all ol) is missing');
+// ---- section#all: one line per area, and no dated or per-improvement list anywhere ----
+const all = doc.querySelector('section#all');
+if (!all) {
+  fail('section#all is missing (the /features#all links point at it)');
 } else {
-  const lis = [...ol.children].filter((c) => c.tagName === 'LI');
-  if (lis.length !== updates.length) fail(`What Shipped <ol> has ${lis.length} <li>, expected ${updates.length}`);
-  const got = new Map();
-  for (const li of lis) {
-    const t = norm(li.querySelector('span')?.textContent ?? '');
-    got.set(t, (got.get(t) ?? 0) + 1);
-    if (!li.querySelector('time[datetime]')) fail(`<li> without a <time datetime>: ${JSON.stringify(t)}`);
+  const items = [...all.querySelectorAll('ul > li')].map((li) => norm(li.querySelector('h3')?.textContent ?? ''));
+  if (JSON.stringify(items) !== JSON.stringify(AREA_LINES.map(([area]) => area))) {
+    fail(`section#all areas are ${JSON.stringify(items)}`);
   }
-  const want = new Map();
-  for (const [, title] of updates) want.set(norm(title), (want.get(norm(title)) ?? 0) + 1);
-  for (const [t, n] of want) if ((got.get(t) ?? 0) < n) fail(`update title missing from the What Shipped list: ${JSON.stringify(t)}`);
+  for (const [area, line] of AREA_LINES) {
+    need('area name', area);
+    need('area line', line);
+  }
+  if (all.querySelector('ol, input')) fail('section#all holds an ordered list or a search box again');
 }
+if (doc.querySelector('time')) fail('the page carries a <time> element: dated entries are not published');
+
+// The dated list and its pages stay gone, and the app's JSON carries counts only.
+for (const rel of ['src/data/year-one-updates.json', 'dist/client/site-updates', 'dist/client/founders/year-one/all']) {
+  if (existsSync(resolve(root, rel))) fail(`${rel} exists again`);
+}
+const feed = readJson('dist/client/better-every-day.json');
+const counts = Object.values(readJson('src/data/improvement-counts.json'));
+const sum = counts.reduce((a, b) => a + b, 0);
+if (feed.total !== sum) fail(`better-every-day.json total is ${feed.total}, expected ${sum}`);
+if (!Array.isArray(feed.latest) || feed.latest.length !== 0) fail('better-every-day.json latest must be an empty array');
+const extra = Object.keys(feed).filter((k) => !['total', 'thisMonth', 'monthLabel', 'polish', 'series', 'latest'].includes(k));
+if (extra.length) fail(`better-every-day.json has unexpected keys: ${extra.join(', ')}`);
+
 
 // ---- All planFeatures names and notes ----
 let names = 0;
@@ -178,7 +204,7 @@ for (const id of LEGACY_IDS) {
 }
 
 // ---- No JSON script carries list data ----
-const probes = [...updates.map((u) => u[1]), ...Object.values(featureLists).flat(), ...planCategories.flatMap((c) => c.features.map((f) => f.name))];
+const probes = [...Object.values(featureLists).flat(), ...planCategories.flatMap((c) => c.features.map((f) => f.name))];
 for (const s of doc.querySelectorAll('script[type="application/json"]')) {
   const text = s.textContent ?? '';
   const hit = probes.find((p) => text.includes(p));
@@ -196,4 +222,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`OK    ${file}  (${kb} KB of ${MAX_BYTES / 1024} KB)`);
-console.log(`      ${updates.length} update titles in ${updates.length} <li>, ${names} feature names, ${notes} notes, ${listed} See All titles, ${LEGACY_IDS.length} legacy ids`);
+console.log(`      ${AREA_LINES.length} area lines and no dated list, ${names} feature names, ${notes} notes, ${listed} See All titles, ${LEGACY_IDS.length} legacy ids`);
