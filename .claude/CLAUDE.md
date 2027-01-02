@@ -9,20 +9,22 @@
 
 **At the start of every new session**, before responding to any user request, acknowledge that you have loaded these instructions by saying:
 
-> "CLAUDE.md loaded for breederhq-www. Context docs imported. Key rules I will follow:
+> "CLAUDE.md loaded for breederhq-www. Key rules I will follow:
 > - PROTECTED FILES: Analytics.astro, BaseLayout.astro, robots.txt - will ASK before modifying
 > - NEVER remove isProduction checks, Schema.org data, or inline script patterns
 > - NEVER refactor is:inline scripts to imports (breaks Astro tracking)
 > - Env vars MUST use PUBLIC_ prefix for client exposure
 > - **SITE UPDATES: Any content change MUST add a fragment under `src/pages/_site-updates/YYYY-MM-DD-<slug>.astro`. It is an internal record that no page reads, in a public repo: never name internal matters or analytics data in it**"
 
-This confirms the instructions are active and that Claude has read the imported documentation.
+This confirms the instructions are active.
 
 ---
 
-## Imported Documentation (auto-loaded into context)
+## Internal Documentation Lives in the Private Repo
 
-@docs/CLAUDE-CODE-CONTEXT.md
+Integration context, marketplace contracts and architecture, audits, listing drafts and runbooks for this site are in the private `breederhq` repo under `docs/www/`. Start with `docs/www/CLAUDE-CODE-CONTEXT.md`. They do not load automatically here.
+
+**Internal notes, audits, analytics data, marketing drafts and runbooks never go in breederhq-www, because the repo is public.** Put them in `docs/www/` in `breederhq`.
 
 ---
 
@@ -294,7 +296,7 @@ Document in `.docs/` folder following existing patterns.
 
 ## Before Making Changes
 
-1. **Read the full context**: [docs/CLAUDE-CODE-CONTEXT.md](../docs/CLAUDE-CODE-CONTEXT.md)
+1. **Read the full context**: `docs/www/CLAUDE-CODE-CONTEXT.md` in the private `breederhq` repo
 2. **Check if file is protected**: See table above
 3. **Understand Astro patterns**: Don't "modernize" inline scripts
 4. **Test in development**: `npm run dev` (analytics disabled)
