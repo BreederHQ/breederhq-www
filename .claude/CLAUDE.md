@@ -89,7 +89,7 @@ These files contain critical integrations. **Ask before changing**:
 - **It is an internal record kept in the repo.** No live page reads the fragment files, so adding one publishes nothing on breederhq.com.
 - **The repo is public.** Anyone can read a fragment. Never name internal matters or analytics data in one. Describe what changed on the site.
 - **There is no public changelog page.** `src/pages/site-updates.astro` has been deleted and `vercel.json` sends `/site-updates` to `/features` with a 301. Do not recreate the page; `scripts/check-features-crawlable.mjs` fails if a build produces it again.
-- **Not done: a page that reads the fragments.** That is a separate, later task, queued for after the January 15, 2027 Site Terms publish. Do not start it as part of a content change.
+- **Not done: a page that reads the fragments.** That is a separate, later task. Do not start it as part of a content change.
 
 ### Why We Use One File per Change
 
