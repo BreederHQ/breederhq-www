@@ -14,7 +14,7 @@
  *
  * MARKETPLACE_BUILD_ALLOW_MISSING=1 lets a production build continue anyway,
  * for an urgent text fix while the API is down. Remove it afterwards: see
- * docs/MARKETPLACE-ARCHITECTURE.md.
+ * docs/www/MARKETPLACE-ARCHITECTURE.md in the private breederhq repo.
  *
  * Each URL is read once per build, however many pages ask for it.
  */
