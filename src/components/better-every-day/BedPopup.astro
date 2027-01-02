@@ -1,8 +1,9 @@
 ---
 /**
- * The "Better Every Day" pop-up: a modal <dialog> with the growth chart, three
- * ascending stat tiles and the six most recent updates. All content is rendered
- * at build time, so it is in the HTML whether or not a script runs.
+ * The "Better Every Day" pop-up: a modal <dialog> with the monthly chart and three
+ * ascending stat tiles. It shows totals only, never the name or day of an individual
+ * improvement. All content is rendered at build time, so it is in the HTML whether
+ * or not a script runs.
  *
  * Any element with `data-bed-open` opens it (delegated click). A value on the
  * attribute names a dialog id; an empty value opens the first pop-up on the page.
@@ -10,8 +11,7 @@
  */
 import {
   monthlySeries,
-  latestUpdates,
-  barHeights,
+  monthBarHeights,
   bedStats,
 } from '../../lib/betterEveryDay';
 
@@ -24,28 +24,26 @@ interface Props {
   heading?: string;
   /** Intro sentence under the heading. Defaults to the shipped-count sentence. */
   intro?: string;
-  /** Heading for the recent list. */
-  recentHeading?: string;
   /** Link target for the footer call to action. */
   ctaHref?: string;
   /** Footer call to action label. */
   ctaLabel?: string;
 }
 
+const polishCount = bedStats.polish.toLocaleString('en-US');
+
 const {
   id = 'bedOv',
   eyebrow = 'Why BreederHQ',
   heading = 'Better Every Day.',
-  intro = `BreederHQ gets better nearly every day. Since ${bedStats.sinceMonth} we've shipped ${bedStats.total} improvements, and the pace keeps climbing.`,
-  recentHeading = 'Shipped Most Recently',
-  ctaHref = '/features#all',
-  ctaLabel = "See Everything We've Shipped",
+  intro = `Since ${bedStats.sinceMonthYear}, we've shipped ${bedStats.total} improvements to BreederHQ, plus ${polishCount} smaller fixes and refinements.`,
+  ctaHref = '/features',
+  ctaLabel = 'See What BreederHQ Does',
 } = Astro.props;
 
 const titleId = `${id}-title`;
-const heights = barHeights(96);
+const heights = monthBarHeights(96);
 const lastIndex = monthlySeries.length - 1;
-const polishCount = bedStats.polish.toLocaleString('en-US');
 ---
 
 <dialog id={id} class="bed-ov" data-bed-popup aria-labelledby={titleId}>
@@ -54,7 +52,8 @@ const polishCount = bedStats.polish.toLocaleString('en-US');
     <span class="bed-eye">{eyebrow}</span>
     <h2 id={titleId} class="bed-title">{heading}</h2>
     <p class="bed-sub">{intro}</p>
-    <div class="bed-chart" role="img" aria-label={`Total improvements shipped by month since ${bedStats.sinceMonth}, reaching ${bedStats.total}`}>
+    <h3 class="bed-h3">Improvements Shipped Each Month</h3>
+    <div class="bed-chart" role="img" aria-label={`Improvements shipped each month since ${bedStats.sinceMonth}: ${monthlySeries.map((p) => `${p.label} ${p.count}`).join(', ')}`}>
       {monthlySeries.map((p, i) => (
         <div class="bed-b">
           <i class:list={[{ now: i === lastIndex }]} style={`height:${heights[i]}px;animation-delay:${i * 70}ms`}></i>
@@ -63,16 +62,10 @@ const polishCount = bedStats.polish.toLocaleString('en-US');
       ))}
     </div>
     <div class="bed-stats">
-      <div><b>{bedStats.thisMonth}</b>shipped this month</div>
+      <div><b>{bedStats.thisMonth}</b>improvements in {bedStats.monthLabel}</div>
       <div><b>{bedStats.total}</b>improvements since {bedStats.sinceMonth}</div>
       <div><b>{polishCount}</b>fixes and refinements</div>
     </div>
-    <h3 class="bed-h3">{recentHeading}</h3>
-    <ul class="bed-latest">
-      {latestUpdates.map((u) => (
-        <li><time datetime={u.date}>{u.label}</time>{u.title}</li>
-      ))}
-    </ul>
     <a href={ctaHref} class="bed-cta">{ctaLabel} &rarr;</a>
   </div>
 </dialog>
@@ -188,6 +181,11 @@ const polishCount = bedStats.polish.toLocaleString('en-US');
     color: #fff;
     font-weight: 800;
   }
+  @media (max-width: 480px) {
+    .bed-ov .bed-box { padding-left: 20px; padding-right: 20px; }
+    .bed-ov .bed-stats { gap: 6px; }
+    .bed-ov .bed-stats div { padding: 10px 6px; font-size: 12px; }
+  }
   .bed-ov .bed-h3 {
     margin: 0 0 8px;
     font-size: 12px;
@@ -195,23 +193,6 @@ const polishCount = bedStats.polish.toLocaleString('en-US');
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #8da0bd;
-  }
-  .bed-ov .bed-latest { list-style: none; margin: 0 0 22px; padding: 0; }
-  .bed-ov .bed-latest li {
-    display: flex;
-    gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  .bed-ov .bed-latest time {
-    flex: none;
-    width: 52px;
-    color: #ff8a56;
-    font-weight: 600;
-    font-size: 12.5px;
-    padding-top: 1px;
   }
   .bed-ov .bed-cta {
     display: block;
