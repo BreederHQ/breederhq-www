@@ -48,7 +48,8 @@
  *     is routed through /provider/start (ProviderEntryPage) where they
  *     self-select category. Earlier scheme included `?category=<X>` and
  *     `?returnTo=<X>` but neither is consumed — they were dropped in Phase 6.
- *     See docs/MARKETPLACE-CONTRACTS.md for the authoritative scheme.
+ *     See docs/www/MARKETPLACE-CONTRACTS.md in the private breederhq repo for
+ *     the authoritative scheme.
  *
  * If a /services/<category> hub on breederhq-www does not map to a real
  * CATEGORY_OPTIONS value, fetchServiceListings returns an empty result
